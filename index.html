@@ -138,7 +138,7 @@ body[data-screen=bag] [data-op=bag]::after{content:'关闭'}
 #fieldNotice:disabled{pointer-events:none;opacity:1}
 #tools #fieldNotice{position:static;transform:none;line-height:1;padding:4px 7px;font-size:11px;color:#98eadc}
 </style><link rel="icon" href="game.icon.png">
-<script>window.SQ={"files":{"game.wasm":39513091,"core-a03d5c154c12e705.pck":17497296},"pack":"core-a03d5c154c12e705.pck"};</script><script defer src="engine-73a41e31646e14a5.js"></script><link rel="license" href="FONT-LICENSE.txt"><link rel="license" href="GODOT-LICENSE.txt"><link rel="license" href="GODOT-COPYRIGHT.txt"></head>
+<script>window.SQ={"files":{"game.wasm":39513091,"core-a03d5c154c12e705.pck":17497296},"pack":"core-a03d5c154c12e705.pck"};</script><script defer src="engine-4cc484973cf0d782.js"></script><link rel="license" href="FONT-LICENSE.txt"><link rel="license" href="GODOT-LICENSE.txt"><link rel="license" href="GODOT-COPYRIGHT.txt"></head>
 <body data-screen="start">
 <div id="stage">
 <canvas id="canvas" tabindex="0" width="1280" height="800" aria-label="游戏画面"></canvas>
@@ -167,23 +167,29 @@ body[data-screen=bag] [data-op=bag]::after{content:'关闭'}
 </div></div></div><script>'use strict';
 window.launchLobby=(()=>{
  const el=id=>document.getElementById(id);
- const safe=new URL(location.href).searchParams.get('safe')==='1'
+ const params=new URL(location.href).searchParams
+ const safe=params.get('safe')==='1'
+ const tablet=/iPad|iPhone|iPod/.test(navigator.userAgent)||
+  (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
+ const alternate=(tablet||safe)&&params.get('runtime')!=='standard'
  let stopped=false,watch
  const restart=()=>{
   const url=new URL(location.href)
   url.searchParams.set('safe','1')
+  const reuse=!safe&&window.squadPhase==='WASM'
+  url.searchParams.set('runtime',(reuse?alternate:!alternate)?'tablet':'standard')
   location.replace(url.href)
  }
  el('retry').onclick=()=>location.reload();
  return {
-  safe,
+  safe,tablet,alternate,
   engineFailure(err){
    if(stopped)return
    const phase=window.squadPhase||'INIT'
-   const code=phase+' / '+(err?.name||'Error')
-   const reason=/memory|allocation/i.test(String(err))?'可用内存不足':'启动未完成'
-   this.fail(reason+' · '+code,safe?'重试兼容模式':'兼容启动')
-   el('bytes').textContent=safe?'兼容模式已开启，请保留上方错误代码。':'可尝试分步加载并暂时关闭音效，保留存档。'
+   const kind=/out of bounds/i.test(String(err))?'越界':/unreachable/i.test(String(err))?'引擎中止':/memory|allocation/i.test(String(err))?'内存不足':err?.name||'Error'
+   const code=phase+' / '+kind+' · '+(alternate?'T':'S')
+   this.fail('启动未完成 · '+code,safe?'切换引擎重试':'兼容启动')
+   el('bytes').textContent=safe?'已保留本机存档，请保留上方错误代码。':'可分步加载并暂时关闭音效，保留存档。'
    el('retry').onclick=restart
   },
   get stopped(){return stopped},
@@ -193,7 +199,7 @@ window.launchLobby=(()=>{
     watch=setTimeout(()=>{
      if(stopped||document.body.dataset.screen!=='start')return
      el('bytes').textContent='启动较慢 · '+(window.squadPhase||'DECODE')+'，可等待或切换兼容模式'
-     el('retry').textContent=safe?'重试兼容模式':'兼容启动'
+     el('retry').textContent=safe?'切换引擎重试':'兼容启动'
      el('retry').onclick=restart
      el('retry').hidden=false
     },40000)
@@ -219,11 +225,16 @@ window.launchLobby=(()=>{
   }
  }
 })();
-</script><script>window.SQ.delivery={"rev":"1a00c26a3658a2af047b60e6f7e82b3c38ffb957","worker":"unpack-a64960d9790313ab.js","keep":["a5acf2e189fe439ff61d21168c6daefb2308f9e84f263bf1c933980d46ec0760","988784085aac679aeff0afea8248aad535fb5b9f8069064fc676b574b7a949fb","ea7d030525abae8a3c810e058e253a93987997d36b0ff284a276694bcde4ed8c","0e87e087c371ba3506bb39041059812538a24c7c29ff50b24add2ce5ecd6ac36","06f8cf12fec46c63858b5a30d732d0586d82a9147456bf30970c19c2a1365358","5538edbc9d26cee0a51590c4ddd333d9f8ce2c108a1df1d21f520a2584886461","05ec5000729938574082756bf1d6c826bebdede5ef31bbfd3700f9c9a1feb73e","8ac9cc16b4d961cb8c53ce10b8795646f600a420b6bc01dd3b58f0dd7baeb6d9","a56c209361683a030949c85b6266301366a3314663445597137a35910e2296b3","aa6ce48fc1e70b58bdb396935219f09baaf82fe4c5179fb1f48caadb1a865189","3aa277a5083aad586b9e6a960633b2d0557622be28e3dbb414d24bb9cc972c67","bde410647f5237cdc87a096226b9d8c1233a065e875cc97acbf197b6f97793f9","a282a8822414c8bcb50298d4e2965d0064ad40d7df078690f955f4c08ebcd361","0eb73064878bc12f7dadab29a98e62b648cd61260cbc724fe631e9474ca33e7e","b5a48806b92b49b23dc606a966e787f1303ca3108b1af04c98129955e972b676","a34aca6887ebbd5a38b4db9a9d92afa2cf61cd237ff7b1b5e47808fda68f2a75","5172f2f0a82b516b2ca3e19cf6e0502513694aa3c268a46aaec80d057e3a310b","af5cab6f13055e9d3bd9876cc2c4f0273f451036a10f3786a435232b809efd64","7260ce50f8d351057aefe73b05b54f110134ac09b18db5b6038ecf7197c2085e","1909577c6e85c09d73ac7558f15d234c2c10f597d8576b826ba49a7dc2c8fc9e","3432513aaee54f48399687fa63f3a3a7c62bbbbaa3a3f6efdff29fb93b8b603f","ab0c9b3ce8b06e4a9747017a416e5dce81ec3ade725a71244c74761dc38bda6a","801583b34c0e919029ebe4b05a655c652adb57b00d93042f6735cba92b4c963e","a285ec66c9fcbfd223f402e7195c557705186f57d7357fdaf573bf969223ccf7","c62f51d784c91214bacbd8b57f8e2ade34b588a1e16fb80e0d6c7afce3f1f6e0","2b92303bf6edd7fa49f6ce8b896271d3667408d28d2961ee4aadee93fcb43c1f","f3a98f6ccbf6042d8c7d6c0a12605bab669987e9c2ceeb46c551df01d194975e","65e329d8ef5dcd73c1fc600cb0ea7dc64b224c5e380b3d3b4697248e2e00a2fd","0d7cf6cacf9ea0ddf8a34cd14ed632fee4b5721a60e696061e9cfd648048e41a","8b319636495513cca9ae76e612f2f8f43f0299f33d97339f04e4bfc746697bc5","f3772aaa181be0776d93da165131993450b3862600741ef55c5f809a54363617"],"prefix":"","decoder":"lite/","field":{"size":5182592,"parts":[["part-801583b34c0e9190.bin",1048576,"801583b34c0e919029ebe4b05a655c652adb57b00d93042f6735cba92b4c963e"],["part-a285ec66c9fcbfd2.bin",1048576,"a285ec66c9fcbfd223f402e7195c557705186f57d7357fdaf573bf969223ccf7"],["part-c62f51d784c91214.bin",1048576,"c62f51d784c91214bacbd8b57f8e2ade34b588a1e16fb80e0d6c7afce3f1f6e0"],["part-2b92303bf6edd7fa.bin",1048576,"2b92303bf6edd7fa49f6ce8b896271d3667408d28d2961ee4aadee93fcb43c1f"],["part-f3a98f6ccbf6042d.bin",988288,"f3a98f6ccbf6042d8c7d6c0a12605bab669987e9c2ceeb46c551df01d194975e"]],"raw":5206044},"chunks":{"game.wasm":{"size":6901775,"parts":[["lite/part-a5acf2e189fe439f.bin",1048576,"a5acf2e189fe439ff61d21168c6daefb2308f9e84f263bf1c933980d46ec0760"],["lite/part-988784085aac679a.bin",1048576,"988784085aac679aeff0afea8248aad535fb5b9f8069064fc676b574b7a949fb"],["lite/part-ea7d030525abae8a.bin",1048576,"ea7d030525abae8a3c810e058e253a93987997d36b0ff284a276694bcde4ed8c"],["lite/part-0e87e087c371ba35.bin",1048576,"0e87e087c371ba3506bb39041059812538a24c7c29ff50b24add2ce5ecd6ac36"],["lite/part-06f8cf12fec46c63.bin",1048576,"06f8cf12fec46c63858b5a30d732d0586d82a9147456bf30970c19c2a1365358"],["lite/part-5538edbc9d26cee0.bin",1048576,"5538edbc9d26cee0a51590c4ddd333d9f8ce2c108a1df1d21f520a2584886461"],["lite/part-05ec500072993857.bin",610319,"05ec5000729938574082756bf1d6c826bebdede5ef31bbfd3700f9c9a1feb73e"]]},"core-a03d5c154c12e705.pck":{"size":8287657,"parts":[["part-8ac9cc16b4d961cb.bin",1048576,"8ac9cc16b4d961cb8c53ce10b8795646f600a420b6bc01dd3b58f0dd7baeb6d9"],["part-a56c209361683a03.bin",1048576,"a56c209361683a030949c85b6266301366a3314663445597137a35910e2296b3"],["part-aa6ce48fc1e70b58.bin",1048576,"aa6ce48fc1e70b58bdb396935219f09baaf82fe4c5179fb1f48caadb1a865189"],["part-3aa277a5083aad58.bin",1048576,"3aa277a5083aad586b9e6a960633b2d0557622be28e3dbb414d24bb9cc972c67"],["part-bde410647f5237cd.bin",1048576,"bde410647f5237cdc87a096226b9d8c1233a065e875cc97acbf197b6f97793f9"],["part-a282a8822414c8bc.bin",1048576,"a282a8822414c8bcb50298d4e2965d0064ad40d7df078690f955f4c08ebcd361"],["part-0eb73064878bc12f.bin",1048576,"0eb73064878bc12f7dadab29a98e62b648cd61260cbc724fe631e9474ca33e7e"],["part-b5a48806b92b49b2.bin",947625,"b5a48806b92b49b23dc606a966e787f1303ca3108b1af04c98129955e972b676"]]}}};
+</script><script>window.SQ.delivery={"rev":"bbb4f10325170c1704e0ccca186314fbc917a0a2","worker":"unpack-a64960d9790313ab.js","keep":["a5acf2e189fe439ff61d21168c6daefb2308f9e84f263bf1c933980d46ec0760","988784085aac679aeff0afea8248aad535fb5b9f8069064fc676b574b7a949fb","ea7d030525abae8a3c810e058e253a93987997d36b0ff284a276694bcde4ed8c","0e87e087c371ba3506bb39041059812538a24c7c29ff50b24add2ce5ecd6ac36","06f8cf12fec46c63858b5a30d732d0586d82a9147456bf30970c19c2a1365358","5538edbc9d26cee0a51590c4ddd333d9f8ce2c108a1df1d21f520a2584886461","05ec5000729938574082756bf1d6c826bebdede5ef31bbfd3700f9c9a1feb73e","a5c6a762b20c6644679afbec997b64943715560de344fd69e76ea7e87bad44b6","047dd06f19443d02a4a4d17cc7750f65e9ccacea2fafe344c64b52b07102c274","ebee4fde0ad1f5a2a661f350da72c1e13440e74afdf9f07cbeef5608dbc530aa","913a3efdb0a4b2a013ba34b3d82e8146da9a3f0d48cc9035a9289336c50be97c","feea7d5cefe510875d1fb53dfeb0bfeb31e2d774b47ae6507d9a3a6306e38624","bbe809474776e8f85895b1bec99ef69bc44dad1edb0d54dd00bfb559a078afab","2e28cbd68635d9716e363dc2822512629f7db12fb963f6b73fc8114dee455669","fbeb878762779b830df97c71305b28c9235898e345b0ba220fb8f3d3c7c0e2ce","8ac9cc16b4d961cb8c53ce10b8795646f600a420b6bc01dd3b58f0dd7baeb6d9","a56c209361683a030949c85b6266301366a3314663445597137a35910e2296b3","aa6ce48fc1e70b58bdb396935219f09baaf82fe4c5179fb1f48caadb1a865189","3aa277a5083aad586b9e6a960633b2d0557622be28e3dbb414d24bb9cc972c67","bde410647f5237cdc87a096226b9d8c1233a065e875cc97acbf197b6f97793f9","a282a8822414c8bcb50298d4e2965d0064ad40d7df078690f955f4c08ebcd361","0eb73064878bc12f7dadab29a98e62b648cd61260cbc724fe631e9474ca33e7e","b5a48806b92b49b23dc606a966e787f1303ca3108b1af04c98129955e972b676","a34aca6887ebbd5a38b4db9a9d92afa2cf61cd237ff7b1b5e47808fda68f2a75","5172f2f0a82b516b2ca3e19cf6e0502513694aa3c268a46aaec80d057e3a310b","af5cab6f13055e9d3bd9876cc2c4f0273f451036a10f3786a435232b809efd64","7260ce50f8d351057aefe73b05b54f110134ac09b18db5b6038ecf7197c2085e","1909577c6e85c09d73ac7558f15d234c2c10f597d8576b826ba49a7dc2c8fc9e","3432513aaee54f48399687fa63f3a3a7c62bbbbaa3a3f6efdff29fb93b8b603f","ab0c9b3ce8b06e4a9747017a416e5dce81ec3ade725a71244c74761dc38bda6a","801583b34c0e919029ebe4b05a655c652adb57b00d93042f6735cba92b4c963e","a285ec66c9fcbfd223f402e7195c557705186f57d7357fdaf573bf969223ccf7","c62f51d784c91214bacbd8b57f8e2ade34b588a1e16fb80e0d6c7afce3f1f6e0","2b92303bf6edd7fa49f6ce8b896271d3667408d28d2961ee4aadee93fcb43c1f","f3a98f6ccbf6042d8c7d6c0a12605bab669987e9c2ceeb46c551df01d194975e","65e329d8ef5dcd73c1fc600cb0ea7dc64b224c5e380b3d3b4697248e2e00a2fd","0d7cf6cacf9ea0ddf8a34cd14ed632fee4b5721a60e696061e9cfd648048e41a","8b319636495513cca9ae76e612f2f8f43f0299f33d97339f04e4bfc746697bc5","f3772aaa181be0776d93da165131993450b3862600741ef55c5f809a54363617"],"prefix":"","decoder":"lite/","field":{"size":5182592,"parts":[["part-801583b34c0e9190.bin",1048576,"801583b34c0e919029ebe4b05a655c652adb57b00d93042f6735cba92b4c963e"],["part-a285ec66c9fcbfd2.bin",1048576,"a285ec66c9fcbfd223f402e7195c557705186f57d7357fdaf573bf969223ccf7"],["part-c62f51d784c91214.bin",1048576,"c62f51d784c91214bacbd8b57f8e2ade34b588a1e16fb80e0d6c7afce3f1f6e0"],["part-2b92303bf6edd7fa.bin",1048576,"2b92303bf6edd7fa49f6ce8b896271d3667408d28d2961ee4aadee93fcb43c1f"],["part-f3a98f6ccbf6042d.bin",988288,"f3a98f6ccbf6042d8c7d6c0a12605bab669987e9c2ceeb46c551df01d194975e"]],"raw":5206044},"chunks":{"game.wasm":{"size":6901775,"parts":[["lite/part-a5acf2e189fe439f.bin",1048576,"a5acf2e189fe439ff61d21168c6daefb2308f9e84f263bf1c933980d46ec0760"],["lite/part-988784085aac679a.bin",1048576,"988784085aac679aeff0afea8248aad535fb5b9f8069064fc676b574b7a949fb"],["lite/part-ea7d030525abae8a.bin",1048576,"ea7d030525abae8a3c810e058e253a93987997d36b0ff284a276694bcde4ed8c"],["lite/part-0e87e087c371ba35.bin",1048576,"0e87e087c371ba3506bb39041059812538a24c7c29ff50b24add2ce5ecd6ac36"],["lite/part-06f8cf12fec46c63.bin",1048576,"06f8cf12fec46c63858b5a30d732d0586d82a9147456bf30970c19c2a1365358"],["lite/part-5538edbc9d26cee0.bin",1048576,"5538edbc9d26cee0a51590c4ddd333d9f8ce2c108a1df1d21f520a2584886461"],["lite/part-05ec500072993857.bin",610319,"05ec5000729938574082756bf1d6c826bebdede5ef31bbfd3700f9c9a1feb73e"]]},"core-a03d5c154c12e705.pck":{"size":8287657,"parts":[["part-8ac9cc16b4d961cb.bin",1048576,"8ac9cc16b4d961cb8c53ce10b8795646f600a420b6bc01dd3b58f0dd7baeb6d9"],["part-a56c209361683a03.bin",1048576,"a56c209361683a030949c85b6266301366a3314663445597137a35910e2296b3"],["part-aa6ce48fc1e70b58.bin",1048576,"aa6ce48fc1e70b58bdb396935219f09baaf82fe4c5179fb1f48caadb1a865189"],["part-3aa277a5083aad58.bin",1048576,"3aa277a5083aad586b9e6a960633b2d0557622be28e3dbb414d24bb9cc972c67"],["part-bde410647f5237cd.bin",1048576,"bde410647f5237cdc87a096226b9d8c1233a065e875cc97acbf197b6f97793f9"],["part-a282a8822414c8bc.bin",1048576,"a282a8822414c8bcb50298d4e2965d0064ad40d7df078690f955f4c08ebcd361"],["part-0eb73064878bc12f.bin",1048576,"0eb73064878bc12f7dadab29a98e62b648cd61260cbc724fe631e9474ca33e7e"],["part-b5a48806b92b49b2.bin",947625,"b5a48806b92b49b23dc606a966e787f1303ca3108b1af04c98129955e972b676"]]}},"tablet":{"size":8345251,"raw":40184441,"parts":[["lite/part-a5c6a762b20c6644.bin",1048576,"a5c6a762b20c6644679afbec997b64943715560de344fd69e76ea7e87bad44b6"],["lite/part-047dd06f19443d02.bin",1048576,"047dd06f19443d02a4a4d17cc7750f65e9ccacea2fafe344c64b52b07102c274"],["lite/part-ebee4fde0ad1f5a2.bin",1048576,"ebee4fde0ad1f5a2a661f350da72c1e13440e74afdf9f07cbeef5608dbc530aa"],["lite/part-913a3efdb0a4b2a0.bin",1048576,"913a3efdb0a4b2a013ba34b3d82e8146da9a3f0d48cc9035a9289336c50be97c"],["lite/part-feea7d5cefe51087.bin",1048576,"feea7d5cefe510875d1fb53dfeb0bfeb31e2d774b47ae6507d9a3a6306e38624"],["lite/part-bbe809474776e8f8.bin",1048576,"bbe809474776e8f85895b1bec99ef69bc44dad1edb0d54dd00bfb559a078afab"],["lite/part-2e28cbd68635d971.bin",1048576,"2e28cbd68635d9716e363dc2822512629f7db12fb963f6b73fc8114dee455669"],["lite/part-fbeb878762779b83.bin",1005219,"fbeb878762779b830df97c71305b28c9235898e345b0ba220fb8f3d3c7c0e2ce"]]}};
 // Public builds have a verified manifest for both editions. Only public binary
 // chunks can use another route. Never send a cookie, referrer or save data.
 (()=>{
  const cfg=SQ.delivery, pending=new Map(), active=new Map()
+ const alternate=!!cfg.tablet&&launchLobby.alternate
+ if(alternate){
+  cfg.chunks['game.wasm']=cfg.tablet
+  SQ.files['game.wasm']=cfg.tablet.raw
+ }
  const total=Object.values(cfg.chunks).reduce((t,s)=>t+s.size,0)
  // Check mandatory browser features before downloading the engine.
  if(window.Engine){
@@ -264,7 +275,7 @@ window.launchLobby=(()=>{
  const label=document.getElementById('bytes'),tip=document.getElementById('tip')
  const started=performance.now(),samples=[[started,0]],requests=new Set(),lanes=new Map()
  let lastChange=started,lastUseful=0
- const stages=window.squadStartup={start:started,blocks:0,switches:0}
+ const stages=window.squadStartup={start:started,blocks:0,switches:0,alternate}
  const partCount=Object.values(cfg.chunks).reduce((n,s)=>n+s.parts.length,0)
  const remaining=()=>partCount-stages.blocks
  function interval(seconds){
@@ -438,8 +449,8 @@ window.launchLobby=(()=>{
  // Share six slots across the engine and pack. Whichever finishes first
  // frees its slots for the other, including when the engine is cached.
  // Release the large Brotli WASM heap before instantiating Godot on tablets.
- const serial=launchLobby.safe||/iPad|iPhone|iPod/.test(navigator.userAgent)||
-  (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
+ const serial=launchLobby.safe||launchLobby.tablet
+ window.squadReserveHeap=serial
  const packGate=serial?new Promise(ok=>{window.squadAllowPack=ok}):null
  let allowField
  const fieldGate=serial?new Promise(ok=>{allowField=ok}):null
@@ -1025,7 +1036,7 @@ function backing(){
  const menu=['start','hub','depot'].includes(body.dataset.screen);
  const width=parseFloat(canvas.style.width);
  const density=window.devicePixelRatio||1;
- const limit=window.launchLobby.safe?1280:menu?2880:1920;
+ const limit=window.launchLobby.safe?1280:window.launchLobby.tablet?1920:menu?2880:1920;
  const unit=Math.round(Math.min(limit,Math.max(1024,width*density))/8);
  if(canvas.width!==unit*8){canvas.width=unit*8;canvas.height=unit*5}
 }
@@ -1086,7 +1097,13 @@ window.squad={
   })
  },
  sheet(folder){return previews.get(folder)||null},
- music(){extra('theme.mp3?v=736').then(bytes=>{musicData=bytes})},
+ music(){
+  if(window.launchLobby.safe)return;
+  const load=()=>extra('theme.mp3?v=736').then(bytes=>{musicData=bytes})
+  // Keep music decoding out of the first frame on tablets.
+  if(window.launchLobby.tablet)document.addEventListener('pointerdown',load,{once:true,capture:true})
+  else load()
+ },
  takeMusic(){const bytes=musicData;musicData=null;return bytes},
  ...window.terrain,...window.launchLobby,landscape,
  zoom(){return magnification},
@@ -1256,7 +1273,7 @@ window.squadPrepareAudio=async()=>{
    sound.id='soundRetry';sound.textContent='无声 · 重新启动'
    sound.onclick=()=>{
     const url=new URL(location.href)
-    url.searchParams.delete('safe')
+    for(const key of ['safe','runtime'])url.searchParams.delete(key)
     location.replace(url.href)
    }
    $('#tools').appendChild(sound)
