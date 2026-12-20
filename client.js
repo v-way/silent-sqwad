@@ -126,7 +126,7 @@ $('#enter').onclick=async()=>{
  try{
    const missing=Engine.getMissingFeatures({threads:false});
    if(missing.length)throw Error('浏览器缺少 '+missing.join('、'));
-   const engine=new Engine({canvas,canvasResizePolicy:0,executable:'game',fileSizes:SQ.files,focusCanvas:true,ensureCrossOriginIsolationHeaders:false});
+   const engine=new Engine({canvas,canvasResizePolicy:0,executable:'game',mainPack:'game-0731a.pck',fileSizes:SQ.files,focusCanvas:true,ensureCrossOriginIsolationHeaders:false});
    await engine.startGame({onProgress:(n,total)=>{
      if(total>0)bar.value=n/total;
      tip.textContent=bar.value>=.999?'正在准备大厅…':'正在加载核心资源  '+Math.floor(bar.value*100)+'%';
