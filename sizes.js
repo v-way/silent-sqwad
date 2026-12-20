@@ -1,0 +1,1 @@
+window.SQ={"files": {"game.wasm": 39513091, "game.pck": 24919284}};

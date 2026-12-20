@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#07111d"><title>SilenT SqwaD · 撤离行动</title>
+<link rel="stylesheet" href="site.css"><link rel="icon" href="game.icon.png">
+<script defer src="sizes.js"></script><script defer src="game.js"></script><script defer src="maps.js"></script><script defer src="client.js"></script></head>
+<body data-screen="start">
+<div id="stage">
+<canvas id="canvas" tabindex="0" width="1280" height="800" aria-label="游戏画面"></canvas>
+<div id="controls">
+<div class="stick" id="move"><b>移动</b><i></i></div><div class="stick" id="aim"><b>开火</b><i></i></div>
+<div class="actions"><button data-op="med">治疗</button><button data-op="reload">换弹</button><button data-op="slot1">主武</button><button data-op="slot2">副手</button></div>
+<div class="interact"><button data-op="use">拾取 / 救援</button><button data-op="hold">互动</button><button data-op="loot">搜集</button></div>
+<div class="top"><button data-op="bag">背包</button><button data-op="map">地图</button><button data-op="pause">暂停</button></div>
+</div>
+<div id="close"><button data-op="bag">关闭背包</button><button data-op="map">关闭地图</button></div>
+<div id="intro">
+<section><small>LINE 07.31　 /　浏览器版</small><h1>SilenT SqwaD</h1><h2>撤离行动</h2>
+<p id="tip">直接进入大厅，高清地形随行加载。</p>
+<progress id="bar" max="1" value="0" hidden></progress><button class="main" id="enter">进入大厅</button>
+<button class="maps">地图下载</button></section></div>
+<div id="tools"><button class="maps">地图下载</button><button id="mode">触控</button><button id="wide">全屏</button></div>
+<button id="rotate">转屏</button>
+<div id="drawer" hidden><div class="sheet">
+<header><strong>高清地图</strong><button id="done">完成</button></header>
+<p>可单独下载，暂停后保留进度。清理地图不影响存档。</p>
+<div id="list"></div><small id="info" role="status">正在读取本机缓存…</small>
+</div></div></div></body></html>

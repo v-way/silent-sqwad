@@ -1,0 +1,60 @@
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030a12;color:#f1f4f8;font:15px system-ui,"Microsoft YaHei",sans-serif;overscroll-behavior:none}
+[hidden]{display:none!important}#stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden;--unit:clamp(34px,6.3vh,58px)}
+#stage.turned{transform:translate(-50%,-50%) rotate(90deg);--unit:clamp(34px,6.3vw,58px)}
+#canvas{position:absolute;outline:none;display:block}
+button{cursor:pointer;color:#fff;border:1px solid #96bdda73;background:#102333e8;border-radius:4px;font-weight:650;font-size:clamp(13px,1.15vw,18px);padding:.62em 1.05em}
+button:hover,button:active{border-color:#ffcc70;color:#ffcc70}button.main{background:#ffca61;color:#101722;border-color:#ffca61}
+#intro,#drawer{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(90deg,#07101e10,#06101ebd 55%,#040b14fa),url(cover.webp) 25% center/cover}
+section{margin-left:37%;width:52%;max-width:640px}h1{font-size:clamp(34px,min(6.7vw,13vh),90px);line-height:1;margin:.25em 0 .12em;letter-spacing:-.055em}
+h2{margin:0;font-size:clamp(19px,2.6vw,40px);letter-spacing:.25em;color:#ffd17a}p{color:#bfd0de;line-height:1.5;font-size:clamp(12px,1.2vw,17px)}
+small{color:#8fdccb;letter-spacing:.08em}section button{padding:.85em 1.55em;margin-right:6px}
+progress{display:block;accent-color:#fc6;width:90%;height:8px;margin:6px 0 14px;border:0}
+#drawer{background:#02080dc7;z-index:20}.sheet{width:min(92%,680px);max-height:97%;padding:clamp(10px,1.6vw,26px);background:#0b1826f7;border-top:3px solid #fc6;overflow:auto;touch-action:pan-y}
+.sheet *{touch-action:pan-y}header,.row,#tools,.top,.actions,.interact{display:flex;align-items:center;gap:7px}header{justify-content:space-between;font-size:1.3em}.row{border-top:1px solid #24394a;padding:9px 0}.row div{flex:1;min-width:0}.row span{color:#a5bfcd;font-size:12px;display:block;margin-top:3px}.row progress{margin:3px 0;width:94%;height:4px}.row button{min-width:58px}
+#tools,#rotate,#close{position:absolute;z-index:8}#tools{bottom:1%;left:50%;transform:translateX(-50%);white-space:nowrap}#tools button,#rotate{font-size:12px;padding:6px 10px}
+#rotate{top:1%;left:1%;display:none}body.portrait #rotate{display:block}
+body:not([data-screen=start]) #intro,body[data-screen=start] #tools .maps,body:not([data-screen=hub]):not([data-screen=start]) #tools{display:none}
+#controls,#close,#close button{display:none}body.touch:is([data-screen=field],[data-screen=loot]) #controls,body.touch #close,body[data-screen=bag] #close [data-op=bag],body[data-screen=map] #close [data-op=map]{display:block}
+#close{bottom:2%;left:50%;transform:translateX(-50%)}#controls{position:absolute;inset:0;pointer-events:none}
+#controls button,.stick{pointer-events:auto;opacity:.84;touch-action:none}#controls button{height:var(--unit);min-width:var(--unit);padding:0 .7em;font-size:clamp(12px,1.25vw,17px)}
+.stick{position:absolute;width:calc(var(--unit)*2.85);aspect-ratio:1;border-radius:100%;background:#07112090;border:1px solid #bdd5ecb5;display:grid;place-items:center}
+.stick b{font-size:13px;pointer-events:none;z-index:1}.stick i{position:absolute;border-radius:50%;width:46%;height:46%;background:#9ed2e265;border:2px solid #cee3f0a3;pointer-events:none}
+#move{left:7%;bottom:12%}#aim{right:7%;bottom:12%;border-color:#ffc14a}#aim i{background:#fbaf3959}
+.actions,.interact,.top{position:absolute;gap:4px}.top{top:2%;right:20%}.actions{bottom:1.5%;right:4%}.interact{bottom:calc(13% + var(--unit)*3);right:4%}
+[data-op=use]{background:#795411ef;border-color:#ffc658}body[data-screen=loot] #move{left:29%;bottom:6%}
+body.portrait #stage:not(.turned) section{width:90%;margin:0}body.portrait #stage:not(.turned) #intro{background-position:20%;background-image:linear-gradient(0deg,#040c16dd,#040c1688),url(cover.webp)}
+body.portrait #stage:not(.turned) #move{bottom:12%;left:6%}body.portrait #stage:not(.turned) .interact{bottom:calc(13% + var(--unit)*3);right:2%}
+@media(max-height:500px),(max-width:500px){.sheet{padding:8px 14px}.row{padding:3px 0;font-size:13px}.row span{font-size:11px}.sheet button{padding:5px 8px}.sheet p{margin:4px 0}#tools{bottom:0}#tools button{font-size:11px;padding:4px 7px}}
+button:disabled:not(.main){opacity:.45}
+body[data-screen=hub] #tools{bottom:1px}
+body[data-screen=hub] #tools button{height:30px;padding:0 10px}
+body[data-screen=hub] #canvas{margin-top:-17px}
+.top{right:auto;left:50%;transform:translateX(-50%);top:10%}
+.wings .top{right:1.2%;left:auto;transform:none;flex-direction:column;top:8%}
+.wings #move{left:2.5%}.wings #aim{right:2.5%}
+body.portrait #stage:not(.turned) .top{top:9%}
+#controls button:active,.stick:active{background-color:#356075}
+body.portrait #stage:not(.turned) .interact{bottom:26%}
+body.portrait #stage:not(.turned) .stick{width:min(29vw,125px);bottom:9%!important}
+body.portrait #stage:not(.turned) .actions{bottom:1%}
+#drawer[hidden]{display:none}#drawer{touch-action:pan-y}
+.row.chosen{background:#173047;box-shadow:inset 3px 0 #ffcb63;padding-left:10px}
+body[data-screen=loot] .wings #move{left:2.5%;bottom:12%}
+body[data-screen=loot] #move{left:7%;bottom:22%}
+body.portrait #stage:not(.turned) #move{left:6%;bottom:9%}
+body.portrait #stage:not(.turned) #rotate{top:3%;left:4%}
+body.portrait #stage:not(.turned) .top{top:17%}
+body.portrait #stage:not(.turned) .interact{left:0;right:0;justify-content:center}
+body.portrait #stage:not(.turned) .actions{left:0;right:0;justify-content:center}
+body.portrait #stage:not(.turned){background:radial-gradient(ellipse at 40% 60%,#132f43,#050b13)}
+body.portrait #stage:not(.turned) .stick{background:#132737}
+body.portrait #stage:not(.turned) #canvas{box-shadow:0 1px 0 #567285,0 -1px 0 #567285}
+body[data-screen=depot] #canvas{margin-top:-17px}
+body[data-screen=depot] #rotate{display:none}
+#controls button{touch-action:none}
+/* Keep tablet controls in the top letterbox, clear of the raid timer. */
+@media (orientation:landscape) and (max-aspect-ratio:7/5){
+ #stage:not(.wings) .top{top:0;height:calc((100vh - 62.5vw)/2);align-items:center}
+ #stage:not(.wings) .top button{height:min(var(--unit),calc((100vh - 62.5vw)/2 - 4px))}
+}
