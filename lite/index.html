@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#07111d"><title>SilenT SqwaD · 撤离行动</title>
+<link rel="preload" href="cover.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="site.css"><link rel="icon" href="game.icon.png">
+<script defer src="sizes.js"></script><script defer src="game.js"></script><script defer src="maps.js"></script><script defer src="core.js"></script><script defer src="client.js"></script><link rel="license" href="FONT-LICENSE.txt"><link rel="license" href="GODOT-LICENSE.txt"><link rel="license" href="GODOT-COPYRIGHT.txt"><link rel="license" href="decoder/LICENSE-MIT.txt"></head>
+<body data-screen="start">
+<div id="stage">
+<canvas id="canvas" tabindex="0" width="1280" height="800" aria-label="游戏画面"></canvas>
+<div id="controls">
+<div class="stick" id="move" aria-label="移动"><i><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M11 8l5-5 5 5M11 24l5 5 5-5M8 11l-5 5 5 5M24 11l5 5-5 5"/></svg></i></div>
+<div class="stick" id="aim" aria-label="瞄准和开火"><i><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M6 22l12-12 7 7-12 12zM20 8q5-4 10-5-1 6-4 11zM8 20l7 7M4 12l6-6M18 30l9-9"/></svg></i></div>
+<div class="actions"><button data-op="med" aria-label="治疗"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="8" width="26" height="20" rx="5"/><path d="M11 8V5h10v3M16 13v10m-5-5h10" stroke-width="3"/></svg></button><button data-op="reload" aria-label="换弹"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M5 15a11 11 0 0 1 19-7l3 4m0-8v8h-8M27 17A11 11 0 0 1 8 24l-3-4m0 8v-8h8"/><path d="M14 21V13l2-3 2 3v8z" fill="currentColor"/></svg></button></div>
+<div class="interact"><button data-op="use">拾取</button><button data-op="hold">按住互动</button><button data-op="loot">搜集</button></div>
+<div class="top"><button data-op="bag" aria-label="背包"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6V3h8v3M6 26V13a10 8 0 0 1 20 0v13q0 3-3 3H9q-3 0-3-3ZM11 13h10"/><rect x="10" y="18" width="12" height="8" rx="2"/><path d="M3 17v7m26-7v7"/></svg></button><button data-op="pause" aria-label="暂停"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M11 7v18M21 7v18" stroke-width="5"/></svg></button></div>
+<div id="touchHud"><button data-op="slot1" aria-label="主武器"></button><button data-op="slot2" aria-label="副手"></button><button data-op="map" aria-label="地图"></button></div>
+</div>
+<div id="close"><button data-op="bag">关闭背包</button><button data-op="map">关闭地图</button></div>
+<div id="intro">
+<section id="loading"><small>撤离行动　 /　 LINE 07.39 LITE</small>
+<h1>SilenT SqwaD</h1>
+<div id="load-status"><span id="tip" role="status">正在连接…</span><strong id="percent"></strong></div>
+<div id="meter"><div id="fill"></div></div>
+<span id="bytes"></span><button id="retry" class="main" hidden>重新连接</button>
+</section></div>
+<div id="tools"><button class="maps">地图缓存</button><button id="mode">触控</button><button id="wide">全屏</button></div>
+<button id="rotate">转屏</button>
+<div id="drawer" hidden><div class="sheet">
+<header><strong>本机地图缓存</strong><button id="done">完成</button></header>
+<p>五张地图已包含在游戏内。预生成仅使用本机存储，清理地图不影响存档。</p>
+<div id="list"></div><small id="info" role="status">正在读取本机缓存…</small>
+</div></div></div><script src="lobby.js"></script></body></html>
