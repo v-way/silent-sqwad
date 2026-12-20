@@ -105,7 +105,7 @@ body[data-screen=bag] [data-op=bag]::after{content:'关闭'}
 .row button:disabled{opacity:.52;cursor:default}
 #detailStatus{position:absolute;top:20%;left:50%;transform:translateX(-50%);pointer-events:none;background:#061827ce;color:#ffdf9b;padding:5px 10px;border-radius:5px;font-size:12px;white-space:nowrap}
 </style><link rel="icon" href="game.icon.png">
-<script>window.SQ={"pack":"core-4b6c24b73db5b147.pck","files":{"game.wasm":39513091,"core-4b6c24b73db5b147.pck":17495040},"chunks":{"game.wasm":{"size":10114183,"parts":[["part-13ca42a3020a1748.bin",1048576],["part-8c14ebb162b99a8d.bin",1048576],["part-a7eb35653d154d96.bin",1048576],["part-a3c73a86fdd60185.bin",1048576],["part-74e6faf2426f70dd.bin",1048576],["part-476c00ddeecf3800.bin",1048576],["part-708aa965980ee9f4.bin",1048576],["part-fef83884bfd94510.bin",1048576],["part-37ee2bd351bfff2e.bin",1048576],["part-80127e98f4d7633b.bin",676999]]},"core-4b6c24b73db5b147.pck":{"size":14048324,"parts":[["part-bd6bee072aaf8c59.bin",1048576],["part-d7ee9548a1d4bc3a.bin",1048576],["part-3771d72a4a51c296.bin",1048576],["part-4cbef87a7d7c4f88.bin",1048576],["part-1209840173b175e0.bin",1048576],["part-3e005fdc579f318a.bin",1048576],["part-214b0ca3ee7a8553.bin",1048576],["part-c1ce3153d45f9fd5.bin",1048576],["part-53fe0ccf56c4fada.bin",1048576],["part-12df058bb3497170.bin",1048576],["part-72bc63713f16c979.bin",1048576],["part-29ea4571c99cdda6.bin",1048576],["part-3c4b7d9256bbd242.bin",1048576],["part-169ffa0b13249442.bin",416836]]}}};</script><script defer src="game-17a2d6410132cab3.js"></script><link rel="license" href="FONT-LICENSE.txt"><link rel="license" href="GODOT-LICENSE.txt"><link rel="license" href="GODOT-COPYRIGHT.txt"></head>
+<script>window.SQ={"files":{"game.wasm":39513091,"core-4b6c24b73db5b147.pck":17495040},"pack":"core-4b6c24b73db5b147.pck"};</script><script defer src="game-17a2d6410132cab3.js"></script><link rel="license" href="FONT-LICENSE.txt"><link rel="license" href="GODOT-LICENSE.txt"><link rel="license" href="GODOT-COPYRIGHT.txt"></head>
 <body data-screen="start">
 <div id="stage">
 <canvas id="canvas" tabindex="0" width="1280" height="800" aria-label="游戏画面"></canvas>
@@ -121,9 +121,9 @@ body[data-screen=bag] [data-op=bag]::after{content:'关闭'}
 <div id="intro">
 <section id="loading"><small>撤离行动　 /　 LINE 07.40</small>
 <h1>SilenT SqwaD</h1>
-<div id="load-status"><span id="tip" role="status">正在连接…</span><strong id="percent"></strong></div>
+<div id="load-status"><span id="tip" role="status">正在检查本机游戏资源…</span><strong id="percent"></strong></div>
 <div id="meter"><div id="fill"></div></div>
-<span id="bytes"></span><button id="retry" class="main" hidden>重新连接</button>
+<span id="bytes"></span><button id="retry" class="main" hidden>继续下载</button>
 </section></div>
 <div id="tools"><button class="maps">地图下载</button><button id="mode">触控</button><button id="wide">全屏</button></div>
 <button id="rotate">转屏</button>
@@ -153,77 +153,198 @@ window.launchLobby=(()=>{
   }
  }
 })();
-</script><script>'use strict';
-// The engine requests its two files concurrently. Fetch independent pieces
-// and stream them to the engine in order, retaining successful retries.
-const pendingCore=new Map();
-window.readCore=async function(file){
- if(pendingCore.has(file)){
-  const entry=pendingCore.get(file);
-  pendingCore.delete(file);
-  return entry
+</script><script>window.SQ.delivery={"rev":"ec9084708824e1d83a06dabf1b5af05db81994f4","keep":["a5acf2e189fe439ff61d21168c6daefb2308f9e84f263bf1c933980d46ec0760","988784085aac679aeff0afea8248aad535fb5b9f8069064fc676b574b7a949fb","ea7d030525abae8a3c810e058e253a93987997d36b0ff284a276694bcde4ed8c","0e87e087c371ba3506bb39041059812538a24c7c29ff50b24add2ce5ecd6ac36","06f8cf12fec46c63858b5a30d732d0586d82a9147456bf30970c19c2a1365358","5538edbc9d26cee0a51590c4ddd333d9f8ce2c108a1df1d21f520a2584886461","05ec5000729938574082756bf1d6c826bebdede5ef31bbfd3700f9c9a1feb73e","3071bb8e9b3afc36c18c6cbe28d4198ca91fca84504c8f6893b2784e2d4387b5","0e6b7bfc40c0349ca670101443a2a0be9f20efc553c0bd1d2e54c9496881eefd","c9d52d80bf9a33b0bc298d94a63082f9acd44ffc2b0f29c49e3f3c08f163c121","e92732673cac076a02fbd024221b5068cc9109baba259716f698ead0a8c974e1","3de2a5359120290775f3df0da6c34e207da1a35db73ec191517d3c363196c8e3","33fbe5460d7eb770771857c24bfbe38b2c501684545f4fe10b36628148a996a2","0aa168287d72ebf29ddc48bfdd7af9dadd89a718488e30bf672bb708284f593f","dca2135c60461bc360f43eb83dc1fe051c377e502e823c00fc365a1e9d56ba51","90117ccd3533750fbdf1cb3189c9454e66e3395eefcd35d4dc2ffe1e46c9e09f","9233f2adf841c7b5480b9bb65d1c2ce71a5ba2e730aeff824ea6b4bda638c2a4","58d7d507126132bc646e70112ab593714f6cb063103b4c94b59467987853721b","7fb235275c94a0b113dce6dd2af0af33e30471b5e40416b85401e9f05d93fe29","67ed5fc86e80dee6cfc450d8a60912766310fd243950a0b0a6f135a40a5b677b","8052ea2bb219550db6244ae0c63e737b9e6f011f2b0307b6907bcb6c97eb854d","3c3e187c34f965ed5112367a7e778baff8d13336bb4cde1b3429a70a0b34dfe6","57ed0fadb92ad2d3ba42bfb29b08f3938464a08b07d6af21133c698d4f32161f","d4f2714fba171270ac072c4b006c00d41e7888b5305d847555be2b10c82ae9eb","5ed0792632b20e05951fd962c6d96606da06af923356fc2413ed48b034ec01b1","de59e32b4f61282627779296ea296a8cbd2a29379e4605b754321c75f159cd0f","0012c14b6f3eefda8d9b3324840096b6df0723b75a6ffb1018d04e3cc4680e05","6a34da6e4a6da6c199dd5a7e5b3d519a49ec442409ed33be79eb24e183ea1a1d","ba522da8e4d38ca3831c87b78f652f559ac08f52f2d9b3544e1f17b0eb921c77","b8f4005578ff37ddc2c70f5c5505bfc0c5b939d90584abb9ed6616c97798ef26","75bfd72df0e37aa5b716707167386974180d40b4fa31da31882be05075598468"],"prefix":"","decoder":"lite/","chunks":{"game.wasm":{"size":6901775,"parts":[["lite/part-a5acf2e189fe439f.bin",1048576,"a5acf2e189fe439ff61d21168c6daefb2308f9e84f263bf1c933980d46ec0760"],["lite/part-988784085aac679a.bin",1048576,"988784085aac679aeff0afea8248aad535fb5b9f8069064fc676b574b7a949fb"],["lite/part-ea7d030525abae8a.bin",1048576,"ea7d030525abae8a3c810e058e253a93987997d36b0ff284a276694bcde4ed8c"],["lite/part-0e87e087c371ba35.bin",1048576,"0e87e087c371ba3506bb39041059812538a24c7c29ff50b24add2ce5ecd6ac36"],["lite/part-06f8cf12fec46c63.bin",1048576,"06f8cf12fec46c63858b5a30d732d0586d82a9147456bf30970c19c2a1365358"],["lite/part-5538edbc9d26cee0.bin",1048576,"5538edbc9d26cee0a51590c4ddd333d9f8ce2c108a1df1d21f520a2584886461"],["lite/part-05ec500072993857.bin",610319,"05ec5000729938574082756bf1d6c826bebdede5ef31bbfd3700f9c9a1feb73e"]]},"core-4b6c24b73db5b147.pck":{"size":13399602,"parts":[["part-3071bb8e9b3afc36.bin",1048576,"3071bb8e9b3afc36c18c6cbe28d4198ca91fca84504c8f6893b2784e2d4387b5"],["part-0e6b7bfc40c0349c.bin",1048576,"0e6b7bfc40c0349ca670101443a2a0be9f20efc553c0bd1d2e54c9496881eefd"],["part-c9d52d80bf9a33b0.bin",1048576,"c9d52d80bf9a33b0bc298d94a63082f9acd44ffc2b0f29c49e3f3c08f163c121"],["part-e92732673cac076a.bin",1048576,"e92732673cac076a02fbd024221b5068cc9109baba259716f698ead0a8c974e1"],["part-3de2a53591202907.bin",1048576,"3de2a5359120290775f3df0da6c34e207da1a35db73ec191517d3c363196c8e3"],["part-33fbe5460d7eb770.bin",1048576,"33fbe5460d7eb770771857c24bfbe38b2c501684545f4fe10b36628148a996a2"],["part-0aa168287d72ebf2.bin",1048576,"0aa168287d72ebf29ddc48bfdd7af9dadd89a718488e30bf672bb708284f593f"],["part-dca2135c60461bc3.bin",1048576,"dca2135c60461bc360f43eb83dc1fe051c377e502e823c00fc365a1e9d56ba51"],["part-90117ccd3533750f.bin",1048576,"90117ccd3533750fbdf1cb3189c9454e66e3395eefcd35d4dc2ffe1e46c9e09f"],["part-9233f2adf841c7b5.bin",1048576,"9233f2adf841c7b5480b9bb65d1c2ce71a5ba2e730aeff824ea6b4bda638c2a4"],["part-58d7d507126132bc.bin",1048576,"58d7d507126132bc646e70112ab593714f6cb063103b4c94b59467987853721b"],["part-7fb235275c94a0b1.bin",1048576,"7fb235275c94a0b113dce6dd2af0af33e30471b5e40416b85401e9f05d93fe29"],["part-67ed5fc86e80dee6.bin",816690,"67ed5fc86e80dee6cfc450d8a60912766310fd243950a0b0a6f135a40a5b677b"]]}}};
+// Public builds have a verified manifest for both editions. Only public binary
+// chunks can use another route. Never send a cookie, referrer or save data.
+(()=>{
+ const cfg=SQ.delivery, pending=new Map(), active=new Map()
+ const total=Object.values(cfg.chunks).reduce((t,s)=>t+s.size,0)
+ const routes=['']
+ if(location.hostname==='v-way.github.io' && crypto.subtle && !location.search.includes('direct=1')){
+  routes.push('https://cdn.jsdelivr.net/gh/v-way/silent-sqwad@'+cfg.rev+'/',
+              'https://raw.githubusercontent.com/v-way/silent-sqwad/'+cfg.rev+'/')
  }
- const spec=SQ.chunks[file];
- if(!spec||!window.DecompressionStream)return fetch(file);
- const total=Object.values(SQ.chunks).reduce((n,s)=>n+s.size,0);
- const parts=new Array(spec.parts.length);
- let next=0,emit=0;
- const type=file.endsWith('.wasm')?'application/wasm':'application/octet-stream';
- async function read(i){
-  const [path,size]=spec.parts[i];
-  let reported=0;
-  for(let attempt=0;attempt<3;attempt++){
-   const controller=new AbortController();
-   let timer;
-   function timeout(){clearTimeout(timer);timer=setTimeout(()=>controller.abort(),18000+attempt*12000)}
-   timeout();
-   try{
-    const res=await fetch(path,{signal:controller.signal,cache:attempt?'reload':'force-cache'});
-    if(!res.ok)throw Error(String(res.status));
-    const data=new Uint8Array(size),reader=res.body.getReader();
-    let offset=0;
-    while(true){
-     const {value,done}=await reader.read();
-     if(done)break;
-     timeout();
-     data.set(value,offset);offset+=value.length;
-     if(offset>reported){
-      window.coreProgress=(window.coreProgress||0)+offset-reported;
-      reported=offset;
-      if(coreProgress<total)launchLobby.progress(coreProgress,total)
-     }
-    }
-    if(offset!==size)throw Error('incomplete download');
-    return data
-   }catch(err){if(attempt===2)throw err}finally{clearTimeout(timer)}
-  }
- }
- const stream=new ReadableStream({start(ctrl){
-  async function worker(){
-   while(next<parts.length){
-    const i=next++;
-    parts[i]=await read(i);
-    if(coreProgress===total)launchLobby.progress(total,total);
-    while(parts[emit]){ctrl.enqueue(parts[emit]);parts[emit++]=null}
+ const request=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})
+ const db=(async()=>{
+  try{
+   const r=indexedDB.open('sqwad-startup-v1',1)
+   r.onupgradeneeded=()=>r.result.createObjectStore('blocks')
+   const store=await request(r)
+   const valid=new Set(cfg.keep)
+   const keys=await request(store.transaction('blocks').objectStore('blocks').getAllKeys())
+   const old=keys.filter(k=>!valid.has(k))
+   if(old.length){
+    const table=store.transaction('blocks','readwrite').objectStore('blocks')
+    for(const k of old)table.delete(k)
    }
+   return store
+  }catch{return null}
+ })()
+ const timeout=(ms,value)=>new Promise(ok=>setTimeout(()=>ok(value),ms))
+ const cache=Promise.race([db,timeout(700,null)])
+ const verified=async(bytes,size,key)=>{
+  if(!bytes||bytes.byteLength!==size)return false
+  if(!crypto.subtle)return true
+  const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))
+  return Array.from(hash,x=>x.toString(16).padStart(2,'0')).join('')===key
+ }
+ let done=0,local=0,started=performance.now(),chosen=0,probe=0
+ const scores=routes.map(()=>0)
+ const label=document.getElementById('bytes')
+ let updateAt=0
+ function progress(){
+  if(performance.now()<updateAt)return
+  updateAt=performance.now()+90
+  const n=done+Array.from(active.values()).reduce((a,b)=>a+b,0)
+  launchLobby.progress(Math.min(n,total-1),total)
+  const seconds=(performance.now()-started)/1000
+  if(seconds>6&&n>local&&n<total){
+   const left=Math.ceil((total-n)*seconds/(n-local))
+   document.getElementById('tip').textContent=left>60?'预计还需 '+Math.ceil(left/60)+' 分钟':'预计还需 '+left+' 秒'
   }
-  Promise.all(Array.from({length:4},worker)).then(()=>{ctrl.close()},err=>{next=parts.length;ctrl.error(err);launchLobby.fail()})
- }});
- return new Response(stream.pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':type}})
-};
-
-// Start both transfers while the engine loader script is still in flight.
-// The engine consumes the two streams as soon as it is ready.
-if(window.DecompressionStream){
- launchLobby.progress(0,Object.values(SQ.chunks).reduce((n,s)=>n+s.size,0));
- for(const name of Object.keys(SQ.chunks))pendingCore.set(name,window.readCore(name))
-}
+  if(local)label.textContent+=' · 本机 '+(local/1048576).toFixed(1)+' MB'
+  if(seconds>2&&n>local)label.textContent+=' · '+Math.round((n-local)/seconds/1024)+' KB/s'
+ }
+ async function block([path,size,key]){
+  const store=await cache
+  if(store && crypto.subtle){
+   try{
+    const bytes=await Promise.race([request(store.transaction('blocks').objectStore('blocks').get(key)),timeout(1200,null)])
+    if(await verified(bytes,size,key)){local+=size;done+=size;progress();return bytes}
+   }catch{}
+  }
+  const index=probe++
+  const order=routes.map((_,i)=>i).sort((a,b)=>scores[b]-scores[a])
+  if(index<routes.length)order.unshift(...order.splice(order.indexOf(index),1))
+  const controllers=[]
+  async function get(id,attempt){
+   const ctrl=new AbortController()
+   controllers.push(ctrl)
+   let timer
+   const reset=()=>{clearTimeout(timer);timer=setTimeout(()=>ctrl.abort(),12000+attempt*6000)}
+   const start=performance.now()
+   try{
+    reset()
+    const url=routes[id]?routes[id]+cfg.prefix+path:path
+    const r=await fetch(url,{cache:attempt?'reload':'force-cache',credentials:'omit',referrerPolicy:'no-referrer',signal:ctrl.signal})
+    if(!r.ok)throw Error(String(r.status))
+    const bytes=new Uint8Array(size)
+    let offset=0
+    if(r.body&&r.body.getReader){
+     const reader=r.body.getReader()
+     while(true){
+      const next=await reader.read()
+      if(next.done)break
+      reset();bytes.set(next.value,offset);offset+=next.value.length
+      if(offset>(active.get(key)||0)){active.set(key,offset);progress()}
+     }
+    }else{
+     const data=await r.arrayBuffer();bytes.set(new Uint8Array(data));offset=data.byteLength
+    }
+    if(offset!==size||!await verified(bytes,size,key))throw Error('资源校验失败')
+    scores[id]=size/Math.max(1,performance.now()-start)
+    chosen=scores.indexOf(Math.max(...scores))
+    return bytes
+   }catch(e){if(!ctrl.signal.aborted)scores[id]=-1;throw e}
+   finally{clearTimeout(timer)}
+  }
+  // Only race a stalled transfer. A slow but progressing link is not a failure.
+  let bytes
+  try{
+   const primary=get(order[0],0)
+   if(routes.length>1){
+    const early=await Promise.race([primary.catch(()=>false),timeout(2800,null)])
+    if(early)bytes=early
+    else if(early===false||!active.get(key)||(chosen!==order[0]&&scores[chosen]>(active.get(key)||0)/1000)){
+     const alt=chosen===order[0]?order[1]:chosen
+     const backup=get(alt,1)
+     bytes=await new Promise((ok,no)=>{
+      let failures=0
+      for(const p of [primary,backup])p.then(ok,()=>{if(++failures===2)no(Error('连接中断'))})
+     })
+    }
+   }
+   if(!bytes)bytes=await primary
+  }catch{
+   for(const id of [...order.slice(1),0,0]){
+    try{bytes=await get(id,2);break}catch{}
+   }
+  }finally{
+   for(const ctrl of controllers)ctrl.abort()
+   active.delete(key)
+  }
+  if(!bytes)throw Error('下载中断')
+  done+=size;progress()
+  if(store&&crypto.subtle){
+   try{store.transaction('blocks','readwrite').objectStore('blocks').put(bytes,key)}catch{}
+  }
+  return bytes
+ }
+ async function core(file,spec){
+  const pieces=new Array(spec.parts.length)
+  let next=0
+  async function run(){
+   while(next<pieces.length){const i=next++;pieces[i]=await block(spec.parts[i])}
+  }
+  await Promise.all(Array.from({length:3},run))
+  if(done===total)launchLobby.progress(total,total)
+  const packed=new Uint8Array(spec.size)
+  let offset=0
+  for(const part of pieces){packed.set(part,offset);offset+=part.byteLength}
+  const raw=await decode(file,packed)
+  if(raw.byteLength!==SQ.files[file])throw Error('解压长度异常')
+  if(window.installGround&&file==='game.pck')await installGround(raw)
+  return new Response(raw,{headers:{'Content-Type':file.endsWith('.wasm')?'application/wasm':'application/octet-stream'}})
+ }
+ let worker
+ const waiting=new Map()
+ function disableWorker(){
+  if(worker)worker.terminate()
+  worker=null
+  for(const job of waiting.values())job.reject(Error('解压组件加载失败'))
+ }
+ try{
+  worker=new Worker(cfg.decoder+'unpack.js',{type:'module'})
+  worker.onmessage=({data})=>{
+   const job=waiting.get(data.file)
+   if(!job)return
+   if(data.error)job.reject(Error(data.error));else job.resolve(data.raw)
+  }
+  worker.onerror=event=>{event.preventDefault();disableWorker()}
+ }catch{disableWorker()}
+ async function decode(file,packed){
+  if(worker){
+   let timer
+   try{
+    return await new Promise((resolve,reject)=>{
+     waiting.set(file,{resolve,reject})
+     timer=setTimeout(disableWorker,20000)
+     worker.postMessage({file,packed})
+    })
+   }catch{}finally{clearTimeout(timer);waiting.delete(file)}
+  }
+  const mod=await import('./'+cfg.decoder+'decoder/index.js')
+  return (await mod.default).decompress(packed)
+ }
+ window.readCore=file=>{
+  const entry=pending.get(file)
+  // Keep a rejected promise for engine retries so a failed chunk never
+  // silently turns into a full uncompressed download.
+  if(!entry)return Promise.reject(Error('资源不可用'))
+  return entry.then(response=>{pending.delete(file);return response})
+ }
+ progress()
+ for(const [file,spec] of Object.entries(cfg.chunks))pending.set(file,core(file,spec))
+ Promise.all(pending.values()).then(()=>worker?.terminate(),e=>{
+  console.error(e);worker?.terminate();launchLobby.fail('连接中断，点此继续下载')
+ })
+})()
 </script><script>'use strict';
 window.terrain=(()=>{
  const names={frost:'霜线试验站',port:'潮汐港',ridge:'赤岩矿区',dam:'云岭水库',polar:'极夜冻原'};
  const info=document.querySelector('#info'),list=document.querySelector('#list');
- let db,spec,active='',wanted=[],generation=0,inProgress=0,download='';
- const saved=new Set(), memory=new Map(), jobs=new Map(), ready=new Map(), errors={}, ui={};
+ let db,spec,active='',wanted=[],task=null,download='';
+ const saved=new Set(), memory=new Map(), ready=new Map(), errors={}, ui={};
  const key=(m,i)=>m+'/'+i+'-'+spec[m][i][1];
  const size=n=>(n/1048576).toFixed(1)+' MB';
  const promise=req=>new Promise((ok,no)=>{req.onsuccess=()=>ok(req.result);req.onerror=()=>no(req.error)});
@@ -245,9 +366,12 @@ window.terrain=(()=>{
    part.forEach(([n],i)=>{total+=n;if(saved.has(key(m,i))){bytes+=n;count++}});
    const full=count===part.length;
    u.text.textContent=(full?'已缓存 · ':bytes?size(bytes)+' / ':'')+size(total);
-   u.bar.value=bytes/total;
-   u.btn.textContent=running?'暂停 '+Math.floor(100*bytes/total)+'%':full?'已下载':bytes?'继续':'下载';
-   u.btn.disabled=!db||full||!!download&&!running;
+   const partial=running?Array.from(task.bytes.values()).reduce((a,b)=>a+b,0):0;
+   const ratio=full?1:Math.min(.999,(bytes+partial)/total);
+   if(running)u.text.textContent=size(bytes+partial)+' / '+size(total)+' · '+count+'/'+part.length+' 块已保存';
+   u.bar.value=ratio;
+   u.btn.textContent=running?'暂停 '+Math.floor(100*ratio)+'%':full?'已下载':bytes?'继续':'下载';
+   u.btn.disabled=!db||full||u.clearing===true;
    u.clear.disabled=!db||running||!bytes;
    u.div.dataset.count=count
  }
@@ -271,110 +395,186 @@ window.terrain=(()=>{
      const [btn,clear]=div.querySelectorAll('button');
      ui[m]={div,text:div.querySelector('span'),bar:div.querySelector('progress'),btn,clear};
      list.appendChild(div);
-     btn.onclick=()=>batch(m);
+     btn.onclick=()=>{
+       if(download===m){stop();note(name+'已暂停，保留已完成的地形。')}
+       else start(m)
+     };
      clear.onclick=async()=>{
+       ui[m].clearing=true;btn.disabled=clear.disabled=true;
        const keys=spec[m].map((_,i)=>key(m,i));
-       const store=storage('readwrite');
        try{
-         await Promise.all(keys.map(k=>promise(store.delete(k))));
+         const store=storage('readwrite');
+         await new Promise((ok,no)=>{
+           store.transaction.oncomplete=ok;store.transaction.onabort=no;
+           for(const k of keys)store.delete(k)
+         });
          keys.forEach(k=>{saved.delete(k);memory.delete(k)});
          note(name+'已清理，仍可直接开局。');refresh(m)
-       }catch{note('清理失败，请检查浏览器存储权限。')}
+       }catch{note('清理失败，请检查浏览器存储权限。')}finally{ui[m].clearing=false;refresh(m)}
      };
    }
    refreshAll();note(db?'下载保存在当前浏览器，换设备后需要重新下载。':'浏览器存储不可用，仍可在线进入对局。');
    if(pending){const id=pending;pending='';start(id)}
    pump()
  }
+ function stop(){
+   if(!task)return;
+   const old=task;
+   task=null;download='';
+   old.controller.abort();
+   refreshAll()
+ }
  function start(m){
-   if(!names[m])return;
+   if(!names[m]||ui[m]?.clearing)return;
    if(!ui[m]){pending=m;note('正在准备地图…');return}
    if(!db){note('无法写入本机缓存，请允许网站存储。对局中仍会在线加载。');return}
    if(download===m)return;
-   if(download)batch(download);
    if(+ui[m].div.dataset.count===spec[m].length){note(names[m]+'高清地图已下载');return}
-   batch(m)
+   stop();batch(m)
  }
- async function load(m,i,save){
-   const id=key(m,i);
-   let job=jobs.get(id);
-   if(!job){
-     job=(async()=>{
-       if(memory.has(id))return memory.get(id);
-       if(db&&saved.has(id)){
-         const data=await promise(storage().get(id)).catch(()=>null);
-         if(data&&data.byteLength===spec[m][i][0])return data;
-         saved.delete(id);refresh(m)
-       }
-       for(let attempt=0;;attempt++){
-       const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),20000);
-       try{
-         const r=await fetch('terrain/'+m+'/'+i+'.webp?v='+spec[m][i][1],{signal:ac.signal,cache:attempt?'reload':'default'});
-         if(!r.ok)throw Error('地图请求失败');
-         const data=await r.arrayBuffer();
-         if(data.byteLength!==spec[m][i][0])throw Error('地图块不完整');
-         if(window.crypto?.subtle){
-           const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',data));
-           const hex=Array.from(hash.slice(0,8),b=>b.toString(16).padStart(2,'0')).join('');
-           if(hex!==spec[m][i][1])throw Error('地图版本不符')
-         }
-         return data
-       }catch(error){
-         if(attempt>=2)throw error;
-         await new Promise(resolve=>setTimeout(resolve,500*(attempt+1)))
-       }finally{clearTimeout(timer)}
-       }
-     })();jobs.set(id,job)
+ function tick(job,i,received){
+   if(task!==job)return;
+   job.bytes.set(i,received);
+   if(performance.now()>job.nextUpdate){
+     job.nextUpdate=performance.now()+180;
+     refresh(job.map)
+   }
+ }
+ async function readTile(m,i,signal,attempt,job){
+   const [length,digest]=spec[m][i],path='terrain/'+m+'/'+i+'.webp';
+   const rev=window.SQ?.delivery?.rev;
+   const alt=rev&&location.hostname==='v-way.github.io'&&window.crypto?.subtle&&!location.search.includes('direct=1');
+   const urls=[path+'?v='+digest];
+   if(alt)urls.push('https://cdn.jsdelivr.net/gh/v-way/silent-sqwad@'+rev+'/'+path,
+                    'https://raw.githubusercontent.com/v-way/silent-sqwad/'+rev+'/'+path);
+   const ac=new AbortController();
+   const abort=()=>ac.abort();
+   if(signal.aborted)throw Error('已取消');
+   signal.addEventListener('abort',abort,{once:true});
+   let timer;
+   function watchdog(){
+     clearTimeout(timer);timer=setTimeout(abort,attempt?12000:8000)
    }
    try{
-     const bytes=await job;
-     if(save&&db&&!saved.has(id)){
-       const store=storage('readwrite');
-       await new Promise((ok,no)=>{
-         store.transaction.oncomplete=ok;
-         store.transaction.onabort=()=>no(Error('存储空间不足'));
-         store.put(bytes,id)
-       });
-       saved.add(id);refresh(m)
+     watchdog();
+     const url=urls[attempt%urls.length];
+     const r=await fetch(url,{signal:ac.signal,cache:attempt?'reload':'default',credentials:'omit',referrerPolicy:'no-referrer'});
+     if(!r.ok)throw Error('地图请求失败');
+     let data;
+     if(r.body?.getReader){
+       const reader=r.body.getReader(),out=new Uint8Array(length);
+       let pos=0;
+       while(true){
+         const {value,done}=await reader.read();
+         if(done)break;
+         watchdog();
+         out.set(value,pos);pos+=value.length;
+         if(job)tick(job,i,pos)
+       }
+       if(pos!==length)throw Error('地图块不完整');
+       data=out.buffer
+     }else data=await r.arrayBuffer();
+     if(data.byteLength!==length)throw Error('地图块不完整');
+     if(window.crypto?.subtle){
+       const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',data));
+       const hex=Array.from(hash.slice(0,8),b=>b.toString(16).padStart(2,'0')).join('');
+       if(hex!==digest)throw Error('地图版本不符')
      }
-     if(!save){
-       memory.set(id,bytes);if(memory.size>12)memory.delete(memory.keys().next().value)
-     }
-     return bytes
-   }finally{jobs.delete(id)}
+     return data
+   }finally{
+     clearTimeout(timer);signal.removeEventListener('abort',abort)
+   }
+ }
+ async function saveTile(job,i,bytes){
+   if(task!==job)return;
+   const m=job.map,id=key(m,i),signal=job.controller.signal;
+   const store=storage('readwrite'),tx=store.transaction;
+   const abort=()=>{try{tx.abort()}catch{}};
+   const timer=setTimeout(abort,12000);
+   signal.addEventListener('abort',abort,{once:true});
+   try{
+     await new Promise((ok,no)=>{
+       tx.oncomplete=ok;tx.onabort=()=>no(tx.error||Error('存储超时'));
+       store.put(bytes,id)
+     });
+     saved.add(id);job.bytes.delete(i);refresh(m)
+   }finally{
+     signal.removeEventListener('abort',abort);clearTimeout(timer)
+   }
  }
  async function batch(m){
-   if(download===m){generation++;download='';refreshAll();note('已暂停，已完成的部分会保留。');return}
-   if(download||!db)return;
-   const gen=++generation;download=m;refreshAll();note('正在下载'+names[m]+'，可关闭面板继续下载。');
-   let next=0;
-   async function worker(workerId){
-     while(gen===generation&&next<spec[m].length){
-       if(active&&(workerId>0||wanted.length)){
-         await new Promise(resolve=>setTimeout(resolve,250));continue
+   const job=task={map:m,controller:new AbortController(),bytes:new Map(),nextUpdate:0};
+   download=m;refreshAll();note('正在下载'+names[m]+'，可关闭面板继续下载。');
+   const signal=job.controller.signal;
+   const queue=spec[m].map((_,i)=>i).filter(i=>!saved.has(key(m,i)));
+   let failed=0;
+   async function worker(index){
+     while(task===job&&queue.length){
+       // Reserve one background slot even when a visible tile is stalled.
+       if(active&&index>0){await new Promise(ok=>setTimeout(ok,200));continue}
+       const i=queue.shift(),id=key(m,i);
+       let bytes=memory.get(id);
+       for(let attempt=0;!bytes&&attempt<4;attempt++){
+         if(task!==job)return;
+         try{bytes=await readTile(m,i,signal,attempt,job)}
+         catch{
+           if(task!==job)return;
+           job.bytes.delete(i);
+           if(attempt<3){
+             note(names[m]+'第 '+(i+1)+' 块连接中断，正在重试 '+(attempt+1)+'/3');
+             await new Promise(ok=>setTimeout(ok,250*(attempt+1)))
+           }
+         }
        }
-       const i=next++;
-       if(!saved.has(key(m,i)))await load(m,i,true)
+       if(task!==job)return;
+       if(!bytes){failed++;if(failed>=3)throw Error('网络中断');continue}
+       try{await saveTile(job,i,bytes)}
+       catch(e){
+         if(task!==job)return;
+         throw Error(e.name==='QuotaExceededError'?'本机空间不足，请清理不需要的地图':'本机缓存写入失败，请检查浏览器存储权限')
+       }
+       if(task===job)note('正在下载'+names[m]+'，已保存 '+ui[m].div.dataset.count+' / '+spec[m].length+' 块。')
      }
    }
    try{
-     await Promise.all([worker(0),worker(1),worker(2)]);
-     if(gen===generation)note(names[m]+'下载完成，可直接使用本机高清地形。')
+     await Promise.all([worker(0),worker(1)]);
+     if(task===job)note(failed?'部分地形未完成，点继续只补缺少的部分。':names[m]+'下载完成，可直接使用本机高清地形。')
    }catch(e){
-     if(gen===generation){note('下载中断，检查网络或剩余空间后点击继续。');generation++;download='';refreshAll()}
-   }finally{if(gen===generation){download='';refreshAll()}}
+     if(task===job)note(e.message+'。已保留进度，点继续重试。')
+   }finally{if(task===job)stop()}
  }
- const busy=new Set();
+ async function visibleTile(m,i,signal){
+   const id=key(m,i);
+   if(memory.has(id))return memory.get(id);
+   if(db&&saved.has(id)){
+     const bytes=await promise(storage().get(id)).catch(()=>null);
+     if(bytes?.byteLength===spec[m][i][0])return bytes;
+     saved.delete(id);refresh(m)
+   }
+   for(let attempt=0;attempt<3;attempt++){
+     try{
+       const bytes=await readTile(m,i,signal,attempt,null);
+       memory.set(id,bytes);
+       if(memory.size>12)memory.delete(memory.keys().next().value);
+       return bytes
+     }catch(e){if(signal.aborted||attempt===2)throw e}
+   }
+ }
+ const busy=new Map();
  function pump(){
    if(!spec||!active)return;
    for(const i of wanted){
-     if(inProgress>=3)break;
+     if(busy.size>=3)break;
      const m=active,id=key(m,i);
      if(busy.has(id)||ready.has(i)||errors[id]>Date.now())continue;
-     busy.add(id);inProgress++;
-     load(m,i,false).then(bytes=>{
-       if(active===m&&wanted.includes(i))ready.set(i,bytes)
-     }).catch(()=>{errors[id]=Date.now()+1500;progress();setTimeout(pump,1550)}).finally(()=>{busy.delete(id);inProgress--;pump()})
+     const ctrl=new AbortController();
+     busy.set(id,ctrl);
+     visibleTile(m,i,ctrl.signal).then(bytes=>{
+       if(!ctrl.signal.aborted&&active===m&&wanted.includes(i))ready.set(i,bytes)
+     }).catch(()=>{
+       if(ctrl.signal.aborted)return;
+       errors[id]=Date.now()+1500;progress();setTimeout(pump,1550)
+     }).finally(()=>{if(busy.get(id)===ctrl)busy.delete(id);pump()})
    }
  }
  function initialize(){
@@ -385,6 +585,10 @@ window.terrain=(()=>{
    download:start,
    view(m,ids){
      if(m!==active)ready.clear();
+     if(spec){
+       const keep=new Set(ids.map(i=>key(m,i)));
+       for(const [id,ctrl] of busy)if(!keep.has(id)){ctrl.abort();busy.delete(id)}
+     }
      active=m;wanted=ids;progress();
      for(const i of ready.keys())if(!wanted.includes(i))ready.delete(i);
      pump()
@@ -634,7 +838,7 @@ async function boot(){
 
    const engine=new Engine({canvas,canvasResizePolicy:0,executable:'game',mainPack:SQ.pack||'game.pck',fileSizes:SQ.files,focusCanvas:false,ensureCrossOriginIsolationHeaders:false});
    await engine.startGame({onProgress:(n,total)=>{
-     if(window.readCore&&window.DecompressionStream)return;
+     if(window.readCore)return;
      if(total>0)window.launchLobby.progress(n,total);
    },onExit:()=>{body.dataset.screen='start';launchLobby.fail('已退出游戏')}});
    layout()
