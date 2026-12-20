@@ -96,8 +96,39 @@ body[data-screen=depot] #rotate{display:none}
 #stage.narrow #intro h1{font-size:36px}
 
 body:not([data-screen=start]) #fullHub{display:none}
+/* Thumb controls use the rotated stage dimensions, not the physical screen axes. */
+#pad{position:absolute;left:0;bottom:0;width:40%;height:58%;pointer-events:auto;touch-action:none}
+body[data-screen=loot] #pad,body.portrait #stage:not(.turned) #pad{display:none}
+#controls .stick{width:calc(var(--u)*2.78);border:2px solid #dbeeff99;opacity:.8;background:#0b182868;box-shadow:inset 0 0 0 6px #040d1926}
+#controls .stick i{width:43%;background:#b4d8f352;border-color:#c9e5fa99}
+#controls .stick b{font-weight:600;text-shadow:0 1px 3px #000}
+#controls #move{left:6.5%;bottom:11%}
+#controls #aim{right:5%;bottom:15%;border-color:#ffd997a8}
+#controls #aim i{background:#e9a84966;border-color:#ffe1ab}
+#controls .stick.pressed{opacity:1;border-color:#9ae5ff}
+#controls #aim.firing{border-color:#ffc86a;background:#803b2175}
+#aim.firing b{font-size:0}
+#aim.firing b:after{content:'开火';font-size:14px}
+#controls .actions,#controls .interact{gap:calc(var(--u)*.16);right:4.5%}
+#controls .actions{bottom:2.3%}
+#controls .interact{bottom:calc(15% + var(--u)*2.96)}
+#controls .actions button,#controls .interact button{height:var(--u);min-width:calc(var(--u)*1.2);padding:0 .65em;border-radius:13px;background:#081521cb;border:1px solid #ccdfef91;font-weight:600;opacity:.94}
+#controls [data-op=med]{color:#94f8c7}
+#controls .actions [data-op=reload]{order:4;background:#432f19d9;border-color:#ffcc7e;color:#ffe9bb}
+#controls .interact [data-op=use],#controls .interact [data-op=hold]{background:#573b14ee;color:#ffe3ad;border-color:#ffd079}
+#controls .interact button{display:none}
+body:is([data-context=take],[data-context=list],[data-context=case],[data-context=valuable],[data-context=aid],[data-context=stopAid],[data-context=stopSearch]) #controls [data-op=use],
+body[data-context=hold] #controls [data-op=hold],body[data-context=valuable] #controls [data-op=loot]{display:block}
+#controls button.pressed{background:#32698c!important;transform:scale(.95)}
+#controls .top button{min-width:var(--u);border-radius:10px}
+.wings #controls #move{left:4%}
+.wings #controls #aim{right:4%}
+body[data-screen=loot] #stage:not(.wings) #controls #move:not(.pressed){left:30%}
+body.portrait #stage.narrow #controls .stick{width:min(30vw,130px)}
+body.portrait #stage.narrow #controls .interact{bottom:26%;right:0}
+body.portrait #stage.narrow #controls .actions{bottom:1%;right:0}
 </style><link rel="icon" href="game.icon.png">
-<script>window.SQ={"pack":"core-d2038cee1a295328.pck","files":{"game.wasm":39513091,"core-d2038cee1a295328.pck":24923652},"chunks":{"game.wasm":{"size":10114183,"parts":[["part-13ca42a3020a1748.bin",1048576],["part-8c14ebb162b99a8d.bin",1048576],["part-a7eb35653d154d96.bin",1048576],["part-a3c73a86fdd60185.bin",1048576],["part-74e6faf2426f70dd.bin",1048576],["part-476c00ddeecf3800.bin",1048576],["part-708aa965980ee9f4.bin",1048576],["part-fef83884bfd94510.bin",1048576],["part-37ee2bd351bfff2e.bin",1048576],["part-80127e98f4d7633b.bin",676999]]},"core-d2038cee1a295328.pck":{"size":20992429,"parts":[["part-f715f301afa72d84.bin",1048576],["part-6e6ba8eb4e6dd8f6.bin",1048576],["part-64826301ade002e9.bin",1048576],["part-ad01b5293985a15a.bin",1048576],["part-58038026d2494dd8.bin",1048576],["part-a6a3a3d1020bbef7.bin",1048576],["part-d4f1879dfa3f982c.bin",1048576],["part-0ae891127d43ce0f.bin",1048576],["part-d90bfd255f0fd769.bin",1048576],["part-a80809514bae761c.bin",1048576],["part-98d2f74773e4db9f.bin",1048576],["part-ad6a9ae894750b7c.bin",1048576],["part-94b4eb1b2ee859e4.bin",1048576],["part-a76e39ccc686dc33.bin",1048576],["part-33556abf45a09347.bin",1048576],["part-6434347f940f742e.bin",1048576],["part-2d2643b59c645178.bin",1048576],["part-a39504f17f04207a.bin",1048576],["part-5f9fcf588cdecb45.bin",1048576],["part-f92f49ec9382b41b.bin",1048576],["part-3225af521986b33b.bin",20909]]}}};</script><script>'use strict';
+<script>window.SQ={"pack":"core-827b6d93ce8e7ae1.pck","files":{"game.wasm":39513091,"core-827b6d93ce8e7ae1.pck":24927460},"chunks":{"game.wasm":{"size":10114183,"parts":[["part-13ca42a3020a1748.bin",1048576],["part-8c14ebb162b99a8d.bin",1048576],["part-a7eb35653d154d96.bin",1048576],["part-a3c73a86fdd60185.bin",1048576],["part-74e6faf2426f70dd.bin",1048576],["part-476c00ddeecf3800.bin",1048576],["part-708aa965980ee9f4.bin",1048576],["part-fef83884bfd94510.bin",1048576],["part-37ee2bd351bfff2e.bin",1048576],["part-80127e98f4d7633b.bin",676999]]},"core-827b6d93ce8e7ae1.pck":{"size":20993455,"parts":[["part-25370208037c3cb9.bin",1048576],["part-2a8b02d759927811.bin",1048576],["part-7d5b10e30592381d.bin",1048576],["part-269796461e0544c4.bin",1048576],["part-1e22e693fe72d52c.bin",1048576],["part-28de50a7732aa242.bin",1048576],["part-b562f4278f80bd7c.bin",1048576],["part-da4b48292a8e8cc8.bin",1048576],["part-00880e027fce2289.bin",1048576],["part-ef2886f98b7bf5c7.bin",1048576],["part-4e4a32641aa79f50.bin",1048576],["part-79a83ecbe42c0517.bin",1048576],["part-b64c0acfad049eba.bin",1048576],["part-bd6272a0b10bd2d0.bin",1048576],["part-4d0798bc83e1eb24.bin",1048576],["part-2682edc308b55b72.bin",1048576],["part-338e1b2ec8b890d7.bin",1048576],["part-68a1ffa3db8ad77e.bin",1048576],["part-19ad39fd4d7b6bd5.bin",1048576],["part-e219215b831008b2.bin",1048576],["part-ccf99994c63be4ac.bin",21935]]}}};</script><script>'use strict';
 // The engine requests its two files concurrently. Fetch independent pieces
 // and stream them to the engine in order, retaining successful retries.
 const pendingCore=new Map();
@@ -159,14 +190,14 @@ window.warmCore=async function(){
 <div id="stage">
 <canvas id="canvas" tabindex="0" width="1280" height="800" aria-label="游戏画面"></canvas>
 <div id="controls">
-<div class="stick" id="move"><b>移动</b><i></i></div><div class="stick" id="aim"><b>开火</b><i></i></div>
+<div id="pad"></div><div class="stick" id="move"><b>移动</b><i></i></div><div class="stick" id="aim"><b>拖动开火</b><i></i></div>
 <div class="actions"><button data-op="med">治疗</button><button data-op="reload">换弹</button><button data-op="slot1">主武</button><button data-op="slot2">副手</button></div>
-<div class="interact"><button data-op="use">拾取 / 救援</button><button data-op="hold">互动</button><button data-op="loot">搜集</button></div>
+<div class="interact"><button data-op="use">拾取</button><button data-op="hold">按住互动</button><button data-op="loot">长按搜集</button></div>
 <div class="top"><button data-op="bag">背包</button><button data-op="map">地图</button><button data-op="pause">暂停</button></div>
 </div>
 <div id="close"><button data-op="bag">关闭背包</button><button data-op="map">关闭地图</button></div>
 <div id="intro">
-<section><small>撤离行动　 /　 LINE 07.32</small><h1>SilenT SqwaD</h1>
+<section><small>撤离行动　 /　 LINE 07.33</small><h1>SilenT SqwaD</h1>
 <div id="routes" aria-label="行动地图"><button>霜线试验站</button><button>潮汐港</button><button>赤岩矿区</button><button>云岭水库</button><button>极夜冻原</button></div>
 <p id="brief"></p>
 <div class="choices"><button id="team"></button><button id="faction"></button></div>
@@ -373,8 +404,18 @@ const $=s=>document.querySelector(s),stage=$('#stage'),canvas=$('#canvas'),body=
 let turned=false,vertical=false,active=false;
 let touch=matchMedia('(pointer:coarse)').matches;
 const queue=[],points=new Map();
-function send(...e){queue.push(e)}
-function reset(){points.clear();queue.length=0;send('reset');document.querySelectorAll('.stick i').forEach(i=>i.style.transform='')}
+function send(...e){
+ const last=queue[queue.length-1];
+ if(last&&last[0]===e[0]&&e[0]==='move'){queue[queue.length-1]=e;return}
+ if(last&&last[0]==='aim'&&e[0]==='aim'&&last[3]===e[3]){queue[queue.length-1]=e;return}
+ queue.push(e)
+}
+function reset(){
+ const sweeping=owners.has('loot');
+ points.clear();queue.length=0;send('reset');
+ if(sweeping)send('loot',false);
+ releaseControls()
+}
 function inputMode(value){
  touch=value;body.classList.toggle('touch',touch);$('#mode').textContent=touch?'切至键鼠':'切至触控';reset()
 }
@@ -393,6 +434,7 @@ function layout(){
  const w=turned?innerHeight:innerWidth,h=turned?innerWidth:innerHeight;
  body.classList.toggle('portrait',upright);stage.classList.toggle('turned',turned);
  stage.classList.toggle('narrow',w<560);
+ stage.style.setProperty('--u',Math.max(36,Math.min(60,h*.105,w*.063))+'px');
  stage.style.width=w+'px';stage.style.height=h+'px';
  const menu=['hub','depot'].includes(body.dataset.screen);
  const factor=Math.floor(Math.min(w/8,(h-(menu?34:0))/5))/160;
@@ -411,6 +453,11 @@ async function landscape(){
 window.squad={
  ...window.terrain,...window.launchLobby,landscape,
  zoom(){return magnification},
+ context(name){
+  body.dataset.context=name;
+  const words={stopAid:'取消救援',aid:'救援',stopSearch:'取消搜索',list:'查看物资',case:'搜索 / 操作',take:'拾取',valuable:'拾取'};
+  $('[data-op=use]').textContent=words[name]||'拾取';
+ },
  screen(name){
    if(name!==body.dataset.screen&&!['field','loot'].includes(name))reset();
    const old=body.dataset.screen;body.dataset.screen=name;
@@ -423,46 +470,94 @@ function local(el,ev){
  const r=el.getBoundingClientRect();
  return turned?[(ev.clientY-r.top)/r.height,1-(ev.clientX-r.left)/r.width]:[(ev.clientX-r.left)/r.width,(ev.clientY-r.top)/r.height]
 }
+const movePad=$('#pad'),moveStick=$('#move'),aimStick=$('#aim');
+const owners=new Map();
+function beginControl(e,el,role){
+ if(owners.has(role)){e.preventDefault();e.stopPropagation();return false}
+ owners.set(role,e.pointerId);claim(el,e);return true
+}
+function resting(el){
+ el.classList.remove('pressed','firing');
+ el.querySelector('i').style.transform='';
+ if(el===moveStick){el.style.left='';el.style.top='';el.style.bottom=''}
+}
+function releaseControls(){
+ owners.clear();
+ for(const stick of [moveStick,aimStick])resting(stick);
+ for(const el of document.querySelectorAll('[data-op].pressed'))el.classList.remove('pressed')
+}
+function vector(el,x,y){
+ const mag=Math.hypot(x,y),isMove=el===moveStick;
+ const dead=isMove ? .09 : .11;
+ const power=Math.min(1,Math.max(0,(mag-dead)/(.69-dead)));
+ const unit=mag>0?power/mag:0;
+ x*=unit;y*=unit;
+ el.querySelector('i').style.transform='translate('+x*61+'%,'+y*61+'%)';
+ const fire=!isMove&&mag>.39;
+ el.classList.toggle('firing',fire);
+ send(el.id,x,y,fire)
+}
 function stick(el,e){
- let [x,y]=local(el,e);x=(x-.5)*2.45;y=(y-.5)*2.45;
- const r=Math.hypot(x,y);x/=Math.max(1,r);y/=Math.max(1,r);
- el.querySelector('i').style.transform='translate('+x*65+'%,'+y*65+'%)';
- send(el.id,x,y,r>.43)
+ const [x,y]=local(el,e);
+ vector(el,x*2-1,y*2-1)
 }
 function claim(el,e){
  if(e.cancelable)e.preventDefault();e.stopPropagation();points.set(e.pointerId,el);
  try{el.setPointerCapture(e.pointerId)}catch{}
 }
-for(const el of document.querySelectorAll('.stick,[data-op]')){
+let anchor=null;
+function floatMove(e){
+ const [x,y]=local(stage,e),r=moveStick.offsetWidth*.5;
+ vector(moveStick,(x*stage.clientWidth-anchor.x)/r,(y*stage.clientHeight-anchor.y)/r)
+}
+for(const el of document.querySelectorAll('.stick,#pad,[data-op]')){
+ const role=el===movePad?'move':el.dataset.op||el.id;
  el.addEventListener('pointerdown',e=>{
-   claim(el,e);
+   if(!beginControl(e,el,role))return;
+   if(el===movePad){
+    const [x,y]=local(stage,e),r=moveStick.offsetWidth*.5;
+    anchor={x:Math.max(r,Math.min(stage.clientWidth*.4,x*stage.clientWidth)),y:Math.max(r,Math.min(stage.clientHeight-r,y*stage.clientHeight))};
+    moveStick.style.left=anchor.x-r+'px';moveStick.style.top=anchor.y-r+'px';moveStick.style.bottom='auto';
+    moveStick.classList.add('pressed');floatMove(e);return
+   }
+   el.classList.add('pressed');
    if(el.dataset.op)send(el.dataset.op,true);else stick(el,e)
  });
- el.addEventListener('pointermove',e=>{if(points.get(e.pointerId)===el&&!el.dataset.op)stick(el,e)});
+ el.addEventListener('pointermove',e=>{
+  if(points.get(e.pointerId)!==el||el.dataset.op)return;
+  if(el===movePad)floatMove(e);else stick(el,e)
+ });
  function end(e){
    if(points.get(e.pointerId)!==el)return;
-   points.delete(e.pointerId);
-   if(el.dataset.op)send(el.dataset.op,false);
-   else{el.querySelector('i').style.transform='';send(el.id,0,0,false)}
+   points.delete(e.pointerId);owners.delete(role);
+   if(el.dataset.op){el.classList.remove('pressed');send(el.dataset.op,false)}
+   else{
+    const control=el===movePad?moveStick:el;
+    resting(control);send(role,0,0,false)
+   }
  }
  for(const evt of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(evt,end)
 }
 canvas.addEventListener('pointerdown',e=>{
  if(e.pointerType==='mouse'&&!turned)return;
  if(e.pointerType!=='mouse'&&!touch)inputMode(true);
- claim(canvas,e);canvas.focus();
+ canvas.focus();
  const pos=local(canvas,e);
  if(['field','loot'].includes(body.dataset.screen)&&pos[0]>.42&&pos[1]>.18){
+    if(!beginControl(e,canvas,'aim'))return;
     points.set(e.pointerId,'target');send('aim',(pos[0]-.5)*1.6,pos[1]-.5,true)
- }else send('mouse','down',...pos)
+ }else if(beginControl(e,canvas,'cursor'))send('mouse','down',...pos)
 },true);
 for(const evt of ['pointermove','pointerup','pointercancel','lostpointercapture']){
  canvas.addEventListener(evt,e=>{
   const target=points.get(e.pointerId);if(target!==canvas&&target!=='target')return;
   const moving=evt==='pointermove';
-  if(!moving)points.delete(e.pointerId);
+  if(!moving){points.delete(e.pointerId);owners.delete(target==='target'?'aim':'cursor')}
   const pos=local(canvas,e);
-  if(target==='target')send('aim',(pos[0]-.5)*1.6,pos[1]-.5,moving);
+  if(target==='target'){
+   const tap=evt==='pointerup'&&queue.some(x=>x[0]==='aim'&&x[3]);
+   send('aim',(pos[0]-.5)*1.6,pos[1]-.5,moving||tap,tap)
+  }
   else send('mouse',moving?'move':'up',...pos)
  },true)
 }
