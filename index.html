@@ -64,38 +64,10 @@ body[data-screen=depot] #rotate{display:none}
 #intro section{margin:0;width:min(670px,72%);max-width:none}
 #intro h1{font-size:clamp(30px,min(8vw,9vh),88px);margin:.2em 0 .4em}
 #intro small{font-weight:bold;color:#ffd181}
-#intro button{margin:0;padding:.7em .85em;font-size:clamp(14px,1.2vw,18px)}
-#intro button[aria-pressed=true]{border-color:#ffc458;background:#392910ed;color:#ffd481;box-shadow:inset 0 -3px #ffbe47}
-#intro button.main{background:#ffc45b;color:#10171e}
-#intro button.main[aria-pressed=true]{background:#b2f1da;box-shadow:none}
-#intro .choices,#routes,#intro .launch{display:flex;gap:6px}
-#routes button,#intro .choices button{flex:1;white-space:nowrap}
-#routes button{padding:.85em .2em}
-#intro .launch{margin-top:18px}
-#intro .launch button{flex:1}
-#intro .launch #enter{flex:2}
-#intro p{font-size:clamp(14px,1.1vw,17px);margin:10px 0 16px}
-#intro progress{width:100%;height:5px;margin:16px 0 6px}
-#intro .status{display:flex;justify-content:space-between;gap:8px;color:#bdd0de;font-size:14px}
-#queued{color:#ffd181}
-#stage.turned #intro h1{font-size:36px}
-#stage.turned #intro section{width:90%}
-@media(max-height:520px),(max-width:540px){
- #intro{padding:3% 6% 6%}
- #intro h1{font-size:32px;margin:.12em 0 .22em}
- #intro section{width:95%}
- #intro button,#routes button{padding:.55em .22em;font-size:14px}
- #intro p,#intro .launch,#intro progress{margin:7px 0}
- #intro .status{font-size:12px}
-}
-#stage.narrow #intro section{width:100%}
-#stage.narrow #routes{display:grid;grid-template-columns:repeat(2,1fr)}
-#stage.narrow #intro .launch{display:grid;grid-template-columns:1fr 1fr}
-#stage.narrow #intro .status{flex-wrap:wrap}
-#stage.narrow #intro .choices{flex-direction:column}
-#stage.narrow #intro h1{font-size:36px}
-
-body:not([data-screen=start]) #fullHub{display:none}
+#intro progress{width:100%;height:6px;margin:20px 0 12px}
+#tip{font-size:15px;color:#d1e4ef}
+#retry{margin-top:12px}
+body[data-screen=start] #tools{display:none}
 /* Thumb controls use the rotated stage dimensions, not the physical screen axes. */
 #pad{position:absolute;left:0;bottom:0;width:40%;height:58%;pointer-events:auto;touch-action:none}
 body[data-screen=loot] #pad,body.portrait #stage:not(.turned) #pad{display:none}
@@ -128,7 +100,41 @@ body.portrait #stage.narrow #controls .stick{width:min(30vw,130px)}
 body.portrait #stage.narrow #controls .interact{bottom:26%;right:0}
 body.portrait #stage.narrow #controls .actions{bottom:1%;right:0}
 </style><link rel="icon" href="game.icon.png">
-<script>window.SQ={"pack":"core-827b6d93ce8e7ae1.pck","files":{"game.wasm":39513091,"core-827b6d93ce8e7ae1.pck":24927460},"chunks":{"game.wasm":{"size":10114183,"parts":[["part-13ca42a3020a1748.bin",1048576],["part-8c14ebb162b99a8d.bin",1048576],["part-a7eb35653d154d96.bin",1048576],["part-a3c73a86fdd60185.bin",1048576],["part-74e6faf2426f70dd.bin",1048576],["part-476c00ddeecf3800.bin",1048576],["part-708aa965980ee9f4.bin",1048576],["part-fef83884bfd94510.bin",1048576],["part-37ee2bd351bfff2e.bin",1048576],["part-80127e98f4d7633b.bin",676999]]},"core-827b6d93ce8e7ae1.pck":{"size":20993455,"parts":[["part-25370208037c3cb9.bin",1048576],["part-2a8b02d759927811.bin",1048576],["part-7d5b10e30592381d.bin",1048576],["part-269796461e0544c4.bin",1048576],["part-1e22e693fe72d52c.bin",1048576],["part-28de50a7732aa242.bin",1048576],["part-b562f4278f80bd7c.bin",1048576],["part-da4b48292a8e8cc8.bin",1048576],["part-00880e027fce2289.bin",1048576],["part-ef2886f98b7bf5c7.bin",1048576],["part-4e4a32641aa79f50.bin",1048576],["part-79a83ecbe42c0517.bin",1048576],["part-b64c0acfad049eba.bin",1048576],["part-bd6272a0b10bd2d0.bin",1048576],["part-4d0798bc83e1eb24.bin",1048576],["part-2682edc308b55b72.bin",1048576],["part-338e1b2ec8b890d7.bin",1048576],["part-68a1ffa3db8ad77e.bin",1048576],["part-19ad39fd4d7b6bd5.bin",1048576],["part-e219215b831008b2.bin",1048576],["part-ccf99994c63be4ac.bin",21935]]}}};</script><script>'use strict';
+<script>window.SQ={"pack":"core-827b6d93ce8e7ae1.pck","files":{"game.wasm":39513091,"core-827b6d93ce8e7ae1.pck":24927460},"chunks":{"game.wasm":{"size":10114183,"parts":[["part-13ca42a3020a1748.bin",1048576],["part-8c14ebb162b99a8d.bin",1048576],["part-a7eb35653d154d96.bin",1048576],["part-a3c73a86fdd60185.bin",1048576],["part-74e6faf2426f70dd.bin",1048576],["part-476c00ddeecf3800.bin",1048576],["part-708aa965980ee9f4.bin",1048576],["part-fef83884bfd94510.bin",1048576],["part-37ee2bd351bfff2e.bin",1048576],["part-80127e98f4d7633b.bin",676999]]},"core-827b6d93ce8e7ae1.pck":{"size":20993455,"parts":[["part-25370208037c3cb9.bin",1048576],["part-2a8b02d759927811.bin",1048576],["part-7d5b10e30592381d.bin",1048576],["part-269796461e0544c4.bin",1048576],["part-1e22e693fe72d52c.bin",1048576],["part-28de50a7732aa242.bin",1048576],["part-b562f4278f80bd7c.bin",1048576],["part-da4b48292a8e8cc8.bin",1048576],["part-00880e027fce2289.bin",1048576],["part-ef2886f98b7bf5c7.bin",1048576],["part-4e4a32641aa79f50.bin",1048576],["part-79a83ecbe42c0517.bin",1048576],["part-b64c0acfad049eba.bin",1048576],["part-bd6272a0b10bd2d0.bin",1048576],["part-4d0798bc83e1eb24.bin",1048576],["part-2682edc308b55b72.bin",1048576],["part-338e1b2ec8b890d7.bin",1048576],["part-68a1ffa3db8ad77e.bin",1048576],["part-19ad39fd4d7b6bd5.bin",1048576],["part-e219215b831008b2.bin",1048576],["part-ccf99994c63be4ac.bin",21935]]}}};</script><script defer src="game-17a2d6410132cab3.js"></script><link rel="license" href="FONT-LICENSE.txt"><link rel="license" href="GODOT-LICENSE.txt"><link rel="license" href="GODOT-COPYRIGHT.txt"></head>
+<body data-screen="start">
+<div id="stage">
+<canvas id="canvas" tabindex="0" width="1280" height="800" aria-label="游戏画面"></canvas>
+<div id="controls">
+<div id="pad"></div><div class="stick" id="move"><b>移动</b><i></i></div><div class="stick" id="aim"><b>拖动开火</b><i></i></div>
+<div class="actions"><button data-op="med">治疗</button><button data-op="reload">换弹</button><button data-op="slot1">主武</button><button data-op="slot2">副手</button></div>
+<div class="interact"><button data-op="use">拾取</button><button data-op="hold">按住互动</button><button data-op="loot">长按搜集</button></div>
+<div class="top"><button data-op="bag">背包</button><button data-op="map">地图</button><button data-op="pause">暂停</button></div>
+</div>
+<div id="close"><button data-op="bag">关闭背包</button><button data-op="map">关闭地图</button></div>
+<div id="intro">
+<section><small>撤离行动　 /　 LINE 07.34</small><h1>SilenT SqwaD</h1>
+<progress id="bar" max="1" value="0"></progress>
+<div id="tip" role="status">正在加载大厅…</div>
+<button id="retry" class="main" hidden>重新连接</button>
+</section></div>
+<div id="tools"><button class="maps">地图下载</button><button id="mode">触控</button><button id="wide">全屏</button></div>
+<button id="rotate">转屏</button>
+<div id="drawer" hidden><div class="sheet">
+<header><strong>高清地图</strong><button id="done">完成</button></header>
+<p>可单独下载，暂停后保留进度。清理地图不影响存档。</p>
+<div id="list"></div><small id="info" role="status">正在读取本机缓存…</small>
+</div></div></div><script>'use strict';
+// Open the native equipment lobby with its saved loadout and route.
+window.launchLobby={
+ remember(){},
+ takeLobby(){return '{}'},
+ fail(message){
+  document.getElementById('tip').textContent=message||'连接中断，请重试';
+  document.getElementById('retry').hidden=false;
+ }
+};
+document.getElementById('retry').onclick=()=>location.reload();
+</script><script>'use strict';
 // The engine requests its two files concurrently. Fetch independent pieces
 // and stream them to the engine in order, retaining successful retries.
 const pendingCore=new Map();
@@ -149,7 +155,7 @@ window.readCore=async function(file){
   for(let attempt=0;attempt<3;attempt++){
    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),18000+attempt*12000);
    try{
-    const res=await fetch(path,{signal:controller.signal,cache:attempt?'reload':'default'});
+    const res=await fetch(path,{signal:controller.signal,cache:attempt?'reload':'force-cache'});
     if(!res.ok)throw Error(String(res.status));
     const data=new Uint8Array(await res.arrayBuffer());
     if(data.length!==size)throw Error('incomplete download');
@@ -164,97 +170,20 @@ window.readCore=async function(file){
     parts[i]=await read(i);
     window.coreProgress=(window.coreProgress||0)+parts[i].length;
     document.getElementById('bar').value=coreProgress/total;
-    document.getElementById('tip').textContent=coreProgress>=total?'正在启动战斗系统…':'战斗资源  '+Math.floor(100*coreProgress/total)+'%';
+    document.getElementById('tip').textContent=coreProgress>=total?'正在打开大厅…':'正在加载大厅  '+Math.floor(100*coreProgress/total)+'%';
     while(parts[emit]){ctrl.enqueue(parts[emit]);parts[emit++]=null}
    }
   }
-  Promise.all(Array.from({length:5},worker)).then(()=>{ctrl.close();window.chunksReady?.()},err=>{next=parts.length;ctrl.error(err);window.chunkFailure?.(err);launchLobby.fail()})
+  Promise.all(Array.from({length:8},worker)).then(()=>{ctrl.close()},err=>{next=parts.length;ctrl.error(err);launchLobby.fail()})
  }});
  return new Response(stream.pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':type}})
 };
 
-// Keep WebAssembly initialization off the critical path for lobby input.
-window.warmCore=async function(){
- if(!window.DecompressionStream)return;
- const names=Object.keys(SQ.chunks);
- const complete=new Promise((resolve,reject)=>{
-  let received=0;
-  window.chunksReady=()=>{if(++received===names.length)resolve()};
-  window.chunkFailure=reject;
- });
- for(const name of names)pendingCore.set(name,window.readCore(name));
- await Promise.all([complete,new Promise(resolve=>setTimeout(resolve,1600))]);
-};
-</script><script defer src="game-17a2d6410132cab3.js"></script><link rel="license" href="FONT-LICENSE.txt"><link rel="license" href="GODOT-LICENSE.txt"><link rel="license" href="GODOT-COPYRIGHT.txt"></head>
-<body data-screen="start">
-<div id="stage">
-<canvas id="canvas" tabindex="0" width="1280" height="800" aria-label="游戏画面"></canvas>
-<div id="controls">
-<div id="pad"></div><div class="stick" id="move"><b>移动</b><i></i></div><div class="stick" id="aim"><b>拖动开火</b><i></i></div>
-<div class="actions"><button data-op="med">治疗</button><button data-op="reload">换弹</button><button data-op="slot1">主武</button><button data-op="slot2">副手</button></div>
-<div class="interact"><button data-op="use">拾取</button><button data-op="hold">按住互动</button><button data-op="loot">长按搜集</button></div>
-<div class="top"><button data-op="bag">背包</button><button data-op="map">地图</button><button data-op="pause">暂停</button></div>
-</div>
-<div id="close"><button data-op="bag">关闭背包</button><button data-op="map">关闭地图</button></div>
-<div id="intro">
-<section><small>撤离行动　 /　 LINE 07.33</small><h1>SilenT SqwaD</h1>
-<div id="routes" aria-label="行动地图"><button>霜线试验站</button><button>潮汐港</button><button>赤岩矿区</button><button>云岭水库</button><button>极夜冻原</button></div>
-<p id="brief"></p>
-<div class="choices"><button id="team"></button><button id="faction"></button></div>
-<div class="launch"><button class="main" id="enter" data-task="deploy">开始行动</button><button data-task="prep">战备</button><button data-task="buy">黑市</button><button class="maps">地图下载</button></div>
-<progress id="bar" max="1" value="0"></progress>
-<div class="status"><span id="tip">正在连接战斗资源…</span><span id="queued"></span></div>
-</section></div>
-<div id="tools"><button class="maps">地图下载</button><button id="fullHub" data-task="hub">完整大厅</button><button id="mode">触控</button><button id="wide">全屏</button></div>
-<button id="rotate">转屏</button>
-<div id="drawer" hidden><div class="sheet">
-<header><strong>高清地图</strong><button id="done">完成</button></header>
-<p>可单独下载，暂停后保留进度。清理地图不影响存档。</p>
-<div id="list"></div><small id="info" role="status">正在读取本机缓存…</small>
-</div></div></div><script>'use strict';
-window.launchLobby=(()=>{
- const by=id=>document.getElementById(id);
- const names=['霜线试验站','潮汐港','赤岩矿区','云岭水库','极夜冻原'];
- const notes=['失联列车 · 跨河密送','六名首领 · 渡船撤离','尾矿河 · 争夺通行证','水电总站 · 北岭金库','冰封站台 · 北境突围'];
- const mins=[15,22,22,29,31];
- const key='sq-lobby-1';
- let saved={};
- try{saved=JSON.parse(localStorage.getItem(key))||{}}catch{}
- let route=names[saved.route]?+saved.route:1;
- let party=[1,2,4].includes(saved.party)?saved.party:4;
- let faction=saved.faction===1?1:0;
- let choices={},action='',finished=false,failed=false;
- const routes=[...by('routes').querySelectorAll('button')];
- function draw(){
-  routes.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===route)));
-  by('brief').textContent=mins[route]+' 分钟　'+notes[route];
-  by('team').textContent=({1:'单人行动',2:'双人队 · 1 名 AI',4:'四人队 · 3 名 AI'})[party];
-  by('faction').textContent=faction?'雇佣兵 · 移速 +5%':'禁卫军 · 读条 -15%';
-  for(const b of document.querySelectorAll('[data-task]'))b.setAttribute('aria-pressed',String(b.dataset.task===action));
-  by('queued').textContent=action?({deploy:'就绪后出发',prep:'就绪后进入战备',buy:'就绪后进入黑市',hub:'就绪后进入完整大厅'})[action]+' · 再点取消':'';
- }
- routes.forEach((b,i)=>b.onclick=()=>{choices.route=route=i;draw()});
- by('team').onclick=()=>{choices.party=party=({1:2,2:4,4:1})[party];draw()};
- by('faction').onclick=()=>{choices.faction=faction=1-faction;draw()};
- for(const b of document.querySelectorAll('[data-task]'))b.onclick=()=>{
-  if(failed){location.reload();return}
-  action=action===b.dataset.task?'':b.dataset.task;draw();
-  if(action&&window.squad&&matchMedia('(pointer:coarse)').matches&&!document.fullscreenElement)window.squad.landscape()
- };
- function remember(route,party,faction){
-  if(!finished)return;
-  try{localStorage.setItem(key,JSON.stringify({route,party,faction}))}catch{}
- }
- draw();
- document.body.dataset.lobby='ready';
- return {remember,takeLobby(){
-   if(!action){
-    if(!by('bar').hidden){by('bar').hidden=true;by('tip').textContent='战斗资源已就绪'}
-    return null
-   }
-   finished=true;return JSON.stringify({...choices,action})},
-  fail(){failed=true;by('enter').textContent='重试连接';by('queued').textContent='';by('tip').textContent='资源加载中断，请检查网络后重试。'}};
-})();
+// Start both transfers while the engine loader script is still in flight.
+// The engine consumes the two streams as soon as it is ready.
+if(window.DecompressionStream){
+ for(const name of Object.keys(SQ.chunks))pendingCore.set(name,window.readCore(name))
+}
 </script><script>'use strict';
 window.terrain=(()=>{
  const names={frost:'霜线试验站',port:'潮汐港',ridge:'赤岩矿区',dam:'云岭水库',polar:'极夜冻原'};
@@ -591,13 +520,13 @@ async function boot(){
    }
    const missing=Engine.getMissingFeatures({threads:false});
    if(missing.length)throw Error('浏览器缺少 '+missing.join('、'));
-   if(window.warmCore)await window.warmCore();
+
    const engine=new Engine({canvas,canvasResizePolicy:0,executable:'game',mainPack:SQ.pack||'game.pck',fileSizes:SQ.files,focusCanvas:false,ensureCrossOriginIsolationHeaders:false});
    await engine.startGame({onProgress:(n,total)=>{
      if(window.coreProgress)return;
      if(total>0)bar.value=n/total;
-     tip.textContent=bar.value>=.999?'正在启动战斗系统…':'战斗资源  '+Math.floor(bar.value*100)+'%';
-   },onExit:()=>{body.dataset.screen='start';launchLobby.fail()}});
+     tip.textContent=bar.value>=.999?'正在打开大厅…':'正在加载大厅  '+Math.floor(bar.value*100)+'%';
+   },onExit:()=>{body.dataset.screen='start';launchLobby.fail('已退出游戏')}});
    layout()
  }catch(err){console.error(err);launchLobby.fail()}
 }
