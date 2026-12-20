@@ -138,7 +138,7 @@ body[data-screen=bag] [data-op=bag]::after{content:'关闭'}
 #fieldNotice:disabled{pointer-events:none;opacity:1}
 #tools #fieldNotice{position:static;transform:none;line-height:1;padding:4px 7px;font-size:11px;color:#98eadc}
 </style><link rel="icon" href="game.icon.png">
-<script>window.SQ={"files":{"game.wasm":39513091,"core-a03d5c154c12e705.pck":17497296},"pack":"core-a03d5c154c12e705.pck"};</script><script defer src="engine-47b32be7b9935a59.js"></script><link rel="license" href="FONT-LICENSE.txt"><link rel="license" href="GODOT-LICENSE.txt"><link rel="license" href="GODOT-COPYRIGHT.txt"></head>
+<script>window.SQ={"files":{"game.wasm":39513091,"core-a03d5c154c12e705.pck":17497296},"pack":"core-a03d5c154c12e705.pck"};</script><script defer src="engine-73a41e31646e14a5.js"></script><link rel="license" href="FONT-LICENSE.txt"><link rel="license" href="GODOT-LICENSE.txt"><link rel="license" href="GODOT-COPYRIGHT.txt"></head>
 <body data-screen="start">
 <div id="stage">
 <canvas id="canvas" tabindex="0" width="1280" height="800" aria-label="游戏画面"></canvas>
@@ -167,12 +167,37 @@ body[data-screen=bag] [data-op=bag]::after{content:'关闭'}
 </div></div></div><script>'use strict';
 window.launchLobby=(()=>{
  const el=id=>document.getElementById(id);
- let stopped=false;
+ const safe=new URL(location.href).searchParams.get('safe')==='1'
+ let stopped=false,watch
+ const restart=()=>{
+  const url=new URL(location.href)
+  url.searchParams.set('safe','1')
+  location.replace(url.href)
+ }
  el('retry').onclick=()=>location.reload();
  return {
+  safe,
+  engineFailure(err){
+   if(stopped)return
+   const phase=window.squadPhase||'INIT'
+   const code=phase+' / '+(err?.name||'Error')
+   const reason=/memory|allocation/i.test(String(err))?'可用内存不足':'启动未完成'
+   this.fail(reason+' · '+code,safe?'重试兼容模式':'兼容启动')
+   el('bytes').textContent=safe?'兼容模式已开启，请保留上方错误代码。':'可尝试分步加载并暂时关闭音效，保留存档。'
+   el('retry').onclick=restart
+  },
   get stopped(){return stopped},
   progress(n,total){
    if(stopped||!total)return;
+   if(n>=total&&!watch){
+    watch=setTimeout(()=>{
+     if(stopped||document.body.dataset.screen!=='start')return
+     el('bytes').textContent='启动较慢 · '+(window.squadPhase||'DECODE')+'，可等待或切换兼容模式'
+     el('retry').textContent=safe?'重试兼容模式':'兼容启动'
+     el('retry').onclick=restart
+     el('retry').hidden=false
+    },40000)
+   }
    const pct=Math.min(100,Math.floor(n*100/total));
    el('fill').style.width=pct+'%';
    el('percent').textContent=pct+'%';
@@ -186,7 +211,7 @@ window.launchLobby=(()=>{
   },
   fail(message,action='重试启动'){
    if(stopped)return;
-   stopped=true;
+   stopped=true;clearTimeout(watch);
    el('meter').classList.remove('starting')
    el('tip').textContent=message||'游戏启动失败，请重新启动'
    el('retry').textContent=action
@@ -412,6 +437,12 @@ window.launchLobby=(()=>{
  }
  // Share six slots across the engine and pack. Whichever finishes first
  // frees its slots for the other, including when the engine is cached.
+ // Release the large Brotli WASM heap before instantiating Godot on tablets.
+ const serial=launchLobby.safe||/iPad|iPhone|iPod/.test(navigator.userAgent)||
+  (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
+ const packGate=serial?new Promise(ok=>{window.squadAllowPack=ok}):null
+ let allowField
+ const fieldGate=serial?new Promise(ok=>{allowField=ok}):null
  const queues=[]
  async function core(file,spec,field=false){
   const queue=[]
@@ -422,6 +453,8 @@ window.launchLobby=(()=>{
     resolve(bytes)
    },reject))
   })))
+  if(serial&&file.endsWith('.pck'))await (field?fieldGate:packGate)
+  if(failed)throw Error('启动已停止')
   const packed=new Uint8Array(spec.size)
   let offset=0
   for(const part of pieces){packed.set(part,offset);offset+=part.byteLength}
@@ -433,6 +466,7 @@ window.launchLobby=(()=>{
    if(raw.byteLength!==spec.raw)throw Error('地图资源长度异常')
    return raw
   }
+  if(serial)disableWorker()
   if(raw.byteLength!==SQ.files[file])throw Error('解压长度异常')
   if(window.installGround&&file.endsWith('.pck')){
    if(complete&&!failed&&!launchLobby.stopped)tip.textContent='正在准备地图…'
@@ -447,6 +481,7 @@ window.launchLobby=(()=>{
   worker=null
   for(const job of waiting.values())job.reject(Error('解压组件加载失败'))
  }
+ function openWorker(){
  try{
   worker=new Worker(cfg.decoder+(cfg.worker||'unpack.js'),{type:'module'})
   worker.onmessage=({data})=>{
@@ -456,7 +491,10 @@ window.launchLobby=(()=>{
   }
   worker.onerror=event=>{event.preventDefault();disableWorker()}
  }catch{disableWorker()}
+ }
+ openWorker()
  async function decode(file,packed){
+  if(serial&&!worker)openWorker()
   if(worker){
    let timer
    try{
@@ -512,7 +550,7 @@ window.launchLobby=(()=>{
    if(!broken&&!timer)timer=setInterval(update,300)
   }
   notice.onclick=()=>{if(broken)location.reload()}
-  const status=window.squadField={connect,ready:false,
+  const status=window.squadField={connect(runtime){connect(runtime);allowField?.()},ready:false,
    show(){if(!status.ready){waitingForMatch=true;display()}},
    finish(ok){
     clearInterval(timer)
@@ -582,21 +620,35 @@ window.terrain=(()=>{
    }
  }
  async function rgb(data){
-   const bitmap=await createImageBitmap(new Blob([data],{type:'image/webp'}));
-   const c=document.createElement('canvas');
-   c.width=bitmap.width;c.height=bitmap.height;
-   const ctx=c.getContext('2d');
-   ctx.drawImage(bitmap,0,0);bitmap.close();
-   const pixels=ctx.getImageData(0,0,c.width,c.height).data;
-   const result=new Uint8Array(c.width*c.height*3);
-   for(let j=0,i=0;i<pixels.length;i+=4){
-     result[j++]=pixels[i];result[j++]=pixels[i+1];result[j++]=pixels[i+2]
+  const blob=new Blob([data],{type:'image/webp'})
+  // Some in-app browsers can display WebP but cannot create a bitmap from a Blob.
+  const c=document.createElement('canvas')
+  let im,url
+  try{
+   if(typeof createImageBitmap==='function'){
+    try{im=await createImageBitmap(blob)}catch{}
    }
-   c.width=c.height=0;return result
+   if(!im){
+    im=new Image()
+    url=URL.createObjectURL(blob)
+    await new Promise((ok,no)=>{
+     im.onload=ok;im.onerror=()=>no(Error('浏览器无法读取地图图片'));im.src=url
+    })
+   }
+   c.width=im.width;c.height=im.height
+   const ctx=c.getContext('2d');ctx.drawImage(im,0,0)
+   const rgba=ctx.getImageData(0,0,c.width,c.height).data
+   const out=new Uint8Array(c.width*c.height*3)
+   for(let j=0,i=0;i<rgba.length;i+=4){out[j++]=rgba[i];out[j++]=rgba[i+1];out[j++]=rgba[i+2]}
+   return out
+  }finally{
+   im?.close?.();if(url)URL.revokeObjectURL(url)
+   c.width=c.height=0
+  }
  }
  // Extract only the shared texture streams already in the game pack.
  // No second pack, map selection or download button is required to play.
- const embedded={},poolSize=Math.min(4,Math.max(1,Math.floor((navigator.hardwareConcurrency||4)/2)));
+ const embedded={},poolSize=window.launchLobby?.safe?1:Math.min(4,Math.max(1,Math.floor((navigator.hardwareConcurrency||4)/2)));
  window.installGround=raw=>{
    const unique=new Map();
    for(const [m,entries] of Object.entries(hd.embedded)){
@@ -973,7 +1025,7 @@ function backing(){
  const menu=['start','hub','depot'].includes(body.dataset.screen);
  const width=parseFloat(canvas.style.width);
  const density=window.devicePixelRatio||1;
- const limit=menu?2880:1920;
+ const limit=window.launchLobby.safe?1280:menu?2880:1920;
  const unit=Math.round(Math.min(limit,Math.max(1024,width*density))/8);
  if(canvas.width!==unit*8){canvas.width=unit*8;canvas.height=unit*5}
 }
@@ -1183,6 +1235,35 @@ window.addEventListener('keydown',e=>{
 $('#drawer').onclick=e=>{if(e.target===$('#drawer'))$('#done').click()};
 $('#done').onclick=()=>{$('#drawer').hidden=true;if(active)canvas.focus()};
 layout();inputMode(touch);
+// Confirm both sound modules on the actual context before selecting the driver.
+// A rejected audio permission or a blocked worklet must not abort the game.
+window.squadPrepareAudio=async()=>{
+ const Audio=window.AudioContext||window.webkitAudioContext
+ let ctx,timer
+ try{
+  if(!Audio||typeof AudioWorkletNode!=='function'||launchLobby.safe)return
+  ctx=new Audio()
+  if(!ctx.audioWorklet)return
+  const load=Promise.all(['game.audio.worklet.js','game.audio.position.worklet.js'].map(file=>ctx.audioWorklet.addModule(file)))
+  await Promise.race([load,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('音频加载超时')),6000)})])
+  window.squadAudioContext=ctx
+ }catch(e){console.warn('本次使用无声模式',e)}
+ finally{
+  clearTimeout(timer)
+  if(!window.squadAudioContext){
+   try{ctx?.close()?.catch(()=>{})}catch{}
+   const sound=document.createElement('button')
+   sound.id='soundRetry';sound.textContent='无声 · 重新启动'
+   sound.onclick=()=>{
+    const url=new URL(location.href)
+    url.searchParams.delete('safe')
+    location.replace(url.href)
+   }
+   $('#tools').appendChild(sound)
+  }
+ }
+}
+
 async function boot(){
  const tip=$('#tip');
  try{
@@ -1194,6 +1275,9 @@ async function boot(){
    if(missing.length){launchLobby.unsupported(missing);return}
 
 
+   if(typeof BigInt64Array==='undefined'||typeof BigUint64Array==='undefined'){
+    launchLobby.unsupported(['64 位整数']);return
+   }
    const engine=new Engine({canvas,canvasResizePolicy:0,executable:'game',mainPack:SQ.pack||'game.pck',fileSizes:SQ.files,focusCanvas:false,ensureCrossOriginIsolationHeaders:false});
    await engine.startGame({onProgress:(n,total)=>{
      if(window.readCore)return;
@@ -1205,8 +1289,7 @@ async function boot(){
    console.error(err)
    if(typeof WebAssembly!=='undefined'&&err instanceof WebAssembly.CompileError)
     launchLobby.fail('浏览器无法运行当前引擎，请更新系统或换浏览器打开','重新检测')
-   else if(/memory|allocation/i.test(String(err)))launchLobby.fail('可用内存不足，请关闭其他标签页后重试','重试启动')
-   else launchLobby.fail('游戏引擎启动失败，请关闭其他标签页后重试','重试启动')
+   else launchLobby.engineFailure(err)
  }
 }
 boot();
