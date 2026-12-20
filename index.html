@@ -1,5 +1,6 @@
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#07111d"><title>SilenT SqwaD · 撤离行动</title>
+<link rel="preload" href="yard.webp" as="image" fetchpriority="high">
 <style>*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030a12;color:#f1f4f8;font:15px system-ui,"Microsoft YaHei",sans-serif;overscroll-behavior:none}
 [hidden]{display:none!important}#stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden;--unit:clamp(34px,6.3vh,58px)}
@@ -99,8 +100,54 @@ body[data-screen=loot] #stage:not(.wings) #controls #move:not(.pressed){left:30%
 body.portrait #stage.narrow #controls .stick{width:min(30vw,130px)}
 body.portrait #stage.narrow #controls .interact{bottom:26%;right:0}
 body.portrait #stage.narrow #controls .actions{bottom:1%;right:0}
+/* Native DepotHub design coordinates, scaled as one layer with the engine canvas. */
+body[data-screen=start] #intro{display:block;padding:0;background:#030a12}
+#desk{position:absolute;top:calc(50% - 17px);left:50%;width:1280px;height:768px;background:linear-gradient(#0004,#0004),#101516 url(yard.webp) center/cover;color:#f0f3ed;font:18px system-ui,"Microsoft YaHei",sans-serif}
+#desk button{position:absolute;white-space:pre;font-size:19px;padding:0;border-radius:3px;background:#0c191df3;border-color:#445359;color:#f0f3ed;font-weight:600}
+#desk button:hover{background:#264447;border-color:#ffc357}
+#desk .gold{background:#ffc357;color:#10181b;border:2px solid #ffd475;font-size:23px}
+#desk .gold:hover{background:#ffda86}
+#desk .gun{font-size:16px}
+#desk .chosen,#desk .selected,#wallet,#balance,#worth{color:#ffc357}
+#home>div,#routeList,.heading,#rig img,#rig{position:absolute}
+#wallet,#side,#intel{background:#0c191df3}
+#wallet{left:910px;top:26px;width:334px;line-height:54px;text-align:right;padding-right:23px;font-size:21px;font-weight:bold}
+#intel{left:916px;top:235px;width:328px;height:216px;border-left:5px solid #ffc357;padding:17px 24px}
+#intel strong{font-size:24px}
+#mission{display:flex;align-items:center;height:90px;line-height:1.65;font-size:19px;margin-top:8px}
+#detail{color:#90ddcb;font-size:16px;margin-top:10px}
+#side{left:36px;top:488px;width:320px;height:164px;padding:16px 20px;color:#aac1c4}
+#side select{width:214px;height:44px;background:#102023;color:#f0f3ed;border:1px solid #63777f;font-size:19px}
+#effect,#worth{font-size:17px;margin-top:17px}
+#effect{color:#f0f3ed}
+#turntable{left:396px;top:144px;width:464px;height:464px;cursor:grab;overflow:hidden;touch-action:none}
+#rig{inset:0;filter:drop-shadow(-10px 10px 0 #08060480);pointer-events:none}
+#hint{top:647px;left:478px;width:300px;text-align:center;font-size:15px;text-shadow:0 1px 3px black}
+#foot{top:688px;width:100%;height:80px;background:#081216f8;font-size:26px;font-weight:700;padding-left:58px;line-height:80px}
+#foot:before{content:'';position:absolute;left:36px;top:22px;width:5px;height:36px;background:#ffc357}
+#routeList{inset:0;background:#051014cc}
+.heading{width:100%;height:77px;background:#081216f8;padding-left:175px;font-size:29px;line-height:77px;font-weight:bold}
+#balance{float:right;margin-right:38px;font-size:22px}
+#desk button.route{display:grid;grid-template-columns:235px 1fr 90px;grid-template-rows:1fr 1fr;align-items:center;text-align:left;padding:7px}
+#desk .route.selected{border:2px solid #ffc357}
+.route img,.route span{grid-row:1/3}
+.route img{width:203px;height:96px;background:#162534}
+.route span{grid-column:3;text-align:center;color:#ffc357}
+.route strong{font-size:27px;color:#ffc357}
+.route small{color:#aac1c4;font-size:18px}
+#loading{position:absolute;bottom:0;left:0;right:0;display:flex;gap:12px;justify-content:center;align-items:center;background:#081521;height:35px;padding:4px 2%;font-size:14px;white-space:nowrap;color:#c3d6e3}
+#meter{width:36%;height:12px;overflow:hidden;background:#465e74;border-radius:5px}
+#fill{width:0;height:100%;background:#ffc357;transition:width .15s}
+#meter.starting #fill{background:linear-gradient(90deg,#66d9ca,#d4fff5,#66d9ca);background-size:200%;animation:scan 1.2s linear infinite}
+@keyframes scan{to{background-position:200%}}
+#loading button{padding:3px 8px;font-size:14px}
+#loading #tip,#intent{font-size:14px;color:#ffcf7e}
+#intent:empty{display:none}
+#stage.narrow #loading{height:auto;min-height:46px;flex-wrap:wrap;gap:4px 10px}
+#stage.narrow #meter{width:96%}
+#stage.narrow #desk{top:50%}
 </style><link rel="icon" href="game.icon.png">
-<script>window.SQ={"pack":"core-827b6d93ce8e7ae1.pck","files":{"game.wasm":39513091,"core-827b6d93ce8e7ae1.pck":24927460},"chunks":{"game.wasm":{"size":10114183,"parts":[["part-13ca42a3020a1748.bin",1048576],["part-8c14ebb162b99a8d.bin",1048576],["part-a7eb35653d154d96.bin",1048576],["part-a3c73a86fdd60185.bin",1048576],["part-74e6faf2426f70dd.bin",1048576],["part-476c00ddeecf3800.bin",1048576],["part-708aa965980ee9f4.bin",1048576],["part-fef83884bfd94510.bin",1048576],["part-37ee2bd351bfff2e.bin",1048576],["part-80127e98f4d7633b.bin",676999]]},"core-827b6d93ce8e7ae1.pck":{"size":20993455,"parts":[["part-25370208037c3cb9.bin",1048576],["part-2a8b02d759927811.bin",1048576],["part-7d5b10e30592381d.bin",1048576],["part-269796461e0544c4.bin",1048576],["part-1e22e693fe72d52c.bin",1048576],["part-28de50a7732aa242.bin",1048576],["part-b562f4278f80bd7c.bin",1048576],["part-da4b48292a8e8cc8.bin",1048576],["part-00880e027fce2289.bin",1048576],["part-ef2886f98b7bf5c7.bin",1048576],["part-4e4a32641aa79f50.bin",1048576],["part-79a83ecbe42c0517.bin",1048576],["part-b64c0acfad049eba.bin",1048576],["part-bd6272a0b10bd2d0.bin",1048576],["part-4d0798bc83e1eb24.bin",1048576],["part-2682edc308b55b72.bin",1048576],["part-338e1b2ec8b890d7.bin",1048576],["part-68a1ffa3db8ad77e.bin",1048576],["part-19ad39fd4d7b6bd5.bin",1048576],["part-e219215b831008b2.bin",1048576],["part-ccf99994c63be4ac.bin",21935]]}}};</script><script defer src="game-17a2d6410132cab3.js"></script><link rel="license" href="FONT-LICENSE.txt"><link rel="license" href="GODOT-LICENSE.txt"><link rel="license" href="GODOT-COPYRIGHT.txt"></head>
+<script>window.SQ={"pack":"core-6b596d028b788418.pck","files":{"game.wasm":39513091,"core-6b596d028b788418.pck":24928676},"chunks":{"game.wasm":{"size":10114183,"parts":[["part-13ca42a3020a1748.bin",1048576],["part-8c14ebb162b99a8d.bin",1048576],["part-a7eb35653d154d96.bin",1048576],["part-a3c73a86fdd60185.bin",1048576],["part-74e6faf2426f70dd.bin",1048576],["part-476c00ddeecf3800.bin",1048576],["part-708aa965980ee9f4.bin",1048576],["part-fef83884bfd94510.bin",1048576],["part-37ee2bd351bfff2e.bin",1048576],["part-80127e98f4d7633b.bin",676999]]},"core-6b596d028b788418.pck":{"size":20993737,"parts":[["part-7921a2ab71e1aaac.bin",1048576],["part-6e6ba8eb4e6dd8f6.bin",1048576],["part-64826301ade002e9.bin",1048576],["part-ad01b5293985a15a.bin",1048576],["part-58038026d2494dd8.bin",1048576],["part-a6a3a3d1020bbef7.bin",1048576],["part-d4f1879dfa3f982c.bin",1048576],["part-0ae891127d43ce0f.bin",1048576],["part-d90bfd255f0fd769.bin",1048576],["part-a80809514bae761c.bin",1048576],["part-98d2f74773e4db9f.bin",1048576],["part-ad6a9ae894750b7c.bin",1048576],["part-94b4eb1b2ee859e4.bin",1048576],["part-a76e39ccc686dc33.bin",1048576],["part-33556abf45a09347.bin",1048576],["part-6434347f940f742e.bin",1048576],["part-2d2643b59c645178.bin",1048576],["part-a39504f17f04207a.bin",1048576],["part-5f9fcf588cdecb45.bin",1048576],["part-aa46d80002ece8d3.bin",1048576],["part-eeb2d41585061ace.bin",22217]]}}};</script><script defer src="game-17a2d6410132cab3.js"></script><link rel="license" href="FONT-LICENSE.txt"><link rel="license" href="GODOT-LICENSE.txt"><link rel="license" href="GODOT-COPYRIGHT.txt"></head>
 <body data-screen="start">
 <div id="stage">
 <canvas id="canvas" tabindex="0" width="1280" height="800" aria-label="游戏画面"></canvas>
@@ -112,27 +159,155 @@ body.portrait #stage.narrow #controls .actions{bottom:1%;right:0}
 </div>
 <div id="close"><button data-op="bag">关闭背包</button><button data-op="map">关闭地图</button></div>
 <div id="intro">
-<section><small>撤离行动　 /　 LINE 07.34</small><h1>SilenT SqwaD</h1>
-<progress id="bar" max="1" value="0"></progress>
-<div id="tip" role="status">正在加载大厅…</div>
-<button id="retry" class="main" hidden>重新连接</button>
-</section></div>
+<div id="desk">
+<div id="home">
+<div id="turntable"><div id="rig"></div></div>
+<div id="wallet"></div>
+<div id="intel"><strong>行动简报</strong><div id="mission"></div><div id="detail"></div></div>
+<div id="side">阵营　<select id="faction" aria-label="阵营"><option>禁卫军</option><option>雇佣兵</option></select>
+<div id="effect"></div><div id="worth"></div></div>
+<div id="hint">左右拖动旋转　 /　 点击切换预览</div>
+<div id="foot">SILENT　SQWAD　 /　 07</div>
+</div>
+<div id="routeList" hidden><div class="heading">选择行动<span id="balance"></span></div></div>
+</div>
+<div id="loading"><div id="meter"><div id="fill"></div></div>
+<span id="tip" role="status">连接中</span><span id="bytes"></span><span id="intent"></span><button id="cancelLoad" hidden>取消</button><button id="retry" hidden>重试</button>
+</div></div>
 <div id="tools"><button class="maps">地图下载</button><button id="mode">触控</button><button id="wide">全屏</button></div>
 <button id="rotate">转屏</button>
 <div id="drawer" hidden><div class="sheet">
 <header><strong>高清地图</strong><button id="done">完成</button></header>
 <p>可单独下载，暂停后保留进度。清理地图不影响存档。</p>
 <div id="list"></div><small id="info" role="status">正在读取本机缓存…</small>
-</div></div></div><script>'use strict';
-// Open the native equipment lobby with its saved loadout and route.
-window.launchLobby={
- remember(){},
- takeLobby(){return '{}'},
- fail(message){
-  document.getElementById('tip').textContent=message||'连接中断，请重试';
-  document.getElementById('retry').hidden=false;
+</div></div></div><script>window.KIT={"catalog":{"res://resources/armors/bastion_armor.tres":["堡垒护甲",48900],"res://resources/armors/enemy_light_armor.tres":["Raider Vest",0],"res://resources/armors/heavy_armor.tres":["Heavy Plate Carrier",17100],"res://resources/armors/recon_armor.tres":["猎隼护甲",21600],"res://resources/armors/reload_armor.tres":["Operator Rig",8000],"res://resources/armors/speed_armor.tres":["Scout Rig",5700],"res://resources/armors/starter_vest.tres":["Light Vest",680],"res://resources/armors/tactical_armor.tres":["Tactical Vest",2250],"res://resources/backpacks/bastion_bag.tres":["堡垒背包",34400],"res://resources/backpacks/droprate_bag.tres":["Drop Rate Bag",10600],"res://resources/backpacks/heavy_bag.tres":["Heavy Bag",6250],"res://resources/backpacks/light_bag.tres":["Light Bag",520],"res://resources/backpacks/recon_bag.tres":["猎隼背包",15500],"res://resources/backpacks/reload_bag.tres":["Reload Bag",4150],"res://resources/backpacks/speed_bag.tres":["Speed Bag",1900],"res://resources/helmets/bastion_helmet.tres":["堡垒头盔",28800],"res://resources/helmets/camo_helmet.tres":["Recon Helmet",1890],"res://resources/helmets/enemy_light_helmet.tres":["Raider Helmet",0],"res://resources/helmets/knight_helmet.tres":["Composite Helmet",5200],"res://resources/helmets/light_helmet.tres":["Light Ballistic Helmet",620],"res://resources/helmets/mask_helmet.tres":["Respirator Helmet",4180],"res://resources/helmets/medium_helmet.tres":["Ballistic Helmet",1260],"res://resources/helmets/rat_helmet.tres":["Skirmisher Helmet",370],"res://resources/helmets/recon_helmet.tres":["猎隼头盔",14500],"res://resources/helmets/tactical_helmet.tres":["Combat Helmet",2340],"res://resources/helmets/turtle_helmet.tres":["EOD Helmet",12200],"res://resources/helmets/war_helmet.tres":["Assault Helmet",10200],"res://resources/special/ironwall.tres":["铁壁战盾",54000],"res://resources/weapons/aa12.tres":["AA12",22400],"res://resources/weapons/ak107.tres":["AK107",17200],"res://resources/weapons/akm.tres":["AKM",2650],"res://resources/weapons/an94.tres":["AN94",21100],"res://resources/weapons/aug_a1.tres":["AUG A1",7300],"res://resources/weapons/awm.tres":["AWM",24600],"res://resources/weapons/famas_g1.tres":["FAMAS G1",13900],"res://resources/weapons/flameforce.tres":["Flameforce",69000],"res://resources/weapons/g36ke.tres":["G36KE",5450],"res://resources/weapons/galil.tres":["Galil",6400],"res://resources/weapons/hk416.tres":["HK416",11700],"res://resources/weapons/hkg11.tres":["HKG11",43500],"res://resources/weapons/m110.tres":["M110",18600],"res://resources/weapons/m16a2.tres":["M16A2",1950],"res://resources/weapons/m200.tres":["M200",51200],"res://resources/weapons/m24.tres":["M24",9400],"res://resources/weapons/m249.tres":["M249",19800],"res://resources/weapons/m60.tres":["M60",8950],"res://resources/weapons/m82a3.tres":["M82A3",52800],"res://resources/weapons/marksman.tres":["Marksman",5850],"res://resources/weapons/mg3.tres":["MG3",46900],"res://resources/weapons/mg338.tres":["MG338",42000],"res://resources/weapons/mk12.tres":["MK12",8300],"res://resources/weapons/mk14_ebr.tres":["MK14 EBR",39700],"res://resources/weapons/mp5.tres":["MP5",1650],"res://resources/weapons/mp7.tres":["MP7",4750],"res://resources/weapons/p90.tres":["P90",13200],"res://resources/weapons/pkm.tres":["PKM",15300],"res://resources/weapons/pp19.tres":["PP19",2480],"res://resources/weapons/s1897.tres":["S1897",970],"res://resources/weapons/saiga12.tres":["SAIGA12",7800],"res://resources/weapons/scar.tres":["SCAR",4600],"res://resources/weapons/sks.tres":["SKS",3250],"res://resources/weapons/spas12.tres":["SPAS12",3300],"res://resources/weapons/sr3m.tres":["SR3M",6900],"res://resources/weapons/ump45.tres":["UMP45",2900],"res://resources/weapons/uzi.tres":["Uzi",2100],"res://resources/weapons/vector.tres":["Vector",16000],"res://resources/weapons/vss.tres":["VSS",12800]},"credits":12000,"defaults":{"armor_path":"res://resources/armors/tactical_armor.tres","backpack_path":"res://resources/backpacks/light_bag.tres","consumable_slot1_count":0,"consumable_slot1_id":"none","consumable_slot2_count":0,"consumable_slot2_id":"none","helmet_path":"res://resources/helmets/mask_helmet.tres","primary_weapon_path":"res://resources/weapons/akm.tres","secondary_weapon_path":"res://resources/weapons/m16a2.tres","shield_hp":300.0},"layers":{"cap":["kit-cap.webp",0.556492567062378,-1.66947734355927,140.681274414062,137.342330932617,3.14159274101257,5],"res://resources/armors/bastion_armor.tres":["kit-bastion_armor.webp",-0.0000000356020386504952,-11.5927600860596,208.506805419922,180.000015258789,3.14159274101257,3],"res://resources/armors/enemy_light_armor.tres":["kit-enemy_light_armor.webp",-0.000000037646170625294,-11.5693778991699,203.253601074219,180.0,3.14159274101257,3],"res://resources/armors/heavy_armor.tres":["kit-heavy_armor.webp",-0.0000000380099010044432,-11.5652179718018,205.217376708984,179.999984741211,3.14159274101257,3],"res://resources/armors/recon_armor.tres":["kit-recon_armor.webp",-0.0000000356020386504952,-11.5927600860596,208.506805419922,180.000015258789,3.14159274101257,3],"res://resources/armors/reload_armor.tres":["kit-reload_armor.webp",-0.0000000383807297055228,-11.5609750747681,207.219497680664,179.999984741211,3.14159274101257,3],"res://resources/armors/speed_armor.tres":["kit-speed_armor.webp",-0.000000037646170625294,-11.5693778991699,203.253601074219,180.0,3.14159274101257,3],"res://resources/armors/starter_vest.tres":["kit-starter_vest.webp",-0.000000037646170625294,-11.5693778991699,203.253601074219,180.0,3.14159274101257,3],"res://resources/armors/tactical_armor.tres":["kit-tactical_armor.webp",-0.0000000383807297055228,-11.5609750747681,207.219497680664,179.999984741211,3.14159274101257,3],"res://resources/backpacks/bastion_bag.tres":["kit-bastion_bag.webp",0.0,48.0,113.749992370605,120.0,3.14159274101257,2],"res://resources/backpacks/droprate_bag.tres":["kit-droprate_bag.webp",0.0,48.0,109.830505371094,120.0,3.14159274101257,2],"res://resources/backpacks/heavy_bag.tres":["kit-heavy_bag.webp",0.0,48.0,99.6610260009766,120.0,3.14159274101257,2],"res://resources/backpacks/light_bag.tres":["kit-light_bag.webp",0.254237294197083,48.0,98.1355895996094,120.0,3.14159274101257,2],"res://resources/backpacks/recon_bag.tres":["kit-recon_bag.webp",0.3125,48.0,109.375,120.0,3.14159274101257,2],"res://resources/backpacks/reload_bag.tres":["kit-reload_bag.webp",0.254237294197083,48.0,109.322036743164,120.0,3.14159274101257,2],"res://resources/backpacks/speed_bag.tres":["kit-speed_bag.webp",0.0,48.0,87.4576263427734,120.0,3.14159274101257,2],"res://resources/helmets/bastion_helmet.tres":["kit-bastion_helmet.webp",0.0,0.0,122.187492370605,138.0,3.14159274101257,5],"res://resources/helmets/camo_helmet.tres":["kit-camo_helmet.webp",0.29237288236618,0.0000000255600483001217,135.076263427734,138.0,3.14159274101257,5],"res://resources/helmets/enemy_light_helmet.tres":["kit-enemy_light_helmet.webp",0.0,0.0,141.600006103516,138.0,3.14159274101257,5],"res://resources/helmets/knight_helmet.tres":["kit-knight_helmet.webp",0.29237288236618,0.0000000255600483001217,133.906784057617,138.0,3.14159274101257,5],"res://resources/helmets/light_helmet.tres":["kit-light_helmet.webp",-0.0000000256688146293982,0.293617010116577,138.58723449707,138.0,3.14159274101257,5],"res://resources/helmets/mask_helmet.tres":["kit-mask_helmet.webp",0.29237288236618,0.0000000255600483001217,136.245758056641,138.0,3.14159274101257,5],"res://resources/helmets/medium_helmet.tres":["kit-medium_helmet.webp",0.0,0.0,141.600006103516,138.0,3.14159274101257,5],"res://resources/helmets/rat_helmet.tres":["kit-rat_helmet.webp",0.29237288236618,0.0000000255600483001217,137.415252685547,138.0,3.14159274101257,5],"res://resources/helmets/recon_helmet.tres":["kit-recon_helmet.webp",0.359375,0.0000000314175601090483,122.90625,138.0,3.14159274101257,5],"res://resources/helmets/tactical_helmet.tres":["kit-tactical_helmet.webp",0.0,0.0,139.179489135742,138.0,3.14159274101257,5],"res://resources/helmets/turtle_helmet.tres":["kit-turtle_helmet.webp",-0.0000000256688146293982,0.293617010116577,138.58723449707,138.0,3.14159274101257,5],"res://resources/helmets/war_helmet.tres":["kit-war_helmet.webp",0.29237288236618,0.0000000255600483001217,136.245758056641,138.0,3.14159274101257,5],"res://resources/special/ironwall.tres":["kit-ironwall.webp",-2.32499980926514,-120.387496948242,368.125,82.1500015258789,0.0,3],"res://resources/weapons/aa12.tres":["kit-aa12.webp",14.1900005340576,-90.1650009155273,260.369995117188,83.4899978637695,4.71238899230957,4],"res://resources/weapons/ak107.tres":["kit-ak107.webp",13.8600006103516,-89.1750030517578,260.369995117188,88.7700042724609,4.71238899230957,4],"res://resources/weapons/akm.tres":["kit-akm.webp",18.3150005340576,-88.8450012207031,258.389984130859,90.0900039672852,4.71238899230957,4],"res://resources/weapons/an94.tres":["kit-an94.webp",9.23999977111816,-88.0200042724609,260.700012207031,86.4599990844727,4.71238899230957,4],"res://resources/weapons/aug_a1.tres":["kit-aug_a1.webp",8.08500003814697,-90.6599960327148,260.369995117188,87.7799987792969,4.71238899230957,4],"res://resources/weapons/awm.tres":["kit-awm.webp",-2.30999994277954,-89.504997253418,260.369995117188,102.299995422363,4.71238899230957,4],"res://resources/weapons/famas_g1.tres":["kit-famas_g1.webp",9.56999969482422,-89.504997253418,260.369995117188,92.3999938964844,4.71238899230957,4],"res://resources/weapons/flameforce.tres":["kit-flameforce.webp",11.8800001144409,-88.0200042724609,257.070007324219,107.580001831055,4.71238899230957,4],"res://resources/weapons/g36ke.tres":["kit-g36ke.webp",16.3350009918213,-94.7849960327148,257.070007324219,96.0299987792969,4.71238899230957,4],"res://resources/weapons/galil.tres":["kit-galil.webp",18.8099994659424,-89.6699981689453,260.369995117188,75.8999938964844,4.71238899230957,4],"res://resources/weapons/hk416.tres":["kit-hk416.webp",6.10500049591064,-94.620002746582,250.470001220703,91.7399978637695,4.71238899230957,4],"res://resources/weapons/hkg11.tres":["kit-hkg11.webp",7.09500026702881,-84.3899993896484,260.369995117188,96.0299987792969,4.71238899230957,4],"res://resources/weapons/m110.tres":["kit-m110.webp",13.2000007629395,-89.504997253418,260.700012207031,92.7299957275391,4.71238899230957,4],"res://resources/weapons/m16a2.tres":["kit-m16a2.webp",11.2200002670288,-90.9899978637695,260.369995117188,90.0900039672852,4.71238899230957,4],"res://resources/weapons/m200.tres":["kit-m200.webp",-1.65000009536743,-89.3400039672852,260.369995117188,92.0699996948242,4.71238899230957,4],"res://resources/weapons/m24.tres":["kit-m24.webp",8.57999992370605,-89.8349990844727,260.369995117188,100.649993896484,4.71238899230957,4],"res://resources/weapons/m249.tres":["kit-m249.webp",3.30000019073486,-90.8249969482422,260.369995117188,73.5900039672852,4.71238899230957,4],"res://resources/weapons/m60.tres":["kit-m60.webp",3.30000019073486,-85.875,257.070007324219,91.0800018310547,4.71238899230957,4],"res://resources/weapons/m82a3.tres":["kit-m82a3.webp",-2.47499990463257,-87.5249938964844,257.070007324219,91.7399978637695,4.71238899230957,4],"res://resources/weapons/mg3.tres":["kit-mg3.webp",2.97000002861023,-89.6699981689453,260.369995117188,109.559997558594,4.71238899230957,4],"res://resources/weapons/mg338.tres":["kit-mg338.webp",10.8899993896484,-88.1849975585938,260.369995117188,100.979995727539,4.71238899230957,4],"res://resources/weapons/mk12.tres":["kit-mk12.webp",12.7049999237061,-87.3600006103516,260.369995117188,88.4400024414062,4.71238899230957,4],"res://resources/weapons/mk14_ebr.tres":["kit-mk14_ebr.webp",11.3850002288818,-89.0100021362305,260.369995117188,93.0599975585938,4.71238899230957,4],"res://resources/weapons/mp5.tres":["kit-mp5.webp",13.0349998474121,-82.0800018310547,243.869995117188,95.6999969482422,4.71238899230957,4],"res://resources/weapons/mp7.tres":["kit-mp7.webp",11.8800001144409,-99.5699920654297,260.369995117188,81.1800003051758,4.71238899230957,4],"res://resources/weapons/p90.tres":["kit-p90.webp",8.92499923706055,-93.6975021362305,201.195007324219,68.0849990844727,4.71238899230957,4],"res://resources/weapons/pkm.tres":["kit-pkm.webp",3.46499991416931,-88.3500061035156,260.369995117188,92.7299957275391,4.71238899230957,4],"res://resources/weapons/pp19.tres":["kit-pp19.webp",9.07499980926514,-94.125,260.369995117188,104.610000610352,4.71238899230957,4],"res://resources/weapons/s1897.tres":["kit-s1897.webp",-5.11500024795532,-88.0200042724609,260.369995117188,107.580001831055,4.71238899230957,4],"res://resources/weapons/saiga12.tres":["kit-saiga12.webp",11.2200002670288,-88.1849975585938,260.700012207031,89.1000061035156,4.71238899230957,4],"res://resources/weapons/scar.tres":["kit-scar.webp",4.62000036239624,-89.504997253418,260.369995117188,93.3899993896484,4.71238899230957,4],"res://resources/weapons/sks.tres":["kit-sks.webp",17.4899997711182,-93.3000030517578,260.369995117188,82.1699981689453,4.71238899230957,4],"res://resources/weapons/spas12.tres":["kit-spas12.webp",3.46499991416931,-73.6650009155273,257.070007324219,94.0500030517578,4.71238899230957,4],"res://resources/weapons/sr3m.tres":["kit-sr3m.webp",-0.659999966621399,-88.1849975585938,263.669982910156,77.5500030517578,4.71238899230957,4],"res://resources/weapons/ump45.tres":["kit-ump45.webp",12.5399990081787,-90.9899978637695,260.369995117188,83.8199996948242,4.71238899230957,4],"res://resources/weapons/uzi.tres":["kit-uzi.webp",16.5,-97.5899963378906,260.369995117188,76.2299957275391,4.71238899230957,4],"res://resources/weapons/vector.tres":["kit-vector.webp",10.0650005340576,-88.6800003051758,260.700012207031,74.5800018310547,4.71238899230957,4],"res://resources/weapons/vss.tres":["kit-vss.webp",6.10500049591064,-89.6699981689453,258.389984130859,87.7799987792969,4.71238899230957,4],"shirt":["kit-shirt.webp",-0.000000228824703185637,-9.38255023956299,220.54052734375,257.718109130859,3.14159274101257,1]},"meds":{"adrenaline":320,"armor_repair_kit":210,"armor_toolbox":760,"medical_box":570,"medkit":150,"mutant_serum":1150,"painkiller":65},"routes":[["09   /   霜线试验站","极寒","追查失联列车，连猎两名首领或跨河密送。","15 分钟   ·   可选小队   ·   按 M 看地图","res://scenes/main/frost.tscn"],["10   /   潮汐港","超大","六名首领、跨河密送、中继塔守点与限时渡船。","22 分钟   ·   可选小队   ·   M 航线","res://scenes/main/port.tscn"],["11   /   赤岩矿区","矿谷","横跨尾矿河，夺回矿务所保管证，搜寻金砂库。","22 分钟   ·   五桥   ·   可选小队","res://scenes/main/ridge.tscn"],["12   /   云岭水库","超大横图","穿过林区，争夺水电总站和北岭金库。","29 分钟   ·   五桥   ·   可选小队","res://scenes/main/dam.tscn"],["13   /   极夜冻原","超大纵图","从北部站台向南突围，穿过冰隙，重启西南泵站。","31 分钟   ·   四桥   ·   可选小队","res://scenes/main/polar.tscn"]]};</script><script>'use strict';
+// Same 1280 x 768 design space as DepotHub. Only the engine writes saves.
+window.launchLobby=(()=>{
+ const $=id=>document.getElementById(id),kit=window.KIT,home=$('home'),list=$('routeList');
+ const cfg={...kit.defaults,credits:kit.credits,party_size:4};
+ const choices={slot:0,angle:40*Math.PI/180};
+ let route=1,party=4,faction=0,pending='',drag=null,done=false;
+ const button=(parent,label,x,y,w,h,fn,cls='')=>{
+  const b=document.createElement('button');
+  b.textContent=label;b.className=cls;b.onclick=fn;
+  Object.assign(b.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
+  parent.appendChild(b);return b
+ };
+ const names=['frost','port','ridge','dam','polar'];
+ const imgCache=new Map();
+ function image(path){
+  if(!imgCache.has(path)){const i=new Image();i.fetchPriority='high';i.src=path;imgCache.set(path,i)}
+  return imgCache.get(path)
  }
-};
+ const guns=()=>[cfg.primary_weapon_path,cfg.secondary_weapon_path];
+ const preview=$('rig');
+ function rotate(){preview.style.transform='rotate('+choices.angle+'rad)'}
+ function drawKit(){
+  const keys=guns(),shield=keys[1]==='res://resources/special/ironwall.tres';
+  if(!keys[choices.slot])choices.slot=keys[0]?0:1;
+  const gun=keys[shield?0:choices.slot];
+  preview.replaceChildren();
+  for(const key of ['shirt',cfg.backpack_path,cfg.armor_path,gun,cfg.helmet_path||'cap',shield&&cfg.shield_hp>0&&keys[1]]){
+   const layer=kit.layers[key];if(!layer)continue;
+   const [file,x,y,w,h,angle,z]=layer,el=image(file);
+   Object.assign(el.style,{left:232+x-w/2+'px',top:232+y-h/2+'px',width:w+'px',height:h+'px',transform:'rotate('+angle+'rad)',zIndex:z});
+   el.draggable=false;preview.appendChild(el)
+  }
+  rotate();
+  slots.forEach((b,i)=>{b.textContent=(i?'副   ':'主   ')+(kit.catalog[keys[i]]?.[0]||'空位');b.disabled=!keys[i];b.classList.toggle('chosen',i===choices.slot)});
+  let value=[...keys,cfg.armor_path,cfg.helmet_path,cfg.backpack_path].reduce((v,k)=>v+(kit.catalog[k]?.[1]||0),0);
+  for(const n of [1,2])value+=(kit.meds[cfg['consumable_slot'+n+'_id']]||0)*cfg['consumable_slot'+n+'_count'];
+  $('worth').textContent='战备价值　'+value+'　 /　补给　'+(cfg.consumable_slot1_count+cfg.consumable_slot2_count)
+ }
+ function draw(){
+  const row=kit.routes[route];
+  routeButton.textContent=row[0]+'　›';team.textContent=({1:'单人行动',2:'双人队　·　1 名 AI',4:'四人队　·　3 名 AI'})[party]+'　›';
+  $('mission').textContent=row[2];$('detail').textContent=row[3];
+  $('wallet').textContent='资金　 '+cfg.credits;$('balance').textContent='资金　 '+cfg.credits;
+  $('faction').selectedIndex=faction;$('effect').textContent=faction?'移动速度提升 5%':'动作读条时间减少 15%';
+  rows.forEach((b,i)=>{b.classList.toggle('selected',i===route);b.lastChild.textContent=i===route?'已选':'›'})
+ }
+ function openRoutes(show){
+  list.hidden=!show;home.hidden=show;
+  if(show)for(const [i,b] of rows.entries())b.firstChild.src='survey-'+names[i]+'.webp'
+ }
+ function request(action){
+  pending=action;
+  $('intent').textContent={deploy:'就绪后出发',prep:'正在准备战备',buy:'正在准备黑市',settings:'正在准备设置',quit:'退出'}[action]||'';
+  $('cancelLoad').hidden=!action;
+ }
+ $('cancelLoad').onclick=()=>request('');
+ button(home,'开 始 行 动',36,26,268,73,()=>request('deploy'),'gold');
+ const routeButton=button(home,'',36,104,268,56,()=>openRoutes(true));routeButton.id='chooseMap';
+ const team=button(home,'',36,165,268,47,()=>{choices.party=party=({1:2,2:4,4:1})[party];draw()});team.id='chooseTeam';
+ $('faction').onchange=()=>{choices.faction=faction=$('faction').selectedIndex;draw()};
+ const slots=[0,1].map(i=>button(home,'',466+i*165,597,159,44,()=>{choices.slot=i;drawKit()},'gun'));
+ for(const [label,x,w,action] of [['黑 市',660,148,'buy'],['战 备',817,148,'prep'],['设置',994,119,'settings'],['退出',1123,119,'quit']])
+  button(home,label,x,700,w,55,()=>request(action),action==='prep'?'gold':'');
+ button(list,'‹　大厅',28,14,118,48,()=>openRoutes(false));
+ const rows=kit.routes.map((row,i)=>{
+  const y=99+i*126;
+  const b=button(list,'',66,y,1148,112,()=>{choices.route=route=i;draw();openRoutes(false)},'route');
+  b.innerHTML='<img alt=""><strong></strong><small></small><span></span>';
+  b.children[1].textContent=row[0];b.children[2].textContent=row[1]+'　 /　'+row[3].split('   ·')[0];
+  button(list,'高清下载',920,y+25,155,62,()=>window.openMapPanel(names[i]));
+  return b
+ });
+ const viewport=$('turntable');
+ viewport.onpointerdown=e=>{drag=e.pointerId;viewport.setPointerCapture(drag)};
+ viewport.onpointermove=e=>{
+  if(drag!==e.pointerId)return;
+  choices.angle+=(window.lobbyTurned?e.movementY:e.movementX)*.014/Number($('desk').dataset.scale);rotate()
+ };
+ viewport.onlostpointercapture=()=>drag=null;
+ function apply(){
+  if(done)return;
+  const selected=kit.routes.findIndex(r=>r[4]===cfg.last_route);
+  route=choices.route??(selected<0?route:selected);
+  party=choices.party??([1,2,4].includes(cfg.party_size)?cfg.party_size:4);
+  faction=choices.faction??(cfg.selected_faction_id==='mercenary'?1:faction);
+  draw();drawKit()
+ }
+ // Read only the two config entries, never the warehouse or private browser data.
+ async function restore(){
+  if(!window.indexedDB||!indexedDB.databases)return;
+  const dbs=await indexedDB.databases();
+  if(!dbs.some(db=>db.name==='/userfs'))return;
+  const req=indexedDB.open('/userfs');
+  req.onupgradeneeded=()=>req.transaction.abort();
+  req.onsuccess=()=>{
+   const db=req.result;
+   if(!db.objectStoreNames.contains('FILE_DATA')){db.close();return}
+   const store=db.transaction('FILE_DATA').objectStore('FILE_DATA');
+   for(const name of ['economy','faction']){
+    const q=store.get('/userfs/'+name+'_profile.cfg');
+    q.onsuccess=()=>{
+     if(!q.result?.contents||done)return;
+     const data=new TextDecoder().decode(q.result.contents);
+     for(const [,k,v] of data.matchAll(/^([a-z0-9_]+)=(.+)$/gm)){
+      if(!Object.hasOwn(cfg,k)&&!['last_route','selected_faction_id'].includes(k))continue;
+      try{cfg[k]=JSON.parse(v)}catch{}
+     }
+     apply()
+    }
+   }
+   db.close()
+  }
+ }
+ apply();restore().catch(()=>{});
+ document.body.dataset.lobby='desktop';
+ return {remember(){},progress(n,total){
+   const percent=Math.min(100,Math.floor(n*100/total));
+   $('fill').style.width=percent+'%';
+   $('tip').textContent=percent===100?'资源已下载 · 正在启动引擎':'战斗资源　'+percent+'%';
+   $('bytes').textContent=(n/1048576).toFixed(1)+' / '+(total/1048576).toFixed(1)+' MB';
+   $('meter').classList.toggle('starting',percent===100)
+  },takeLobby(){
+   if(drag!==null)return null;
+   done=true;return JSON.stringify({...choices,action:list.hidden?pending:'routes'})
+  },fail(message){$('tip').textContent=message||'连接中断';$('retry').hidden=false}
+ };
+})();
 document.getElementById('retry').onclick=()=>location.reload();
 </script><script>'use strict';
 // The engine requests its two files concurrently. Fetch independent pieces
@@ -169,8 +344,7 @@ window.readCore=async function(file){
     const i=next++;
     parts[i]=await read(i);
     window.coreProgress=(window.coreProgress||0)+parts[i].length;
-    document.getElementById('bar').value=coreProgress/total;
-    document.getElementById('tip').textContent=coreProgress>=total?'正在打开大厅…':'正在加载大厅  '+Math.floor(100*coreProgress/total)+'%';
+    launchLobby.progress(coreProgress,total);
     while(parts[emit]){ctrl.enqueue(parts[emit]);parts[emit++]=null}
    }
   }
@@ -182,6 +356,7 @@ window.readCore=async function(file){
 // Start both transfers while the engine loader script is still in flight.
 // The engine consumes the two streams as soon as it is ready.
 if(window.DecompressionStream){
+ launchLobby.progress(0,Object.values(SQ.chunks).reduce((n,s)=>n+s.size,0));
  for(const name of Object.keys(SQ.chunks))pendingCore.set(name,window.readCore(name))
 }
 </script><script>'use strict';
@@ -365,13 +540,18 @@ function layout(){
  stage.classList.toggle('narrow',w<560);
  stage.style.setProperty('--u',Math.max(36,Math.min(60,h*.105,w*.063))+'px');
  stage.style.width=w+'px';stage.style.height=h+'px';
- const menu=['hub','depot'].includes(body.dataset.screen);
+ const menu=['start','hub','depot'].includes(body.dataset.screen);
  const factor=Math.floor(Math.min(w/8,(h-(menu?34:0))/5))/160;
  magnification=vertical&&upright?2.15:h<=500?1.72:h<=820&&touch?1.38:touch?1.24:1.12;
  stage.classList.toggle('wings',(w-factor*1280)>142);
  canvas.style.width=Math.round(factor*1280)+'px';canvas.style.height=Math.round(factor*800)+'px';
  canvas.style.left=Math.round((w-factor*1280)/2)+'px';
  canvas.style.top=Math.round((h-factor*800)/2)+'px';
+ const scale=factor;
+ const desk=$('#desk');
+ desk.dataset.scale=scale;
+ desk.style.transform='translate(-50%,-50%) scale('+scale+')';
+ window.lobbyTurned=turned;
  backing();reset()
 }
 async function landscape(){
@@ -513,7 +693,7 @@ window.addEventListener('keydown',e=>{
 $('#done').onclick=()=>{$('#drawer').hidden=true;if(active)canvas.focus()};
 layout();inputMode(touch);
 async function boot(){
- const tip=$('#tip'),bar=$('#bar');
+ const tip=$('#tip');
  try{
    if(!window.Engine && document.readyState==='loading'){
      await new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true}))
@@ -521,11 +701,12 @@ async function boot(){
    const missing=Engine.getMissingFeatures({threads:false});
    if(missing.length)throw Error('浏览器缺少 '+missing.join('、'));
 
+   // Let the equipment layers paint before starting synchronous engine work.
+   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
    const engine=new Engine({canvas,canvasResizePolicy:0,executable:'game',mainPack:SQ.pack||'game.pck',fileSizes:SQ.files,focusCanvas:false,ensureCrossOriginIsolationHeaders:false});
    await engine.startGame({onProgress:(n,total)=>{
-     if(window.coreProgress)return;
-     if(total>0)bar.value=n/total;
-     tip.textContent=bar.value>=.999?'正在打开大厅…':'正在加载大厅  '+Math.floor(bar.value*100)+'%';
+     if(window.readCore&&window.DecompressionStream)return;
+     if(total>0)window.launchLobby.progress(n,total);
    },onExit:()=>{body.dataset.screen='start';launchLobby.fail('已退出游戏')}});
    layout()
  }catch(err){console.error(err);launchLobby.fail()}
