@@ -15,7 +15,7 @@ progress{display:block;accent-color:#fc6;width:90%;height:8px;margin:6px 0 14px;
 #tools,#rotate,#close{position:absolute;z-index:8}#tools{bottom:1%;left:50%;transform:translateX(-50%);white-space:nowrap}#tools button,#rotate{font-size:12px;padding:6px 10px}
 #rotate{top:1%;left:1%;display:none}body.portrait #rotate{display:block}
 body:not([data-screen=start]) #intro,body[data-screen=start] #tools .maps,body:not([data-screen=hub]):not([data-screen=start]) #tools{display:none}
-#controls,#close,#close button{display:none}body.touch:is([data-screen=field],[data-screen=loot]) #controls,body.touch #close,body[data-screen=bag] #close [data-op=bag],body[data-screen=map] #close [data-op=map]{display:block}
+#controls,#close,#close button{display:none}body.touch:is([data-screen=field],[data-screen=loot]) #controls,body.touch #close,body.touch[data-screen=bag] #controls,body[data-screen=map] #close [data-op=map]{display:block}
 #close{bottom:2%;left:50%;transform:translateX(-50%)}#controls{position:absolute;inset:0;pointer-events:none}
 /* Coordinates are relative to the landscape stage, including rotated phones. */
 #controls{--left-stick:var(--stick);--right-stick:var(--fire-stick);--edge:4%;--key:var(--u);--floor:9%}
@@ -94,3 +94,10 @@ body[data-screen=start] #tools{display:none}
 #bytes{color:#e1eaf6;font-variant-numeric:tabular-nums}
 #retry{display:block}
 body[data-screen=start] #canvas{pointer-events:none}
+
+body[data-screen=bag] #controls > :not(.top),body[data-screen=bag] #controls .top button:not([data-op=bag]){display:none}
+body[data-screen=bag] #controls .top [data-op=bag]{background:#163349ee;border-color:#ffd27a;opacity:1}
+body[data-screen=bag] [data-op=bag] svg{display:none}
+body[data-screen=bag] [data-op=bag]::after{content:'关闭'}
+.row button:disabled{opacity:.52;cursor:default}
+#detailStatus{position:absolute;top:20%;left:50%;transform:translateX(-50%);pointer-events:none;background:#061827ce;color:#ffdf9b;padding:5px 10px;border-radius:5px;font-size:12px;white-space:nowrap}

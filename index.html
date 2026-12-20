@@ -18,7 +18,7 @@ progress{display:block;accent-color:#fc6;width:90%;height:8px;margin:6px 0 14px;
 #tools,#rotate,#close{position:absolute;z-index:8}#tools{bottom:1%;left:50%;transform:translateX(-50%);white-space:nowrap}#tools button,#rotate{font-size:12px;padding:6px 10px}
 #rotate{top:1%;left:1%;display:none}body.portrait #rotate{display:block}
 body:not([data-screen=start]) #intro,body[data-screen=start] #tools .maps,body:not([data-screen=hub]):not([data-screen=start]) #tools{display:none}
-#controls,#close,#close button{display:none}body.touch:is([data-screen=field],[data-screen=loot]) #controls,body.touch #close,body[data-screen=bag] #close [data-op=bag],body[data-screen=map] #close [data-op=map]{display:block}
+#controls,#close,#close button{display:none}body.touch:is([data-screen=field],[data-screen=loot]) #controls,body.touch #close,body.touch[data-screen=bag] #controls,body[data-screen=map] #close [data-op=map]{display:block}
 #close{bottom:2%;left:50%;transform:translateX(-50%)}#controls{position:absolute;inset:0;pointer-events:none}
 /* Coordinates are relative to the landscape stage, including rotated phones. */
 #controls{--left-stick:var(--stick);--right-stick:var(--fire-stick);--edge:4%;--key:var(--u);--floor:9%}
@@ -97,22 +97,29 @@ body[data-screen=start] #tools{display:none}
 #bytes{color:#e1eaf6;font-variant-numeric:tabular-nums}
 #retry{display:block}
 body[data-screen=start] #canvas{pointer-events:none}
+
+body[data-screen=bag] #controls > :not(.top),body[data-screen=bag] #controls .top button:not([data-op=bag]){display:none}
+body[data-screen=bag] #controls .top [data-op=bag]{background:#163349ee;border-color:#ffd27a;opacity:1}
+body[data-screen=bag] [data-op=bag] svg{display:none}
+body[data-screen=bag] [data-op=bag]::after{content:'关闭'}
+.row button:disabled{opacity:.52;cursor:default}
+#detailStatus{position:absolute;top:20%;left:50%;transform:translateX(-50%);pointer-events:none;background:#061827ce;color:#ffdf9b;padding:5px 10px;border-radius:5px;font-size:12px;white-space:nowrap}
 </style><link rel="icon" href="game.icon.png">
-<script>window.SQ={"pack":"core-c06581e423fde0d5.pck","files":{"game.wasm":39513091,"core-c06581e423fde0d5.pck":17476036},"chunks":{"game.wasm":{"size":10114183,"parts":[["part-13ca42a3020a1748.bin",1048576],["part-8c14ebb162b99a8d.bin",1048576],["part-a7eb35653d154d96.bin",1048576],["part-a3c73a86fdd60185.bin",1048576],["part-74e6faf2426f70dd.bin",1048576],["part-476c00ddeecf3800.bin",1048576],["part-708aa965980ee9f4.bin",1048576],["part-fef83884bfd94510.bin",1048576],["part-37ee2bd351bfff2e.bin",1048576],["part-80127e98f4d7633b.bin",676999]]},"core-c06581e423fde0d5.pck":{"size":14044281,"parts":[["part-8aa51032b59c39c1.bin",1048576],["part-335b366013b2c063.bin",1048576],["part-b3b4cdfc867ccf79.bin",1048576],["part-36e998af354f32a6.bin",1048576],["part-5a9f6a8b2ab825f4.bin",1048576],["part-c7847923ca228ada.bin",1048576],["part-dd248d5a72ceaf1a.bin",1048576],["part-d37b45ac8f0f14be.bin",1048576],["part-9e5602ef24e4b0f8.bin",1048576],["part-91b6c749ead5ff95.bin",1048576],["part-f3a86415350117f9.bin",1048576],["part-205fc5e9369b0d2b.bin",1048576],["part-0e7df2fb01392cc1.bin",1048576],["part-1c433a3f5caf90a6.bin",412793]]}}};</script><script defer src="game-17a2d6410132cab3.js"></script><link rel="license" href="FONT-LICENSE.txt"><link rel="license" href="GODOT-LICENSE.txt"><link rel="license" href="GODOT-COPYRIGHT.txt"></head>
+<script>window.SQ={"pack":"core-4b6c24b73db5b147.pck","files":{"game.wasm":39513091,"core-4b6c24b73db5b147.pck":17495040},"chunks":{"game.wasm":{"size":10114183,"parts":[["part-13ca42a3020a1748.bin",1048576],["part-8c14ebb162b99a8d.bin",1048576],["part-a7eb35653d154d96.bin",1048576],["part-a3c73a86fdd60185.bin",1048576],["part-74e6faf2426f70dd.bin",1048576],["part-476c00ddeecf3800.bin",1048576],["part-708aa965980ee9f4.bin",1048576],["part-fef83884bfd94510.bin",1048576],["part-37ee2bd351bfff2e.bin",1048576],["part-80127e98f4d7633b.bin",676999]]},"core-4b6c24b73db5b147.pck":{"size":14048324,"parts":[["part-bd6bee072aaf8c59.bin",1048576],["part-d7ee9548a1d4bc3a.bin",1048576],["part-3771d72a4a51c296.bin",1048576],["part-4cbef87a7d7c4f88.bin",1048576],["part-1209840173b175e0.bin",1048576],["part-3e005fdc579f318a.bin",1048576],["part-214b0ca3ee7a8553.bin",1048576],["part-c1ce3153d45f9fd5.bin",1048576],["part-53fe0ccf56c4fada.bin",1048576],["part-12df058bb3497170.bin",1048576],["part-72bc63713f16c979.bin",1048576],["part-29ea4571c99cdda6.bin",1048576],["part-3c4b7d9256bbd242.bin",1048576],["part-169ffa0b13249442.bin",416836]]}}};</script><script defer src="game-17a2d6410132cab3.js"></script><link rel="license" href="FONT-LICENSE.txt"><link rel="license" href="GODOT-LICENSE.txt"><link rel="license" href="GODOT-COPYRIGHT.txt"></head>
 <body data-screen="start">
 <div id="stage">
 <canvas id="canvas" tabindex="0" width="1280" height="800" aria-label="游戏画面"></canvas>
 <div id="controls">
 <div class="stick" id="move" aria-label="移动"><i><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M11 8l5-5 5 5M11 24l5 5 5-5M8 11l-5 5 5 5M24 11l5 5-5 5"/></svg></i></div>
-<div class="stick" id="aim" aria-label="瞄准和开火"><i><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M6 22l12-12 7 7-12 12zM20 8q5-4 10-5-1 6-4 11zM8 20l7 7M4 12l6-6M18 30l9-9"/></svg></i></div>
+<div class="stick" id="aim" aria-label="圈内瞄准，越过外圈开火"><i><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M6 22l12-12 7 7-12 12zM20 8q5-4 10-5-1 6-4 11zM8 20l7 7M4 12l6-6M18 30l9-9"/></svg></i></div>
 <div class="actions"><button data-op="med" aria-label="治疗"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="8" width="26" height="20" rx="5"/><path d="M11 8V5h10v3M16 13v10m-5-5h10" stroke-width="3"/></svg></button><button data-op="reload" aria-label="换弹"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M5 15a11 11 0 0 1 19-7l3 4m0-8v8h-8M27 17A11 11 0 0 1 8 24l-3-4m0 8v-8h8"/><path d="M14 21V13l2-3 2 3v8z" fill="currentColor"/></svg></button></div>
 <div class="interact"><button data-op="use">拾取</button><button data-op="hold">按住互动</button><button data-op="loot">搜集</button></div>
 <div class="top"><button data-op="bag" aria-label="背包"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6V3h8v3M6 26V13a10 8 0 0 1 20 0v13q0 3-3 3H9q-3 0-3-3ZM11 13h10"/><rect x="10" y="18" width="12" height="8" rx="2"/><path d="M3 17v7m26-7v7"/></svg></button><button data-op="pause" aria-label="暂停"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M11 7v18M21 7v18" stroke-width="5"/></svg></button></div>
 <div id="touchHud"><button data-op="slot1" aria-label="主武器"></button><button data-op="slot2" aria-label="副手"></button><button data-op="map" aria-label="地图"></button></div>
 </div>
-<div id="close"><button data-op="bag">关闭背包</button><button data-op="map">关闭地图</button></div>
+<div id="close"><button data-op="map">关闭地图</button></div>
 <div id="intro">
-<section id="loading"><small>撤离行动　 /　 LINE 07.38</small>
+<section id="loading"><small>撤离行动　 /　 LINE 07.40</small>
 <h1>SilenT SqwaD</h1>
 <div id="load-status"><span id="tip" role="status">正在连接…</span><strong id="percent"></strong></div>
 <div id="meter"><div id="fill"></div></div>
@@ -122,7 +129,7 @@ body[data-screen=start] #canvas{pointer-events:none}
 <button id="rotate">转屏</button>
 <div id="drawer" hidden><div class="sheet">
 <header><strong>高清地图</strong><button id="done">完成</button></header>
-<p>可单独下载，暂停后保留进度。清理地图不影响存档。</p>
+<p>选图时点高清下载即可开始，进入对局后优先加载眼前地形。</p>
 <div id="list"></div><small id="info" role="status">正在读取本机缓存…</small>
 </div></div></div><script>'use strict';
 window.launchLobby=(()=>{
@@ -221,6 +228,16 @@ window.terrain=(()=>{
  const size=n=>(n/1048576).toFixed(1)+' MB';
  const promise=req=>new Promise((ok,no)=>{req.onsuccess=()=>ok(req.result);req.onerror=()=>no(req.error)});
  const storage=(mode='readonly')=>db.transaction('tiles',mode).objectStore('tiles');
+ const status=document.createElement('div');
+ status.id='detailStatus';status.hidden=true;
+ document.querySelector('#stage').appendChild(status);
+ let pending='';
+ function progress(){
+   status.hidden=!active||!wanted.length;
+   if(status.hidden)return;
+   const retrying=spec&&wanted.some(i=>errors[key(active,i)]>Date.now());
+   status.textContent=retrying?'高清地形连接中断，正在重试…':'正在加载高清地形 · 剩余 '+wanted.length+' 块'
+ }
  function note(s){info.textContent=s}
  function refresh(m){
    const part=spec[m],u=ui[m],running=download===m;
@@ -229,7 +246,7 @@ window.terrain=(()=>{
    const full=count===part.length;
    u.text.textContent=(full?'已缓存 · ':bytes?size(bytes)+' / ':'')+size(total);
    u.bar.value=bytes/total;
-   u.btn.textContent=running?'暂停':full?'已下载':bytes?'继续':'下载';
+   u.btn.textContent=running?'暂停 '+Math.floor(100*bytes/total)+'%':full?'已下载':bytes?'继续':'下载';
    u.btn.disabled=!db||full||!!download&&!running;
    u.clear.disabled=!db||running||!bytes;
    u.div.dataset.count=count
@@ -266,7 +283,17 @@ window.terrain=(()=>{
      };
    }
    refreshAll();note(db?'下载保存在当前浏览器，换设备后需要重新下载。':'浏览器存储不可用，仍可在线进入对局。');
+   if(pending){const id=pending;pending='';start(id)}
    pump()
+ }
+ function start(m){
+   if(!names[m])return;
+   if(!ui[m]){pending=m;note('正在准备地图…');return}
+   if(!db){note('无法写入本机缓存，请允许网站存储。对局中仍会在线加载。');return}
+   if(download===m)return;
+   if(download)batch(download);
+   if(+ui[m].div.dataset.count===spec[m].length){note(names[m]+'高清地图已下载');return}
+   batch(m)
  }
  async function load(m,i,save){
    const id=key(m,i);
@@ -279,9 +306,10 @@ window.terrain=(()=>{
          if(data&&data.byteLength===spec[m][i][0])return data;
          saved.delete(id);refresh(m)
        }
+       for(let attempt=0;;attempt++){
        const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),20000);
        try{
-         const r=await fetch('terrain/'+m+'/'+i+'.webp?v='+spec[m][i][1],{signal:ac.signal});
+         const r=await fetch('terrain/'+m+'/'+i+'.webp?v='+spec[m][i][1],{signal:ac.signal,cache:attempt?'reload':'default'});
          if(!r.ok)throw Error('地图请求失败');
          const data=await r.arrayBuffer();
          if(data.byteLength!==spec[m][i][0])throw Error('地图块不完整');
@@ -291,7 +319,11 @@ window.terrain=(()=>{
            if(hex!==spec[m][i][1])throw Error('地图版本不符')
          }
          return data
+       }catch(error){
+         if(attempt>=2)throw error;
+         await new Promise(resolve=>setTimeout(resolve,500*(attempt+1)))
        }finally{clearTimeout(timer)}
+       }
      })();jobs.set(id,job)
    }
    try{
@@ -314,16 +346,19 @@ window.terrain=(()=>{
  async function batch(m){
    if(download===m){generation++;download='';refreshAll();note('已暂停，已完成的部分会保留。');return}
    if(download||!db)return;
-   const gen=++generation;download=m;refreshAll();note('正在下载'+names[m]+'，进入对局会自动暂停预下载。');
+   const gen=++generation;download=m;refreshAll();note('正在下载'+names[m]+'，可关闭面板继续下载。');
    let next=0;
-   async function worker(){
+   async function worker(workerId){
      while(gen===generation&&next<spec[m].length){
+       if(active&&(workerId>0||wanted.length)){
+         await new Promise(resolve=>setTimeout(resolve,250));continue
+       }
        const i=next++;
        if(!saved.has(key(m,i)))await load(m,i,true)
      }
    }
    try{
-     await Promise.all([worker(),worker(),worker()]);
+     await Promise.all([worker(0),worker(1),worker(2)]);
      if(gen===generation)note(names[m]+'下载完成，可直接使用本机高清地形。')
    }catch(e){
      if(gen===generation){note('下载中断，检查网络或剩余空间后点击继续。');generation++;download='';refreshAll()}
@@ -339,20 +374,23 @@ window.terrain=(()=>{
      busy.add(id);inProgress++;
      load(m,i,false).then(bytes=>{
        if(active===m&&wanted.includes(i))ready.set(i,bytes)
-     }).catch(()=>{errors[id]=Date.now()+3500}).finally(()=>{busy.delete(id);inProgress--;pump()})
+     }).catch(()=>{errors[id]=Date.now()+1500;progress();setTimeout(pump,1550)}).finally(()=>{busy.delete(id);inProgress--;pump()})
    }
  }
- init().catch(e=>{console.error(e);note('地图列表加载失败，请刷新重试。')});
+ function initialize(){
+   init().catch(()=>{note('地图列表加载失败，正在重新连接…');setTimeout(initialize,3500)})
+ }
+ initialize();
  return {
+   download:start,
    view(m,ids){
-     if(m&&download)batch(download);
      if(m!==active)ready.clear();
-     active=m;wanted=ids;
+     active=m;wanted=ids;progress();
      for(const i of ready.keys())if(!wanted.includes(i))ready.delete(i);
      pump()
    },
    available(m){return active===m&&ready.size?ready.keys().next().value:-1},
-   take(i){const buffer=ready.get(i);ready.delete(i);wanted=wanted.filter(x=>x!==i);return buffer}
+   take(i){const buffer=ready.get(i);ready.delete(i);wanted=wanted.filter(x=>x!==i);progress();return buffer}
  }
 })();
 </script><script>'use strict';
@@ -479,12 +517,13 @@ function releaseControls(){
 }
 function vector(el,x,y){
  const mag=Math.hypot(x,y),isMove=el===moveStick;
- const dead=isMove ? .09 : .11;
- const power=Math.min(1,Math.max(0,(mag-dead)/(.69-dead)));
+ const dead=isMove ? .09 : .035;
+ const limit=isMove ? .69 : 1;
+ const power=Math.min(1,Math.max(0,(mag-dead)/(limit-dead)));
  const unit=mag>0?power/mag:0;
  x*=unit;y*=unit;
  el.querySelector('i').style.transform='translate('+x*61+'%,'+y*61+'%)';
- const fire=!isMove&&mag>.39;
+ const fire=!isMove&&mag>1;
  el.classList.toggle('firing',fire);
  send(el.id,x,y,fire)
 }
@@ -571,7 +610,8 @@ window.openMapPanel=(id='')=>{
  $('#drawer').hidden=false;canvas.blur();reset();
  document.querySelectorAll('.row').forEach(row=>row.classList.toggle('chosen',row.id==='map-'+id));
  const chosen=$('.chosen');
- if(chosen)chosen.scrollIntoView({block:'nearest'})
+ if(chosen)chosen.scrollIntoView({block:'nearest'});
+ if(id)window.terrain.download?.(id)
 };
 for(const btn of document.querySelectorAll('.maps'))btn.onclick=()=>openMapPanel();
 window.addEventListener('keydown',e=>{

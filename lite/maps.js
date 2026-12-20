@@ -6,6 +6,7 @@ window.terrain=(()=>{
  const list=document.querySelector('#list'),info=document.querySelector('#info')
  const worker=new Worker('ground.js')
  const cache=new Map(),saved=new Set(),rows={},ready=new Map()
+ let requested=''
  let db,active='',wanted=[],batch='',busy=null,initialized=false
  const key=(map,index)=>map+'/'+index
  const req=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})
@@ -32,6 +33,12 @@ window.terrain=(()=>{
    info.textContent='可以直接开局。预生成会占用本机空间，进局自动暂停。'
   }catch{db=null;info.textContent='无法保存缓存，仍可直接开局。'}
   refresh()
+  if(requested&&db)start(requested)
+ }
+ function start(map){
+  requested=map
+  if(!db||!rows[map]||active)return
+  batch=map;refresh();pump()
  }
  for(const [map,title] of Object.entries(names)){
   const el=document.createElement('div')
@@ -129,6 +136,7 @@ window.terrain=(()=>{
   initialized=true;pump()
  }
  return {
+  download:start,
   view(map,ids){
    if(map)batch=''
    if(map!==active){ready.clear();cache.clear()}

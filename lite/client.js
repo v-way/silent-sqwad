@@ -115,12 +115,13 @@ function releaseControls(){
 }
 function vector(el,x,y){
  const mag=Math.hypot(x,y),isMove=el===moveStick;
- const dead=isMove ? .09 : .11;
- const power=Math.min(1,Math.max(0,(mag-dead)/(.69-dead)));
+ const dead=isMove ? .09 : .035;
+ const limit=isMove ? .69 : 1;
+ const power=Math.min(1,Math.max(0,(mag-dead)/(limit-dead)));
  const unit=mag>0?power/mag:0;
  x*=unit;y*=unit;
  el.querySelector('i').style.transform='translate('+x*61+'%,'+y*61+'%)';
- const fire=!isMove&&mag>.39;
+ const fire=!isMove&&mag>1;
  el.classList.toggle('firing',fire);
  send(el.id,x,y,fire)
 }
@@ -207,7 +208,8 @@ window.openMapPanel=(id='')=>{
  $('#drawer').hidden=false;canvas.blur();reset();
  document.querySelectorAll('.row').forEach(row=>row.classList.toggle('chosen',row.id==='map-'+id));
  const chosen=$('.chosen');
- if(chosen)chosen.scrollIntoView({block:'nearest'})
+ if(chosen)chosen.scrollIntoView({block:'nearest'});
+ if(id)window.terrain.download?.(id)
 };
 for(const btn of document.querySelectorAll('.maps'))btn.onclick=()=>openMapPanel();
 window.addEventListener('keydown',e=>{
