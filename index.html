@@ -1,7 +1,160 @@
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#07111d"><title>SilenT SqwaD · 撤离行动</title>
-<link rel="stylesheet" href="site.css"><link rel="icon" href="game.icon.png">
-<script defer src="sizes.js?v=0731a"></script><script defer src="game.js"></script><script defer src="maps.js"></script><script defer src="client.js?v=0731a"></script><link rel="license" href="GODOT-LICENSE.txt"><link rel="license" href="GODOT-COPYRIGHT.txt"><link rel="license" href="FONT-LICENSE.txt"></head>
+<style>*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030a12;color:#f1f4f8;font:15px system-ui,"Microsoft YaHei",sans-serif;overscroll-behavior:none}
+[hidden]{display:none!important}#stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden;--unit:clamp(34px,6.3vh,58px)}
+#stage.turned{transform:translate(-50%,-50%) rotate(90deg);--unit:clamp(34px,6.3vw,58px)}
+#canvas{position:absolute;outline:none;display:block}
+button{cursor:pointer;color:#fff;border:1px solid #96bdda73;background:#102333e8;border-radius:4px;font-weight:650;font-size:clamp(13px,1.15vw,18px);padding:.62em 1.05em}
+button:hover,button:active{border-color:#ffcc70;color:#ffcc70}button.main{background:#ffca61;color:#101722;border-color:#ffca61}
+#intro,#drawer{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(90deg,#07101e10,#06101ebd 55%,#040b14fa),url(cover.webp) 25% center/cover}
+section{margin-left:37%;width:52%;max-width:640px}h1{font-size:clamp(34px,min(6.7vw,13vh),90px);line-height:1;margin:.25em 0 .12em;letter-spacing:-.055em}
+h2{margin:0;font-size:clamp(19px,2.6vw,40px);letter-spacing:.25em;color:#ffd17a}p{color:#bfd0de;line-height:1.5;font-size:clamp(12px,1.2vw,17px)}
+small{color:#8fdccb;letter-spacing:.08em}section button{padding:.85em 1.55em;margin-right:6px}
+progress{display:block;accent-color:#fc6;width:90%;height:8px;margin:6px 0 14px;border:0}
+#drawer{background:#02080dc7;z-index:20}.sheet{width:min(92%,680px);max-height:97%;padding:clamp(10px,1.6vw,26px);background:#0b1826f7;border-top:3px solid #fc6;overflow:auto;touch-action:pan-y}
+.sheet *{touch-action:pan-y}header,.row,#tools,.top,.actions,.interact{display:flex;align-items:center;gap:7px}header{justify-content:space-between;font-size:1.3em}.row{border-top:1px solid #24394a;padding:9px 0}.row div{flex:1;min-width:0}.row span{color:#a5bfcd;font-size:12px;display:block;margin-top:3px}.row progress{margin:3px 0;width:94%;height:4px}.row button{min-width:58px}
+#tools,#rotate,#close{position:absolute;z-index:8}#tools{bottom:1%;left:50%;transform:translateX(-50%);white-space:nowrap}#tools button,#rotate{font-size:12px;padding:6px 10px}
+#rotate{top:1%;left:1%;display:none}body.portrait #rotate{display:block}
+body:not([data-screen=start]) #intro,body[data-screen=start] #tools .maps,body:not([data-screen=hub]):not([data-screen=start]) #tools{display:none}
+#controls,#close,#close button{display:none}body.touch:is([data-screen=field],[data-screen=loot]) #controls,body.touch #close,body[data-screen=bag] #close [data-op=bag],body[data-screen=map] #close [data-op=map]{display:block}
+#close{bottom:2%;left:50%;transform:translateX(-50%)}#controls{position:absolute;inset:0;pointer-events:none}
+#controls button,.stick{pointer-events:auto;opacity:.84;touch-action:none}#controls button{height:var(--unit);min-width:var(--unit);padding:0 .7em;font-size:clamp(12px,1.25vw,17px)}
+.stick{position:absolute;width:calc(var(--unit)*2.85);aspect-ratio:1;border-radius:100%;background:#07112090;border:1px solid #bdd5ecb5;display:grid;place-items:center}
+.stick b{font-size:13px;pointer-events:none;z-index:1}.stick i{position:absolute;border-radius:50%;width:46%;height:46%;background:#9ed2e265;border:2px solid #cee3f0a3;pointer-events:none}
+#move{left:7%;bottom:12%}#aim{right:7%;bottom:12%;border-color:#ffc14a}#aim i{background:#fbaf3959}
+.actions,.interact,.top{position:absolute;gap:4px}.top{top:2%;right:20%}.actions{bottom:1.5%;right:4%}.interact{bottom:calc(13% + var(--unit)*3);right:4%}
+[data-op=use]{background:#795411ef;border-color:#ffc658}body[data-screen=loot] #move{left:29%;bottom:6%}
+body.portrait #stage:not(.turned) section{width:90%;margin:0}body.portrait #stage:not(.turned) #intro{background-position:20%;background-image:linear-gradient(0deg,#040c16dd,#040c1688),url(cover.webp)}
+body.portrait #stage:not(.turned) #move{bottom:12%;left:6%}body.portrait #stage:not(.turned) .interact{bottom:calc(13% + var(--unit)*3);right:2%}
+@media(max-height:500px),(max-width:500px){.sheet{padding:8px 14px}.row{padding:3px 0;font-size:13px}.row span{font-size:11px}.sheet button{padding:5px 8px}.sheet p{margin:4px 0}#tools{bottom:0}#tools button{font-size:11px;padding:4px 7px}}
+button:disabled:not(.main){opacity:.45}
+body[data-screen=hub] #tools{bottom:1px}
+body[data-screen=hub] #tools button{height:30px;padding:0 10px}
+body[data-screen=hub] #canvas{margin-top:-17px}
+.top{right:auto;left:50%;transform:translateX(-50%);top:10%}
+.wings .top{right:1.2%;left:auto;transform:none;flex-direction:column;top:8%}
+.wings #move{left:2.5%}.wings #aim{right:2.5%}
+body.portrait #stage:not(.turned) .top{top:9%}
+#controls button:active,.stick:active{background-color:#356075}
+body.portrait #stage:not(.turned) .interact{bottom:26%}
+body.portrait #stage:not(.turned) .stick{width:min(29vw,125px);bottom:9%!important}
+body.portrait #stage:not(.turned) .actions{bottom:1%}
+#drawer[hidden]{display:none}#drawer{touch-action:pan-y}
+.row.chosen{background:#173047;box-shadow:inset 3px 0 #ffcb63;padding-left:10px}
+body[data-screen=loot] .wings #move{left:2.5%;bottom:12%}
+body[data-screen=loot] #move{left:7%;bottom:22%}
+body.portrait #stage:not(.turned) #move{left:6%;bottom:9%}
+body.portrait #stage:not(.turned) #rotate{top:3%;left:4%}
+body.portrait #stage:not(.turned) .top{top:17%}
+body.portrait #stage:not(.turned) .interact{left:0;right:0;justify-content:center}
+body.portrait #stage:not(.turned) .actions{left:0;right:0;justify-content:center}
+body.portrait #stage:not(.turned){background:radial-gradient(ellipse at 40% 60%,#132f43,#050b13)}
+body.portrait #stage:not(.turned) .stick{background:#132737}
+body.portrait #stage:not(.turned) #canvas{box-shadow:0 1px 0 #567285,0 -1px 0 #567285}
+body[data-screen=depot] #canvas{margin-top:-17px}
+body[data-screen=depot] #rotate{display:none}
+#controls button{touch-action:none}
+/* Keep tablet controls in the top letterbox, clear of the raid timer. */
+@media (orientation:landscape) and (max-aspect-ratio:7/5){
+ #stage:not(.wings) .top{top:0;height:calc((100vh - 62.5vw)/2);align-items:center}
+ #stage:not(.wings) .top button{height:min(var(--unit),calc((100vh - 62.5vw)/2 - 4px))}
+}
+#intro{background:linear-gradient(90deg,#04101af5,#03101d7a 54%,#06101b22),url(cover.webp) center/cover;display:flex;align-items:center;padding:3% 6%;z-index:2}
+#intro section{margin:0;width:min(670px,72%);max-width:none}
+#intro h1{font-size:clamp(30px,min(8vw,9vh),88px);margin:.2em 0 .4em}
+#intro small{font-weight:bold;color:#ffd181}
+#intro button{margin:0;padding:.7em .85em;font-size:clamp(14px,1.2vw,18px)}
+#intro button[aria-pressed=true]{border-color:#ffc458;background:#392910ed;color:#ffd481;box-shadow:inset 0 -3px #ffbe47}
+#intro button.main{background:#ffc45b;color:#10171e}
+#intro button.main[aria-pressed=true]{background:#b2f1da;box-shadow:none}
+#intro .choices,#routes,#intro .launch{display:flex;gap:6px}
+#routes button,#intro .choices button{flex:1;white-space:nowrap}
+#routes button{padding:.85em .2em}
+#intro .launch{margin-top:18px}
+#intro .launch button{flex:1}
+#intro .launch #enter{flex:2}
+#intro p{font-size:clamp(14px,1.1vw,17px);margin:10px 0 16px}
+#intro progress{width:100%;height:5px;margin:16px 0 6px}
+#intro .status{display:flex;justify-content:space-between;gap:8px;color:#bdd0de;font-size:14px}
+#queued{color:#ffd181}
+#stage.turned #intro h1{font-size:36px}
+#stage.turned #intro section{width:90%}
+@media(max-height:520px),(max-width:540px){
+ #intro{padding:3% 6% 6%}
+ #intro h1{font-size:32px;margin:.12em 0 .22em}
+ #intro section{width:95%}
+ #intro button,#routes button{padding:.55em .22em;font-size:14px}
+ #intro p,#intro .launch,#intro progress{margin:7px 0}
+ #intro .status{font-size:12px}
+}
+#stage.narrow #intro section{width:100%}
+#stage.narrow #routes{display:grid;grid-template-columns:repeat(2,1fr)}
+#stage.narrow #intro .launch{display:grid;grid-template-columns:1fr 1fr}
+#stage.narrow #intro .status{flex-wrap:wrap}
+#stage.narrow #intro .choices{flex-direction:column}
+#stage.narrow #intro h1{font-size:36px}
+
+body:not([data-screen=start]) #fullHub{display:none}
+</style><link rel="icon" href="game.icon.png">
+<script>window.SQ={"pack":"core-d2038cee1a295328.pck","files":{"game.wasm":39513091,"core-d2038cee1a295328.pck":24923652},"chunks":{"game.wasm":{"size":10114183,"parts":[["part-13ca42a3020a1748.bin",1048576],["part-8c14ebb162b99a8d.bin",1048576],["part-a7eb35653d154d96.bin",1048576],["part-a3c73a86fdd60185.bin",1048576],["part-74e6faf2426f70dd.bin",1048576],["part-476c00ddeecf3800.bin",1048576],["part-708aa965980ee9f4.bin",1048576],["part-fef83884bfd94510.bin",1048576],["part-37ee2bd351bfff2e.bin",1048576],["part-80127e98f4d7633b.bin",676999]]},"core-d2038cee1a295328.pck":{"size":20992429,"parts":[["part-f715f301afa72d84.bin",1048576],["part-6e6ba8eb4e6dd8f6.bin",1048576],["part-64826301ade002e9.bin",1048576],["part-ad01b5293985a15a.bin",1048576],["part-58038026d2494dd8.bin",1048576],["part-a6a3a3d1020bbef7.bin",1048576],["part-d4f1879dfa3f982c.bin",1048576],["part-0ae891127d43ce0f.bin",1048576],["part-d90bfd255f0fd769.bin",1048576],["part-a80809514bae761c.bin",1048576],["part-98d2f74773e4db9f.bin",1048576],["part-ad6a9ae894750b7c.bin",1048576],["part-94b4eb1b2ee859e4.bin",1048576],["part-a76e39ccc686dc33.bin",1048576],["part-33556abf45a09347.bin",1048576],["part-6434347f940f742e.bin",1048576],["part-2d2643b59c645178.bin",1048576],["part-a39504f17f04207a.bin",1048576],["part-5f9fcf588cdecb45.bin",1048576],["part-f92f49ec9382b41b.bin",1048576],["part-3225af521986b33b.bin",20909]]}}};</script><script>'use strict';
+// The engine requests its two files concurrently. Fetch independent pieces
+// and stream them to the engine in order, retaining successful retries.
+const pendingCore=new Map();
+window.readCore=async function(file){
+ if(pendingCore.has(file)){
+  const entry=pendingCore.get(file);
+  pendingCore.delete(file);
+  return entry
+ }
+ const spec=SQ.chunks[file];
+ if(!spec||!window.DecompressionStream)return fetch(file);
+ const total=Object.values(SQ.chunks).reduce((n,s)=>n+s.size,0);
+ const parts=new Array(spec.parts.length);
+ let next=0,emit=0;
+ const type=file.endsWith('.wasm')?'application/wasm':'application/octet-stream';
+ async function read(i){
+  const [path,size]=spec.parts[i];
+  for(let attempt=0;attempt<3;attempt++){
+   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),18000+attempt*12000);
+   try{
+    const res=await fetch(path,{signal:controller.signal,cache:attempt?'reload':'default'});
+    if(!res.ok)throw Error(String(res.status));
+    const data=new Uint8Array(await res.arrayBuffer());
+    if(data.length!==size)throw Error('incomplete download');
+    return data
+   }catch(err){if(attempt===2)throw err}finally{clearTimeout(timer)}
+  }
+ }
+ const stream=new ReadableStream({start(ctrl){
+  async function worker(){
+   while(next<parts.length){
+    const i=next++;
+    parts[i]=await read(i);
+    window.coreProgress=(window.coreProgress||0)+parts[i].length;
+    document.getElementById('bar').value=coreProgress/total;
+    document.getElementById('tip').textContent=coreProgress>=total?'正在启动战斗系统…':'战斗资源  '+Math.floor(100*coreProgress/total)+'%';
+    while(parts[emit]){ctrl.enqueue(parts[emit]);parts[emit++]=null}
+   }
+  }
+  Promise.all(Array.from({length:5},worker)).then(()=>{ctrl.close();window.chunksReady?.()},err=>{next=parts.length;ctrl.error(err);window.chunkFailure?.(err);launchLobby.fail()})
+ }});
+ return new Response(stream.pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':type}})
+};
+
+// Keep WebAssembly initialization off the critical path for lobby input.
+window.warmCore=async function(){
+ if(!window.DecompressionStream)return;
+ const names=Object.keys(SQ.chunks);
+ const complete=new Promise((resolve,reject)=>{
+  let received=0;
+  window.chunksReady=()=>{if(++received===names.length)resolve()};
+  window.chunkFailure=reject;
+ });
+ for(const name of names)pendingCore.set(name,window.readCore(name));
+ await Promise.all([complete,new Promise(resolve=>setTimeout(resolve,1600))]);
+};
+</script><script defer src="game-17a2d6410132cab3.js"></script><link rel="license" href="FONT-LICENSE.txt"><link rel="license" href="GODOT-LICENSE.txt"><link rel="license" href="GODOT-COPYRIGHT.txt"></head>
 <body data-screen="start">
 <div id="stage">
 <canvas id="canvas" tabindex="0" width="1280" height="800" aria-label="游戏画面"></canvas>
@@ -13,14 +166,345 @@
 </div>
 <div id="close"><button data-op="bag">关闭背包</button><button data-op="map">关闭地图</button></div>
 <div id="intro">
-<section><small>LINE 07.31a　 /　浏览器版</small><h1>SilenT SqwaD</h1><h2>撤离行动</h2>
-<p id="tip">直接进入大厅，高清地形随行加载。</p>
-<progress id="bar" max="1" value="0" hidden></progress><button class="main" id="enter">进入大厅</button>
-<button class="maps">地图下载</button></section></div>
-<div id="tools"><button class="maps">地图下载</button><button id="mode">触控</button><button id="wide">全屏</button></div>
+<section><small>撤离行动　 /　 LINE 07.32</small><h1>SilenT SqwaD</h1>
+<div id="routes" aria-label="行动地图"><button>霜线试验站</button><button>潮汐港</button><button>赤岩矿区</button><button>云岭水库</button><button>极夜冻原</button></div>
+<p id="brief"></p>
+<div class="choices"><button id="team"></button><button id="faction"></button></div>
+<div class="launch"><button class="main" id="enter" data-task="deploy">开始行动</button><button data-task="prep">战备</button><button data-task="buy">黑市</button><button class="maps">地图下载</button></div>
+<progress id="bar" max="1" value="0"></progress>
+<div class="status"><span id="tip">正在连接战斗资源…</span><span id="queued"></span></div>
+</section></div>
+<div id="tools"><button class="maps">地图下载</button><button id="fullHub" data-task="hub">完整大厅</button><button id="mode">触控</button><button id="wide">全屏</button></div>
 <button id="rotate">转屏</button>
 <div id="drawer" hidden><div class="sheet">
 <header><strong>高清地图</strong><button id="done">完成</button></header>
 <p>可单独下载，暂停后保留进度。清理地图不影响存档。</p>
 <div id="list"></div><small id="info" role="status">正在读取本机缓存…</small>
-</div></div></div></body></html>
+</div></div></div><script>'use strict';
+window.launchLobby=(()=>{
+ const by=id=>document.getElementById(id);
+ const names=['霜线试验站','潮汐港','赤岩矿区','云岭水库','极夜冻原'];
+ const notes=['失联列车 · 跨河密送','六名首领 · 渡船撤离','尾矿河 · 争夺通行证','水电总站 · 北岭金库','冰封站台 · 北境突围'];
+ const mins=[15,22,22,29,31];
+ const key='sq-lobby-1';
+ let saved={};
+ try{saved=JSON.parse(localStorage.getItem(key))||{}}catch{}
+ let route=names[saved.route]?+saved.route:1;
+ let party=[1,2,4].includes(saved.party)?saved.party:4;
+ let faction=saved.faction===1?1:0;
+ let choices={},action='',finished=false,failed=false;
+ const routes=[...by('routes').querySelectorAll('button')];
+ function draw(){
+  routes.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===route)));
+  by('brief').textContent=mins[route]+' 分钟　'+notes[route];
+  by('team').textContent=({1:'单人行动',2:'双人队 · 1 名 AI',4:'四人队 · 3 名 AI'})[party];
+  by('faction').textContent=faction?'雇佣兵 · 移速 +5%':'禁卫军 · 读条 -15%';
+  for(const b of document.querySelectorAll('[data-task]'))b.setAttribute('aria-pressed',String(b.dataset.task===action));
+  by('queued').textContent=action?({deploy:'就绪后出发',prep:'就绪后进入战备',buy:'就绪后进入黑市',hub:'就绪后进入完整大厅'})[action]+' · 再点取消':'';
+ }
+ routes.forEach((b,i)=>b.onclick=()=>{choices.route=route=i;draw()});
+ by('team').onclick=()=>{choices.party=party=({1:2,2:4,4:1})[party];draw()};
+ by('faction').onclick=()=>{choices.faction=faction=1-faction;draw()};
+ for(const b of document.querySelectorAll('[data-task]'))b.onclick=()=>{
+  if(failed){location.reload();return}
+  action=action===b.dataset.task?'':b.dataset.task;draw();
+  if(action&&window.squad&&matchMedia('(pointer:coarse)').matches&&!document.fullscreenElement)window.squad.landscape()
+ };
+ function remember(route,party,faction){
+  if(!finished)return;
+  try{localStorage.setItem(key,JSON.stringify({route,party,faction}))}catch{}
+ }
+ draw();
+ document.body.dataset.lobby='ready';
+ return {remember,takeLobby(){
+   if(!action){
+    if(!by('bar').hidden){by('bar').hidden=true;by('tip').textContent='战斗资源已就绪'}
+    return null
+   }
+   finished=true;return JSON.stringify({...choices,action})},
+  fail(){failed=true;by('enter').textContent='重试连接';by('queued').textContent='';by('tip').textContent='资源加载中断，请检查网络后重试。'}};
+})();
+</script><script>'use strict';
+window.terrain=(()=>{
+ const names={frost:'霜线试验站',port:'潮汐港',ridge:'赤岩矿区',dam:'云岭水库',polar:'极夜冻原'};
+ const info=document.querySelector('#info'),list=document.querySelector('#list');
+ let db,spec,active='',wanted=[],generation=0,inProgress=0,download='';
+ const saved=new Set(), memory=new Map(), jobs=new Map(), ready=new Map(), errors={}, ui={};
+ const key=(m,i)=>m+'/'+i+'-'+spec[m][i][1];
+ const size=n=>(n/1048576).toFixed(1)+' MB';
+ const promise=req=>new Promise((ok,no)=>{req.onsuccess=()=>ok(req.result);req.onerror=()=>no(req.error)});
+ const storage=(mode='readonly')=>db.transaction('tiles',mode).objectStore('tiles');
+ function note(s){info.textContent=s}
+ function refresh(m){
+   const part=spec[m],u=ui[m],running=download===m;
+   let total=0,bytes=0,count=0;
+   part.forEach(([n],i)=>{total+=n;if(saved.has(key(m,i))){bytes+=n;count++}});
+   const full=count===part.length;
+   u.text.textContent=(full?'已缓存 · ':bytes?size(bytes)+' / ':'')+size(total);
+   u.bar.value=bytes/total;
+   u.btn.textContent=running?'暂停':full?'已下载':bytes?'继续':'下载';
+   u.btn.disabled=!db||full||!!download&&!running;
+   u.clear.disabled=!db||running||!bytes;
+   u.div.dataset.count=count
+ }
+ function refreshAll(){Object.keys(ui).forEach(refresh)}
+ async function init(){
+   const response=await fetch('maps.json',{cache:'no-cache'});
+   if(!response.ok)throw Error('地图索引加载失败');
+   spec=await response.json();
+   try{
+     const req=indexedDB.open('sqwad-ground-v1',1);
+     req.onupgradeneeded=()=>req.result.createObjectStore('tiles');
+     db=await promise(req);
+     const keys=await promise(storage().getAllKeys());
+     const valid=new Set(Object.keys(names).flatMap(m=>spec[m].map((_,i)=>key(m,i))));
+     for(const k of keys)if(valid.has(k))saved.add(k);else storage('readwrite').delete(k)
+   }catch{db=null}
+   for(const [m,name] of Object.entries(names)){
+     const div=document.createElement('div');div.className='row';div.id='map-'+m;
+     div.innerHTML='<div><b></b><span></span><progress max="1"></progress></div><button class="main"></button><button>清理</button>';
+     div.querySelector('b').textContent=name;
+     const [btn,clear]=div.querySelectorAll('button');
+     ui[m]={div,text:div.querySelector('span'),bar:div.querySelector('progress'),btn,clear};
+     list.appendChild(div);
+     btn.onclick=()=>batch(m);
+     clear.onclick=async()=>{
+       const keys=spec[m].map((_,i)=>key(m,i));
+       const store=storage('readwrite');
+       try{
+         await Promise.all(keys.map(k=>promise(store.delete(k))));
+         keys.forEach(k=>{saved.delete(k);memory.delete(k)});
+         note(name+'已清理，仍可直接开局。');refresh(m)
+       }catch{note('清理失败，请检查浏览器存储权限。')}
+     };
+   }
+   refreshAll();note(db?'下载保存在当前浏览器，换设备后需要重新下载。':'浏览器存储不可用，仍可在线进入对局。');
+   pump()
+ }
+ async function load(m,i,save){
+   const id=key(m,i);
+   let job=jobs.get(id);
+   if(!job){
+     job=(async()=>{
+       if(memory.has(id))return memory.get(id);
+       if(db&&saved.has(id)){
+         const data=await promise(storage().get(id)).catch(()=>null);
+         if(data&&data.byteLength===spec[m][i][0])return data;
+         saved.delete(id);refresh(m)
+       }
+       const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),20000);
+       try{
+         const r=await fetch('terrain/'+m+'/'+i+'.webp?v='+spec[m][i][1],{signal:ac.signal});
+         if(!r.ok)throw Error('地图请求失败');
+         const data=await r.arrayBuffer();
+         if(data.byteLength!==spec[m][i][0])throw Error('地图块不完整');
+         if(window.crypto?.subtle){
+           const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',data));
+           const hex=Array.from(hash.slice(0,8),b=>b.toString(16).padStart(2,'0')).join('');
+           if(hex!==spec[m][i][1])throw Error('地图版本不符')
+         }
+         return data
+       }finally{clearTimeout(timer)}
+     })();jobs.set(id,job)
+   }
+   try{
+     const bytes=await job;
+     if(save&&db&&!saved.has(id)){
+       const store=storage('readwrite');
+       await new Promise((ok,no)=>{
+         store.transaction.oncomplete=ok;
+         store.transaction.onabort=()=>no(Error('存储空间不足'));
+         store.put(bytes,id)
+       });
+       saved.add(id);refresh(m)
+     }
+     if(!save){
+       memory.set(id,bytes);if(memory.size>12)memory.delete(memory.keys().next().value)
+     }
+     return bytes
+   }finally{jobs.delete(id)}
+ }
+ async function batch(m){
+   if(download===m){generation++;download='';refreshAll();note('已暂停，已完成的部分会保留。');return}
+   if(download||!db)return;
+   const gen=++generation;download=m;refreshAll();note('正在下载'+names[m]+'，进入对局会自动暂停预下载。');
+   let next=0;
+   async function worker(){
+     while(gen===generation&&next<spec[m].length){
+       const i=next++;
+       if(!saved.has(key(m,i)))await load(m,i,true)
+     }
+   }
+   try{
+     await Promise.all([worker(),worker(),worker()]);
+     if(gen===generation)note(names[m]+'下载完成，可直接使用本机高清地形。')
+   }catch(e){
+     if(gen===generation){note('下载中断，检查网络或剩余空间后点击继续。');generation++;download='';refreshAll()}
+   }finally{if(gen===generation){download='';refreshAll()}}
+ }
+ const busy=new Set();
+ function pump(){
+   if(!spec||!active)return;
+   for(const i of wanted){
+     if(inProgress>=3)break;
+     const m=active,id=key(m,i);
+     if(busy.has(id)||ready.has(i)||errors[id]>Date.now())continue;
+     busy.add(id);inProgress++;
+     load(m,i,false).then(bytes=>{
+       if(active===m&&wanted.includes(i))ready.set(i,bytes)
+     }).catch(()=>{errors[id]=Date.now()+3500}).finally(()=>{busy.delete(id);inProgress--;pump()})
+   }
+ }
+ init().catch(e=>{console.error(e);note('地图列表加载失败，请刷新重试。')});
+ return {
+   view(m,ids){
+     if(m&&download)batch(download);
+     if(m!==active)ready.clear();
+     active=m;wanted=ids;
+     for(const i of ready.keys())if(!wanted.includes(i))ready.delete(i);
+     pump()
+   },
+   available(m){return active===m&&ready.size?ready.keys().next().value:-1},
+   take(i){const buffer=ready.get(i);ready.delete(i);wanted=wanted.filter(x=>x!==i);return buffer}
+ }
+})();
+</script><script>'use strict';
+const $=s=>document.querySelector(s),stage=$('#stage'),canvas=$('#canvas'),body=document.body;
+let turned=false,vertical=false,active=false;
+let touch=matchMedia('(pointer:coarse)').matches;
+const queue=[],points=new Map();
+function send(...e){queue.push(e)}
+function reset(){points.clear();queue.length=0;send('reset');document.querySelectorAll('.stick i').forEach(i=>i.style.transform='')}
+function inputMode(value){
+ touch=value;body.classList.toggle('touch',touch);$('#mode').textContent=touch?'切至键鼠':'切至触控';reset()
+}
+let magnification=1;
+function backing(){
+ const menu=['start','hub','depot'].includes(body.dataset.screen);
+ const width=parseFloat(canvas.style.width);
+ const density=window.devicePixelRatio||1;
+ const limit=menu?2880:1920;
+ const unit=Math.round(Math.min(limit,Math.max(1024,width*density))/8);
+ if(canvas.width!==unit*8){canvas.width=unit*8;canvas.height=unit*5}
+}
+function layout(){
+ const upright=innerHeight>innerWidth;
+ turned=upright&&!vertical;
+ const w=turned?innerHeight:innerWidth,h=turned?innerWidth:innerHeight;
+ body.classList.toggle('portrait',upright);stage.classList.toggle('turned',turned);
+ stage.classList.toggle('narrow',w<560);
+ stage.style.width=w+'px';stage.style.height=h+'px';
+ const menu=['hub','depot'].includes(body.dataset.screen);
+ const factor=Math.floor(Math.min(w/8,(h-(menu?34:0))/5))/160;
+ magnification=vertical&&upright?2.15:h<=500?1.72:h<=820&&touch?1.38:touch?1.24:1.12;
+ stage.classList.toggle('wings',(w-factor*1280)>142);
+ canvas.style.width=Math.round(factor*1280)+'px';canvas.style.height=Math.round(factor*800)+'px';
+ canvas.style.left=Math.round((w-factor*1280)/2)+'px';
+ canvas.style.top=Math.round((h-factor*800)/2)+'px';
+ backing();reset()
+}
+async function landscape(){
+ try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen()}catch{}
+ try{if(screen.orientation?.lock)await screen.orientation.lock('landscape')}catch{}
+ layout()
+}
+window.squad={
+ ...window.terrain,...window.launchLobby,landscape,
+ zoom(){return magnification},
+ screen(name){
+   if(name!==body.dataset.screen&&!['field','loot'].includes(name))reset();
+   const old=body.dataset.screen;body.dataset.screen=name;
+   if(['hub','depot'].includes(old)||['hub','depot'].includes(name))layout();
+   if(!active){active=true;layout();canvas.focus()}
+ },
+ poll(){return queue.length?JSON.stringify(queue.splice(0)):''}
+};
+function local(el,ev){
+ const r=el.getBoundingClientRect();
+ return turned?[(ev.clientY-r.top)/r.height,1-(ev.clientX-r.left)/r.width]:[(ev.clientX-r.left)/r.width,(ev.clientY-r.top)/r.height]
+}
+function stick(el,e){
+ let [x,y]=local(el,e);x=(x-.5)*2.45;y=(y-.5)*2.45;
+ const r=Math.hypot(x,y);x/=Math.max(1,r);y/=Math.max(1,r);
+ el.querySelector('i').style.transform='translate('+x*65+'%,'+y*65+'%)';
+ send(el.id,x,y,r>.43)
+}
+function claim(el,e){
+ if(e.cancelable)e.preventDefault();e.stopPropagation();points.set(e.pointerId,el);
+ try{el.setPointerCapture(e.pointerId)}catch{}
+}
+for(const el of document.querySelectorAll('.stick,[data-op]')){
+ el.addEventListener('pointerdown',e=>{
+   claim(el,e);
+   if(el.dataset.op)send(el.dataset.op,true);else stick(el,e)
+ });
+ el.addEventListener('pointermove',e=>{if(points.get(e.pointerId)===el&&!el.dataset.op)stick(el,e)});
+ function end(e){
+   if(points.get(e.pointerId)!==el)return;
+   points.delete(e.pointerId);
+   if(el.dataset.op)send(el.dataset.op,false);
+   else{el.querySelector('i').style.transform='';send(el.id,0,0,false)}
+ }
+ for(const evt of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(evt,end)
+}
+canvas.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='mouse'&&!turned)return;
+ if(e.pointerType!=='mouse'&&!touch)inputMode(true);
+ claim(canvas,e);canvas.focus();
+ const pos=local(canvas,e);
+ if(['field','loot'].includes(body.dataset.screen)&&pos[0]>.42&&pos[1]>.18){
+    points.set(e.pointerId,'target');send('aim',(pos[0]-.5)*1.6,pos[1]-.5,true)
+ }else send('mouse','down',...pos)
+},true);
+for(const evt of ['pointermove','pointerup','pointercancel','lostpointercapture']){
+ canvas.addEventListener(evt,e=>{
+  const target=points.get(e.pointerId);if(target!==canvas&&target!=='target')return;
+  const moving=evt==='pointermove';
+  if(!moving)points.delete(e.pointerId);
+  const pos=local(canvas,e);
+  if(target==='target')send('aim',(pos[0]-.5)*1.6,pos[1]-.5,moving);
+  else send('mouse',moving?'move':'up',...pos)
+ },true)
+}
+for(const name of ['touchstart','touchend','touchmove','touchcancel'])canvas.addEventListener(name,e=>{if(e.cancelable)e.preventDefault();e.stopImmediatePropagation()},{capture:true,passive:false});
+canvas.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!turned&&active&&touch)send('mouseAim')});
+document.addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('resize',layout);addEventListener('blur',reset);document.addEventListener('visibilitychange',reset);
+$('#rotate').onclick=()=>{vertical=!vertical;layout()};
+$('#mode').onclick=()=>inputMode(!touch);
+$('#wide').onclick=()=>document.fullscreenElement?document.exitFullscreen().catch(()=>{}):landscape();
+window.openMapPanel=(id='')=>{
+ $('#drawer').hidden=false;canvas.blur();reset();
+ document.querySelectorAll('.row').forEach(row=>row.classList.toggle('chosen',row.id==='map-'+id));
+ const chosen=$('.chosen');
+ if(chosen)chosen.scrollIntoView({block:'nearest'})
+};
+for(const btn of document.querySelectorAll('.maps'))btn.onclick=()=>openMapPanel();
+window.addEventListener('keydown',e=>{
+ if(!$('#drawer').hidden){
+   if(e.key==='Escape')$('#done').click();
+   e.stopImmediatePropagation()
+ }
+},true);
+$('#done').onclick=()=>{$('#drawer').hidden=true;if(active)canvas.focus()};
+layout();inputMode(touch);
+async function boot(){
+ const tip=$('#tip'),bar=$('#bar');
+ try{
+   if(!window.Engine && document.readyState==='loading'){
+     await new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true}))
+   }
+   const missing=Engine.getMissingFeatures({threads:false});
+   if(missing.length)throw Error('浏览器缺少 '+missing.join('、'));
+   if(window.warmCore)await window.warmCore();
+   const engine=new Engine({canvas,canvasResizePolicy:0,executable:'game',mainPack:SQ.pack||'game.pck',fileSizes:SQ.files,focusCanvas:false,ensureCrossOriginIsolationHeaders:false});
+   await engine.startGame({onProgress:(n,total)=>{
+     if(window.coreProgress)return;
+     if(total>0)bar.value=n/total;
+     tip.textContent=bar.value>=.999?'正在启动战斗系统…':'战斗资源  '+Math.floor(bar.value*100)+'%';
+   },onExit:()=>{body.dataset.screen='start';launchLobby.fail()}});
+   layout()
+ }catch(err){console.error(err);launchLobby.fail()}
+}
+boot();
+</script></body></html>
