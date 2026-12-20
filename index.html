@@ -138,7 +138,7 @@ body[data-screen=bag] [data-op=bag]::after{content:'关闭'}
 #fieldNotice:disabled{pointer-events:none;opacity:1}
 #tools #fieldNotice{position:static;transform:none;line-height:1;padding:4px 7px;font-size:11px;color:#98eadc}
 </style><link rel="icon" href="game.icon.png">
-<script>window.SQ={"files":{"game.wasm":39513091,"core-a03d5c154c12e705.pck":17497296},"pack":"core-a03d5c154c12e705.pck"};</script><script defer src="game-17a2d6410132cab3.js"></script><link rel="license" href="FONT-LICENSE.txt"><link rel="license" href="GODOT-LICENSE.txt"><link rel="license" href="GODOT-COPYRIGHT.txt"></head>
+<script>window.SQ={"files":{"game.wasm":39513091,"core-a03d5c154c12e705.pck":17497296},"pack":"core-a03d5c154c12e705.pck"};</script><script defer src="engine-47b32be7b9935a59.js"></script><link rel="license" href="FONT-LICENSE.txt"><link rel="license" href="GODOT-LICENSE.txt"><link rel="license" href="GODOT-COPYRIGHT.txt"></head>
 <body data-screen="start">
 <div id="stage">
 <canvas id="canvas" tabindex="0" width="1280" height="800" aria-label="游戏画面"></canvas>
@@ -170,6 +170,7 @@ window.launchLobby=(()=>{
  let stopped=false;
  el('retry').onclick=()=>location.reload();
  return {
+  get stopped(){return stopped},
   progress(n,total){
    if(stopped||!total)return;
    const pct=Math.min(100,Math.floor(n*100/total));
@@ -179,19 +180,31 @@ window.launchLobby=(()=>{
    el('bytes').textContent=(n/1048576).toFixed(1)+' / '+(total/1048576).toFixed(1)+' MB';
    el('meter').classList.toggle('starting',pct===100)
   },
-  fail(message){
+  unsupported(missing){
+   const names=missing.map(value=>value.split(' - ')[0]).join('、')
+   this.fail('浏览器不支持 '+names+'，请更新系统或换浏览器打开','重新检测')
+  },
+  fail(message,action='重试启动'){
+   if(stopped)return;
    stopped=true;
-   el('tip').textContent=message||'连接中断，请重试';
+   el('meter').classList.remove('starting')
+   el('tip').textContent=message||'游戏启动失败，请重新启动'
+   el('retry').textContent=action
    el('retry').hidden=false
   }
  }
 })();
-</script><script>window.SQ.delivery={"rev":"1a00c26a3658a2af047b60e6f7e82b3c38ffb957","worker":"unpack-59a1cf7433e64073.js","keep":["a5acf2e189fe439ff61d21168c6daefb2308f9e84f263bf1c933980d46ec0760","988784085aac679aeff0afea8248aad535fb5b9f8069064fc676b574b7a949fb","ea7d030525abae8a3c810e058e253a93987997d36b0ff284a276694bcde4ed8c","0e87e087c371ba3506bb39041059812538a24c7c29ff50b24add2ce5ecd6ac36","06f8cf12fec46c63858b5a30d732d0586d82a9147456bf30970c19c2a1365358","5538edbc9d26cee0a51590c4ddd333d9f8ce2c108a1df1d21f520a2584886461","05ec5000729938574082756bf1d6c826bebdede5ef31bbfd3700f9c9a1feb73e","8ac9cc16b4d961cb8c53ce10b8795646f600a420b6bc01dd3b58f0dd7baeb6d9","a56c209361683a030949c85b6266301366a3314663445597137a35910e2296b3","aa6ce48fc1e70b58bdb396935219f09baaf82fe4c5179fb1f48caadb1a865189","3aa277a5083aad586b9e6a960633b2d0557622be28e3dbb414d24bb9cc972c67","bde410647f5237cdc87a096226b9d8c1233a065e875cc97acbf197b6f97793f9","a282a8822414c8bcb50298d4e2965d0064ad40d7df078690f955f4c08ebcd361","0eb73064878bc12f7dadab29a98e62b648cd61260cbc724fe631e9474ca33e7e","b5a48806b92b49b23dc606a966e787f1303ca3108b1af04c98129955e972b676","a34aca6887ebbd5a38b4db9a9d92afa2cf61cd237ff7b1b5e47808fda68f2a75","5172f2f0a82b516b2ca3e19cf6e0502513694aa3c268a46aaec80d057e3a310b","af5cab6f13055e9d3bd9876cc2c4f0273f451036a10f3786a435232b809efd64","7260ce50f8d351057aefe73b05b54f110134ac09b18db5b6038ecf7197c2085e","1909577c6e85c09d73ac7558f15d234c2c10f597d8576b826ba49a7dc2c8fc9e","3432513aaee54f48399687fa63f3a3a7c62bbbbaa3a3f6efdff29fb93b8b603f","ab0c9b3ce8b06e4a9747017a416e5dce81ec3ade725a71244c74761dc38bda6a","801583b34c0e919029ebe4b05a655c652adb57b00d93042f6735cba92b4c963e","a285ec66c9fcbfd223f402e7195c557705186f57d7357fdaf573bf969223ccf7","c62f51d784c91214bacbd8b57f8e2ade34b588a1e16fb80e0d6c7afce3f1f6e0","2b92303bf6edd7fa49f6ce8b896271d3667408d28d2961ee4aadee93fcb43c1f","f3a98f6ccbf6042d8c7d6c0a12605bab669987e9c2ceeb46c551df01d194975e","65e329d8ef5dcd73c1fc600cb0ea7dc64b224c5e380b3d3b4697248e2e00a2fd","0d7cf6cacf9ea0ddf8a34cd14ed632fee4b5721a60e696061e9cfd648048e41a","8b319636495513cca9ae76e612f2f8f43f0299f33d97339f04e4bfc746697bc5","f3772aaa181be0776d93da165131993450b3862600741ef55c5f809a54363617"],"prefix":"","decoder":"lite/","field":{"size":5182592,"parts":[["part-801583b34c0e9190.bin",1048576,"801583b34c0e919029ebe4b05a655c652adb57b00d93042f6735cba92b4c963e"],["part-a285ec66c9fcbfd2.bin",1048576,"a285ec66c9fcbfd223f402e7195c557705186f57d7357fdaf573bf969223ccf7"],["part-c62f51d784c91214.bin",1048576,"c62f51d784c91214bacbd8b57f8e2ade34b588a1e16fb80e0d6c7afce3f1f6e0"],["part-2b92303bf6edd7fa.bin",1048576,"2b92303bf6edd7fa49f6ce8b896271d3667408d28d2961ee4aadee93fcb43c1f"],["part-f3a98f6ccbf6042d.bin",988288,"f3a98f6ccbf6042d8c7d6c0a12605bab669987e9c2ceeb46c551df01d194975e"]],"raw":5206044},"chunks":{"game.wasm":{"size":6901775,"parts":[["lite/part-a5acf2e189fe439f.bin",1048576,"a5acf2e189fe439ff61d21168c6daefb2308f9e84f263bf1c933980d46ec0760"],["lite/part-988784085aac679a.bin",1048576,"988784085aac679aeff0afea8248aad535fb5b9f8069064fc676b574b7a949fb"],["lite/part-ea7d030525abae8a.bin",1048576,"ea7d030525abae8a3c810e058e253a93987997d36b0ff284a276694bcde4ed8c"],["lite/part-0e87e087c371ba35.bin",1048576,"0e87e087c371ba3506bb39041059812538a24c7c29ff50b24add2ce5ecd6ac36"],["lite/part-06f8cf12fec46c63.bin",1048576,"06f8cf12fec46c63858b5a30d732d0586d82a9147456bf30970c19c2a1365358"],["lite/part-5538edbc9d26cee0.bin",1048576,"5538edbc9d26cee0a51590c4ddd333d9f8ce2c108a1df1d21f520a2584886461"],["lite/part-05ec500072993857.bin",610319,"05ec5000729938574082756bf1d6c826bebdede5ef31bbfd3700f9c9a1feb73e"]]},"core-a03d5c154c12e705.pck":{"size":8287657,"parts":[["part-8ac9cc16b4d961cb.bin",1048576,"8ac9cc16b4d961cb8c53ce10b8795646f600a420b6bc01dd3b58f0dd7baeb6d9"],["part-a56c209361683a03.bin",1048576,"a56c209361683a030949c85b6266301366a3314663445597137a35910e2296b3"],["part-aa6ce48fc1e70b58.bin",1048576,"aa6ce48fc1e70b58bdb396935219f09baaf82fe4c5179fb1f48caadb1a865189"],["part-3aa277a5083aad58.bin",1048576,"3aa277a5083aad586b9e6a960633b2d0557622be28e3dbb414d24bb9cc972c67"],["part-bde410647f5237cd.bin",1048576,"bde410647f5237cdc87a096226b9d8c1233a065e875cc97acbf197b6f97793f9"],["part-a282a8822414c8bc.bin",1048576,"a282a8822414c8bcb50298d4e2965d0064ad40d7df078690f955f4c08ebcd361"],["part-0eb73064878bc12f.bin",1048576,"0eb73064878bc12f7dadab29a98e62b648cd61260cbc724fe631e9474ca33e7e"],["part-b5a48806b92b49b2.bin",947625,"b5a48806b92b49b23dc606a966e787f1303ca3108b1af04c98129955e972b676"]]}}};
+</script><script>window.SQ.delivery={"rev":"1a00c26a3658a2af047b60e6f7e82b3c38ffb957","worker":"unpack-a64960d9790313ab.js","keep":["a5acf2e189fe439ff61d21168c6daefb2308f9e84f263bf1c933980d46ec0760","988784085aac679aeff0afea8248aad535fb5b9f8069064fc676b574b7a949fb","ea7d030525abae8a3c810e058e253a93987997d36b0ff284a276694bcde4ed8c","0e87e087c371ba3506bb39041059812538a24c7c29ff50b24add2ce5ecd6ac36","06f8cf12fec46c63858b5a30d732d0586d82a9147456bf30970c19c2a1365358","5538edbc9d26cee0a51590c4ddd333d9f8ce2c108a1df1d21f520a2584886461","05ec5000729938574082756bf1d6c826bebdede5ef31bbfd3700f9c9a1feb73e","8ac9cc16b4d961cb8c53ce10b8795646f600a420b6bc01dd3b58f0dd7baeb6d9","a56c209361683a030949c85b6266301366a3314663445597137a35910e2296b3","aa6ce48fc1e70b58bdb396935219f09baaf82fe4c5179fb1f48caadb1a865189","3aa277a5083aad586b9e6a960633b2d0557622be28e3dbb414d24bb9cc972c67","bde410647f5237cdc87a096226b9d8c1233a065e875cc97acbf197b6f97793f9","a282a8822414c8bcb50298d4e2965d0064ad40d7df078690f955f4c08ebcd361","0eb73064878bc12f7dadab29a98e62b648cd61260cbc724fe631e9474ca33e7e","b5a48806b92b49b23dc606a966e787f1303ca3108b1af04c98129955e972b676","a34aca6887ebbd5a38b4db9a9d92afa2cf61cd237ff7b1b5e47808fda68f2a75","5172f2f0a82b516b2ca3e19cf6e0502513694aa3c268a46aaec80d057e3a310b","af5cab6f13055e9d3bd9876cc2c4f0273f451036a10f3786a435232b809efd64","7260ce50f8d351057aefe73b05b54f110134ac09b18db5b6038ecf7197c2085e","1909577c6e85c09d73ac7558f15d234c2c10f597d8576b826ba49a7dc2c8fc9e","3432513aaee54f48399687fa63f3a3a7c62bbbbaa3a3f6efdff29fb93b8b603f","ab0c9b3ce8b06e4a9747017a416e5dce81ec3ade725a71244c74761dc38bda6a","801583b34c0e919029ebe4b05a655c652adb57b00d93042f6735cba92b4c963e","a285ec66c9fcbfd223f402e7195c557705186f57d7357fdaf573bf969223ccf7","c62f51d784c91214bacbd8b57f8e2ade34b588a1e16fb80e0d6c7afce3f1f6e0","2b92303bf6edd7fa49f6ce8b896271d3667408d28d2961ee4aadee93fcb43c1f","f3a98f6ccbf6042d8c7d6c0a12605bab669987e9c2ceeb46c551df01d194975e","65e329d8ef5dcd73c1fc600cb0ea7dc64b224c5e380b3d3b4697248e2e00a2fd","0d7cf6cacf9ea0ddf8a34cd14ed632fee4b5721a60e696061e9cfd648048e41a","8b319636495513cca9ae76e612f2f8f43f0299f33d97339f04e4bfc746697bc5","f3772aaa181be0776d93da165131993450b3862600741ef55c5f809a54363617"],"prefix":"","decoder":"lite/","field":{"size":5182592,"parts":[["part-801583b34c0e9190.bin",1048576,"801583b34c0e919029ebe4b05a655c652adb57b00d93042f6735cba92b4c963e"],["part-a285ec66c9fcbfd2.bin",1048576,"a285ec66c9fcbfd223f402e7195c557705186f57d7357fdaf573bf969223ccf7"],["part-c62f51d784c91214.bin",1048576,"c62f51d784c91214bacbd8b57f8e2ade34b588a1e16fb80e0d6c7afce3f1f6e0"],["part-2b92303bf6edd7fa.bin",1048576,"2b92303bf6edd7fa49f6ce8b896271d3667408d28d2961ee4aadee93fcb43c1f"],["part-f3a98f6ccbf6042d.bin",988288,"f3a98f6ccbf6042d8c7d6c0a12605bab669987e9c2ceeb46c551df01d194975e"]],"raw":5206044},"chunks":{"game.wasm":{"size":6901775,"parts":[["lite/part-a5acf2e189fe439f.bin",1048576,"a5acf2e189fe439ff61d21168c6daefb2308f9e84f263bf1c933980d46ec0760"],["lite/part-988784085aac679a.bin",1048576,"988784085aac679aeff0afea8248aad535fb5b9f8069064fc676b574b7a949fb"],["lite/part-ea7d030525abae8a.bin",1048576,"ea7d030525abae8a3c810e058e253a93987997d36b0ff284a276694bcde4ed8c"],["lite/part-0e87e087c371ba35.bin",1048576,"0e87e087c371ba3506bb39041059812538a24c7c29ff50b24add2ce5ecd6ac36"],["lite/part-06f8cf12fec46c63.bin",1048576,"06f8cf12fec46c63858b5a30d732d0586d82a9147456bf30970c19c2a1365358"],["lite/part-5538edbc9d26cee0.bin",1048576,"5538edbc9d26cee0a51590c4ddd333d9f8ce2c108a1df1d21f520a2584886461"],["lite/part-05ec500072993857.bin",610319,"05ec5000729938574082756bf1d6c826bebdede5ef31bbfd3700f9c9a1feb73e"]]},"core-a03d5c154c12e705.pck":{"size":8287657,"parts":[["part-8ac9cc16b4d961cb.bin",1048576,"8ac9cc16b4d961cb8c53ce10b8795646f600a420b6bc01dd3b58f0dd7baeb6d9"],["part-a56c209361683a03.bin",1048576,"a56c209361683a030949c85b6266301366a3314663445597137a35910e2296b3"],["part-aa6ce48fc1e70b58.bin",1048576,"aa6ce48fc1e70b58bdb396935219f09baaf82fe4c5179fb1f48caadb1a865189"],["part-3aa277a5083aad58.bin",1048576,"3aa277a5083aad586b9e6a960633b2d0557622be28e3dbb414d24bb9cc972c67"],["part-bde410647f5237cd.bin",1048576,"bde410647f5237cdc87a096226b9d8c1233a065e875cc97acbf197b6f97793f9"],["part-a282a8822414c8bc.bin",1048576,"a282a8822414c8bcb50298d4e2965d0064ad40d7df078690f955f4c08ebcd361"],["part-0eb73064878bc12f.bin",1048576,"0eb73064878bc12f7dadab29a98e62b648cd61260cbc724fe631e9474ca33e7e"],["part-b5a48806b92b49b2.bin",947625,"b5a48806b92b49b23dc606a966e787f1303ca3108b1af04c98129955e972b676"]]}}};
 // Public builds have a verified manifest for both editions. Only public binary
 // chunks can use another route. Never send a cookie, referrer or save data.
 (()=>{
  const cfg=SQ.delivery, pending=new Map(), active=new Map()
  const total=Object.values(cfg.chunks).reduce((t,s)=>t+s.size,0)
+ // Check mandatory browser features before downloading the engine.
+ if(window.Engine){
+  const missing=window.squadMissing=Engine.getMissingFeatures({threads:false})
+  if(missing.length){launchLobby.unsupported(missing);return}
+ }
  const routes=['']
  if(location.hostname==='v-way.github.io' && crypto.subtle && !location.search.includes('direct=1')){
   routes.push('https://cdn.jsdelivr.net/gh/v-way/silent-sqwad@'+cfg.rev+'/',
@@ -242,7 +255,7 @@ window.launchLobby=(()=>{
   return '下载约剩 '+Math.max(1,Math.floor(low/60))+'–'+Math.ceil(high/60)+' 分钟'
  }
  function progress(){
-  if(complete||failed)return
+  if(complete||failed||launchLobby.stopped)return
   const now=performance.now()
   // Only count the leading copy of each block. Cached bytes and retries
   // never inflate the measured download rate.
@@ -281,7 +294,7 @@ window.launchLobby=(()=>{
   complete=true;clearInterval(ticker);beginField()
   stages.downloaded=performance.now()
   launchLobby.progress(total,total)
-  tip.textContent='下载完成，正在解压资源…'
+  if(!launchLobby.stopped)tip.textContent='下载完成，正在解压资源…'
  }
  async function block([path,size,key],field=false){
   const store=await cache
@@ -412,17 +425,20 @@ window.launchLobby=(()=>{
   const packed=new Uint8Array(spec.size)
   let offset=0
   for(const part of pieces){packed.set(part,offset);offset+=part.byteLength}
-  const raw=await decode(file,packed)
+  pieces.length=0
+  let raw
+  try{raw=await decode(file,packed)}
+  catch(e){throw Object.assign(Error('解压失败'),{stage:'decode',cause:e})}
   if(field){
    if(raw.byteLength!==spec.raw)throw Error('地图资源长度异常')
    return raw
   }
   if(raw.byteLength!==SQ.files[file])throw Error('解压长度异常')
   if(window.installGround&&file.endsWith('.pck')){
-   if(complete&&!failed)tip.textContent='正在准备地图…'
+   if(complete&&!failed&&!launchLobby.stopped)tip.textContent='正在准备地图…'
    await installGround(raw)
   }
-  return new Response(raw,{headers:{'Content-Type':file.endsWith('.wasm')?'application/wasm':'application/octet-stream'}})
+  return raw.byteLength===raw.buffer.byteLength?raw.buffer:raw.slice().buffer
  }
  let worker
  const waiting=new Map()
@@ -451,21 +467,30 @@ window.launchLobby=(()=>{
     })
    }catch{}finally{clearTimeout(timer);waiting.delete(file)}
   }
+  if(cfg.worker){
+   try{
+    const bundled=await import('./'+cfg.decoder+cfg.worker)
+    return (await bundled.decoder).decompress(packed)
+   }catch{}
+  }
   const mod=await import('./'+cfg.decoder+'decoder/index.js')
   return (await mod.default).decompress(packed)
  }
- window.readCore=file=>{
+ window.takeCore=file=>{
   const entry=pending.get(file)
   // Keep a rejected promise for engine retries so a failed chunk never
   // silently turns into a full uncompressed download.
   if(!entry)return Promise.reject(Error('资源不可用'))
-  return entry.then(response=>{pending.delete(file);return response})
+  return entry.then(bytes=>{pending.delete(file);return bytes})
  }
+ window.readCore=file=>window.takeCore(file).then(bytes=>new Response(bytes,{headers:{
+  'Content-Type':file.endsWith('.wasm')?'application/wasm':'application/octet-stream'
+ }}))
  progress()
  for(const [file,spec] of Object.entries(cfg.chunks))pending.set(file,core(file,spec))
  const fieldActive=new Map()
  let later=[],fieldBytes=0
- const primary=Promise.all(pending.values())
+ const primary=Promise.all(Array.from(pending.values(),job=>job.then(()=>{})))
  if(cfg.field){
   let connect,broken=false
   const engine=new Promise(resolve=>{connect=resolve})
@@ -515,13 +540,16 @@ window.launchLobby=(()=>{
  primary.then(()=>{
   if(!cfg.field)worker?.terminate()
   stages.decoded=performance.now()
-  tip.textContent='资源已就绪，正在启动游戏…'
+  if(!launchLobby.stopped)tip.textContent='资源已就绪，正在启动游戏…'
  },e=>{
   failed=true;beginField()
   clearInterval(ticker)
   for(const ctrl of requests)ctrl.abort()
   disableWorker()
-  console.error(e);launchLobby.fail('连接中断，点此继续下载')
+  console.error(e)
+  if(e.stage==='decode')launchLobby.fail('解压组件启动失败，请重试启动','重试启动')
+  else if(complete)launchLobby.fail('资源准备失败，请重试启动','重试启动')
+  else launchLobby.fail('资源下载中断，已保存的部分可继续使用','继续下载')
  })
  for(let i=0;i<6;i++)run()
 })()
@@ -1161,8 +1189,9 @@ async function boot(){
    if(!window.Engine && document.readyState==='loading'){
      await new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true}))
    }
-   const missing=Engine.getMissingFeatures({threads:false});
-   if(missing.length)throw Error('浏览器缺少 '+missing.join('、'));
+   if(!window.Engine){launchLobby.fail('游戏引擎未加载，请重新连接','重新加载');return}
+   const missing=window.squadMissing||Engine.getMissingFeatures({threads:false});
+   if(missing.length){launchLobby.unsupported(missing);return}
 
 
    const engine=new Engine({canvas,canvasResizePolicy:0,executable:'game',mainPack:SQ.pack||'game.pck',fileSizes:SQ.files,focusCanvas:false,ensureCrossOriginIsolationHeaders:false});
@@ -1172,7 +1201,13 @@ async function boot(){
    },onExit:()=>{body.dataset.screen='start';launchLobby.fail('已退出游戏')}});
    window.squadField?.connect(engine)
    layout()
- }catch(err){console.error(err);launchLobby.fail()}
+ }catch(err){
+   console.error(err)
+   if(typeof WebAssembly!=='undefined'&&err instanceof WebAssembly.CompileError)
+    launchLobby.fail('浏览器无法运行当前引擎，请更新系统或换浏览器打开','重新检测')
+   else if(/memory|allocation/i.test(String(err)))launchLobby.fail('可用内存不足，请关闭其他标签页后重试','重试启动')
+   else launchLobby.fail('游戏引擎启动失败，请关闭其他标签页后重试','重试启动')
+ }
 }
 boot();
 </script></body></html>
