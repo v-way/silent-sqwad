@@ -104,6 +104,39 @@ body[data-screen=bag] [data-op=bag] svg{display:none}
 body[data-screen=bag] [data-op=bag]::after{content:'关闭'}
 .row button:disabled{opacity:.52;cursor:default}
 #detailStatus{position:absolute;top:20%;left:50%;transform:translateX(-50%);pointer-events:none;background:#061827ce;color:#ffdf9b;padding:5px 10px;border-radius:5px;font-size:12px;white-space:nowrap}
+
+/* Keep navigation and recovery messages visible even on short phone screens. */
+#drawer .sheet{display:flex;flex-direction:column;overflow:hidden;max-height:97%;border-radius:8px}
+.sheet header,.sheet p,#info{flex:none}
+.sheet header{align-items:center}
+#list{overflow:auto;overscroll-behavior:contain;min-height:0}
+#info{padding-top:6px;border-top:1px solid #314658;letter-spacing:0;line-height:1.4}
+.sheet .row{gap:9px}
+.sheet .row div{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:5px 12px}
+.sheet .row span{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.sheet progress{grid-column:1/-1;width:100%;margin:0;height:5px;accent-color:#69ddc7}
+.sheet .row button{height:38px;min-width:58px;padding:0 8px}
+.sheet .row button.main{min-width:86px}
+.sheet .row.running{background:#133041}
+.sheet .row.running span{color:#94efde}
+.sheet .row.running progress{accent-color:#ffca6b}
+.sheet #done{min-width:60px;min-height:34px}
+#stage.short .sheet{padding:5px 12px}
+#stage.short .sheet p{display:none}
+#stage.short header{padding-bottom:4px;font-size:16px}
+#stage.short .sheet .row{padding:3px 0}
+#stage.short .sheet .row.chosen{padding-left:8px}
+#stage.short .row button{height:36px}
+#stage.narrow .sheet .row div{display:block}
+#stage.narrow .sheet .row span{text-align:left;margin:3px 0}
+#stage.narrow .row button.main{min-width:68px}
+#stage.narrow .row button{padding:0 4px;min-width:46px}
+#aim.directed::after{content:'';position:absolute;inset:-10px;background:#ffe1a0;clip-path:polygon(100% 50%,94% 46%,94% 54%);transform:rotate(var(--bearing));pointer-events:none}
+#aim.firing::after{background:#ff9047}
+#aim.firing{box-shadow:0 0 0 3px #ff9135b0,inset 0 0 16px #ff982f5c}
+#fieldNotice{position:absolute;bottom:12%;left:50%;transform:translateX(-50%);z-index:15;background:#112638;color:white;padding:12px;border:1px solid #66d9ca;white-space:nowrap}
+#fieldNotice:disabled{pointer-events:none;opacity:1}
+#tools #fieldNotice{position:static;transform:none;line-height:1;padding:4px 7px;font-size:11px;color:#98eadc}
 </style><link rel="icon" href="game.icon.png">
 <script>window.SQ={"files":{"game.wasm":39513091,"core-a03d5c154c12e705.pck":17497296},"pack":"core-a03d5c154c12e705.pck"};</script><script defer src="game-17a2d6410132cab3.js"></script><link rel="license" href="FONT-LICENSE.txt"><link rel="license" href="GODOT-LICENSE.txt"><link rel="license" href="GODOT-COPYRIGHT.txt"></head>
 <body data-screen="start">
@@ -128,7 +161,7 @@ body[data-screen=bag] [data-op=bag]::after{content:'关闭'}
 <div id="tools"><button class="maps">高清地图（可选）</button><button id="mode">触控</button><button id="wide">全屏</button></div>
 <button id="rotate">转屏</button>
 <div id="drawer" hidden><div class="sheet">
-<header><strong>高清地图</strong><button id="done">完成</button></header>
+<header><strong>高清地图</strong><button id="done">关闭</button></header>
 <p>可以直接开局。高清素材按需下载，地图间自动复用。</p>
 <div id="list"></div><small id="info" role="status">正在读取本机缓存…</small>
 </div></div></div><script>'use strict';
@@ -437,27 +470,37 @@ window.launchLobby=(()=>{
   let connect,broken=false
   const engine=new Promise(resolve=>{connect=resolve})
   const notice=document.createElement('button')
-  notice.style.cssText='position:fixed;bottom:12%;left:50%;transform:translateX(-50%);z-index:9999;background:#112638;color:white;padding:12px;border:1px solid #66d9ca;white-space:nowrap'
-  let timer
+  notice.id='fieldNotice'
+  const tools=document.querySelector('#tools'),stage=document.querySelector('#stage')
+  let timer,waitingForMatch=false
   function update(){
    const n=fieldBytes+Array.from(fieldActive.values()).reduce((a,b)=>a+b,0)
-   notice.textContent=broken?'地图准备失败，点此重新加载':
-    fieldBytes===cfg.field.size?'正在准备地图…':'正在下载对局资源 '+Math.min(99,Math.floor(n*100/cfg.field.size))+'%'
+   const pct=Math.min(99,Math.floor(n*100/cfg.field.size))+'%'
+   notice.disabled=!broken
+   notice.textContent=broken?(waitingForMatch?'地图准备失败，点此重新加载':'对局资源重试'):
+    fieldBytes===cfg.field.size?'准备地图…':(waitingForMatch?'正在下载对局资源 ':'对局 ')+pct
+  }
+  function display(){
+   update()
+   if(waitingForMatch)stage.append(notice)
+   else tools.prepend(notice)
+   if(!broken&&!timer)timer=setInterval(update,300)
   }
   notice.onclick=()=>{if(broken)location.reload()}
   const status=window.squadField={connect,ready:false,
-   show(){if(!status.ready){document.body.append(notice);update();timer=setInterval(update,250)}},
+   show(){if(!status.ready){waitingForMatch=true;display()}},
    finish(ok){
     clearInterval(timer)
     if(ok)notice.remove()
-    else{broken=true;document.body.append(notice);update()}
+    else{broken=true;waitingForMatch=true;display()}
    }
   }
+  primary.then(()=>{if(!status.ready&&tools&&!waitingForMatch)display()},()=>{})
   Promise.all([primary,core('field.pck',cfg.field,true),engine]).then(([,raw,runtime])=>{
    runtime.copyToFS('/field.pck',raw.buffer)
-   status.ready=true
+   status.ready=true;clearInterval(timer);notice.remove()
    stages.field=performance.now()
-  }).catch(e=>{broken=true;console.error(e)}).finally(()=>worker?.terminate())
+  }).catch(e=>{broken=true;clearInterval(timer);update();console.error(e)}).finally(()=>worker?.terminate())
  }
  let turn=0
  async function run(){
@@ -623,6 +666,7 @@ window.terrain=(()=>{
    u.text.textContent=full?'高清地图已缓存':need?'还需下载 '+size(Math.max(0,need-partial)):'可复用本机素材';
    if(running)u.text.textContent=size(bytes+partial)+' / '+size(total)+' · 已保存 '+count+'/'+part.length+' 份素材';
    else if(old&&!full)u.text.textContent+=' · 已有 '+old+' 块地形';
+   u.div.classList.toggle('running',running&&!full);
    u.bar.value=ratio;
    u.btn.textContent=running&&!full?'暂停 '+Math.floor(100*ratio)+'%':full?'已下载':bytes||old?'继续':'下载';
    u.btn.disabled=!db||full||u.clearing===true;
@@ -646,6 +690,7 @@ window.terrain=(()=>{
      const div=document.createElement('div');div.className='row';div.id='map-'+m;
      div.innerHTML='<div><b></b><span></span><progress max="1"></progress></div><button class="main"></button><button>清理</button>';
      div.querySelector('b').textContent=name;
+     div.querySelector('progress').setAttribute('aria-label',name+'下载进度');
      const [btn,clear]=div.querySelectorAll('button');
      ui[m]={div,text:div.querySelector('span'),bar:div.querySelector('progress'),btn,clear};
      list.appendChild(div);
@@ -910,6 +955,7 @@ function layout(){
  const w=turned?innerHeight:innerWidth,h=turned?innerWidth:innerHeight;
  body.classList.toggle('portrait',upright);stage.classList.toggle('turned',turned);
  stage.classList.toggle('narrow',w<560);
+ stage.classList.toggle('short',h<390);
  const key=Math.max(44,Math.min(56,h*.113));
  const span=Math.min(w*.32,h*.272,144);
  stage.style.setProperty('--u',key+'px');
@@ -988,7 +1034,7 @@ function beginControl(e,el,role){
  owners.set(role,e.pointerId);claim(el,e);return true
 }
 function resting(el){
- el.classList.remove('pressed','firing');
+ el.classList.remove('pressed','firing','directed');
  el.querySelector('i').style.transform='';
 
 }
@@ -1005,6 +1051,10 @@ function vector(el,x,y){
  const unit=mag>0?power/mag:0;
  x*=unit;y*=unit;
  el.querySelector('i').style.transform='translate('+x*61+'%,'+y*61+'%)';
+ if(!isMove){
+  el.classList.toggle('directed',power>0);
+  if(power>0)el.style.setProperty('--bearing',Math.atan2(y,x)+'rad')
+ }
  const fire=!isMove&&mag>1;
  el.classList.toggle('firing',fire);
  send(el.id,x,y,fire)
@@ -1084,8 +1134,8 @@ for(const evt of ['mousedown','mousemove','mouseup','click','contextmenu']){
 for(const name of ['touchstart','touchend','touchmove','touchcancel'])canvas.addEventListener(name,e=>{if(e.cancelable)e.preventDefault();e.stopImmediatePropagation()},{capture:true,passive:false});
 
 document.addEventListener('contextmenu',e=>e.preventDefault());
-addEventListener('resize',layout);addEventListener('blur',reset);document.addEventListener('visibilitychange',reset);
-$('#rotate').onclick=()=>{vertical=!vertical;layout()};
+addEventListener('resize',()=>{if(points.size)reset();layout()});addEventListener('blur',reset);document.addEventListener('visibilitychange',reset);
+$('#rotate').onclick=()=>{reset();vertical=!vertical;layout()};
 $('#mode').onclick=()=>inputMode(!touch);
 $('#wide').onclick=()=>document.fullscreenElement?document.exitFullscreen().catch(()=>{}):landscape();
 window.openMapPanel=(id='')=>{
@@ -1102,6 +1152,7 @@ window.addEventListener('keydown',e=>{
    e.stopImmediatePropagation()
  }
 },true);
+$('#drawer').onclick=e=>{if(e.target===$('#drawer'))$('#done').click()};
 $('#done').onclick=()=>{$('#drawer').hidden=true;if(active)canvas.focus()};
 layout();inputMode(touch);
 async function boot(){
