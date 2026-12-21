@@ -148,7 +148,7 @@ body[data-screen=bag] [data-op=bag]::after{content:'关闭'}
 #controls.scoped [data-op=scope]{background:#276059ed;border-color:#92ffdb;color:white}
 #controls[data-scheme="1"] [data-op=fire],#controls.scoped [data-op=fire],#controls.grenadier [data-op=special]{display:grid}
 #stage:not(.editing) #controls[data-scheme="2"]:not(.scoped) #aim{display:none}
-#stage:not(.editing) #controls:not(.scoped) button:not(.pressed),#stage:not(.editing) #controls .stick:not(.pressed){opacity:var(--alpha,.76)}
+#stage:not(.editing) #controls:not(.scoped) button:not(.pressed),#stage:not(.editing) #controls .stick:not(.pressed){opacity:var(--key-alpha,var(--alpha,.76))}
 #stage #controls .placed{position:fixed;left:var(--px);top:var(--py);right:auto;bottom:auto;width:var(--pw);height:var(--ph);min-height:0;min-width:0;transform:translate(-50%,-50%);padding:0;font-size:var(--fs);touch-action:none}
 #stage #controls #touchHud button.placed,.editing #controls #touchHud button{background:#142934dc;border:1px solid #b2d3dfbd;box-shadow:inset 0 0 6px #020c13}
 #touchHud button.placed:after,.editing #touchHud button:after{content:attr(data-label)}
@@ -157,14 +157,23 @@ body[data-screen=bag] [data-op=bag]::after{content:'关闭'}
 #stage.editing #controls .interact{gap:4px}
 #stage.editing #controls .chosenKey{outline:3px solid #ffc762;outline-offset:3px;opacity:1;background:#835d26d9}
 #stage.editing #controls .stick:after{content:attr(data-label);position:absolute;bottom:4%;font-weight:bold;font-size:12px;color:white}
-#layoutEditor{position:absolute;z-index:31;display:flex;align-items:center;justify-content:center;gap:6px;top:8px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:7px 10px;background:#08171df5;box-shadow:0 4px 18px #02091078;border:1px solid #426069;border-top:3px solid #efb54a;border-radius:6px}
-#layoutEditor.lower{top:auto;bottom:8px}
-#layoutEditor b{color:#ffc35f;padding:0 7px}
-#layoutEditor strong{font-variant-numeric:tabular-nums;width:45px;text-align:center}
-#layoutEditor button{padding:5px 10px;min-width:39px;height:40px;font-size:15px}
-#layoutEditor :is(#shrink,#grow){font-size:22px;padding:0}
-#stage.narrow #layoutEditor{gap:3px;padding:4px;font-size:12px;flex-wrap:wrap;width:94%}
-#stage.narrow #layoutEditor button{font-size:12px;padding:3px;min-width:30px;height:32px}
+#tools #arrange{color:#ffcf75;border-color:#c19047}
+#stage.editing #controls{background:linear-gradient(#07152195,#071321bf),url(cover.webp) center/cover}
+#stage.editing #controls :is(button,.stick):not(.chosenKey){opacity:max(.43,var(--key-alpha,1))}
+#stage.editing #controls .chosenKey{z-index:5}
+#stage #controls #touchHud button.placed{top:var(--py);left:var(--px);right:auto;width:var(--pw);height:var(--ph)}
+#layoutEditor{position:absolute;z-index:31;display:grid;gap:6px;top:7px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:9px 12px;background:#071721f7;box-shadow:0 4px 18px #02091078;border:1px solid #426069;border-top:3px solid #efb54a;border-radius:6px;color:#c9dce5;font-size:14px;width:min(410px,95%)}
+#layoutEditor.lower{top:auto;bottom:7px}
+#layoutEditor .editHead,#layoutEditor .editRow{display:flex;gap:7px;align-items:center}
+#layoutEditor b{color:#ffc35f;flex:1}
+#layoutEditor strong{font-variant-numeric:tabular-nums;width:42px;text-align:center;color:white}
+#layoutEditor button{padding:3px 9px;min-width:34px;height:34px;font-size:14px}
+#layoutEditor input{accent-color:#ffca61;flex:1;min-width:35px;height:27px;margin:0}
+#layoutEditor small{color:#9bb9c8;font-size:12px;text-align:center}
+#layoutEditor :is(#shrink,#grow){font-size:20px;padding:0}
+#stage:is(.short,.narrow) #layoutEditor{gap:3px;padding:4px;font-size:12px;width:min(344px,97%)}
+#stage:is(.short,.narrow) #layoutEditor button{font-size:12px;padding:3px 5px;min-width:30px;height:30px}
+#stage:is(.short,.narrow) #layoutEditor small{display:none}
 #stage.wings #controls [data-op=fire]:not(.placed){left:calc(var(--edge) + var(--left-stick)*.64)}
 </style><link rel="icon" href="game.icon.png">
 <script>window.SQ={"files":{"game.wasm":29022465,"core-2a6bf19864ff89ea.pck":18301652},"pack":"core-2a6bf19864ff89ea.pck"};</script><script defer src="engine-29596820140f0129.js"></script><link rel="license" href="FONT-LICENSE.txt"><link rel="license" href="GODOT-LICENSE.txt"><link rel="license" href="GODOT-COPYRIGHT.txt"><link rel="license" href="decoder/LICENSE-MIT.txt"></head>
@@ -252,7 +261,7 @@ window.launchLobby=(()=>{
   }
  }
 })();
-</script><script>window.SQ.delivery={"rev":"0d6612a1caeb761e9c477dbdbfe9d3f0d83042a4","worker":"unpack-a64960d9790313ab.js","keep":["87e9c02e9748d410583b3b921f34a68cafe88026ed370e2315e671ae20aff9cb","b197c84978383d0c841d29d4a39d8bdeb64844f183979df794b75ca84a49fd41","0e48a47269877b14c782b70cb6ef4d4e3eed02964c70ab8b1fbf68a62b3afcd4","557e97c03d8e116b405888a241133939091807efa603c330de6eb20a4d2171d6","162f6262dc17c2b4f5463a2a9d415d51f35808e033fc8b858201cbcc80dd6dea","f429beaad5a979fa57cf14e1f7cb3ef96f4253eeaf7bec66328818d6d3db7d16","5a8ff6c1eae1413d9a325d8949bbe04741d4595fad8deede68b631d22d968ff4","905f686d33879da27d4a86545642bf28c546f68195ffbd619794949824992b01","2950aabceb06779d3018b9511bfa43a7be4290e9cd58a569a7f7ffbb5bc52aec","e552a03d9d8a7ffbacc962d120294d83fc5b99dca82578e9858389b1fb11cf66","6375a65f141e07c301226d46cbee46d32a0f03654bb1e7084d65c9de6a92153e","dbf40b9f4911decdeead1493d06a1714ca80c70db90eeb9bf24715f5edb27514","df285a08fed2cd155266df359892a5fc167472d61cbfd8fd4ce2861b8958bb0c","a0348f06ad07a895f53e3ef8e37296a69c6a25ed84ec29968b911890ae3c26f8","f6d56a5687ed4a61ba8116a7d0048ded146714d8364621130850bcf0ef3811a5","ee9d262013b5ecf89f9b9d6e7506e582b1647c5f7db656731d148321764c8fb7","850908d4fa130086a0960d09ec1ee7f6596b7e5b1d8d26204bd0e54f32742f0d","4a40de2bdb71c837f137dfa1599e4726ab689979ee42239dd7fedf579844e9c5","f937b6388b442ac489955dcf6107b2d6c1d9dfd43ed428d8e00b34faf1af474a","4ef1284ec4a62597dc0909fa420f957da21a736920315145529c68f2d8b97294","71bb5911d865a456aaaa49f18c8297e21718340686cec1271a7f4295c3e5fc94"],"prefix":"","decoder":"","edition":"full","repo":"silent-sqwad","field":{"size":5603820,"parts":[["part-ee9d262013b5ecf8.bin",1048576,"ee9d262013b5ecf89f9b9d6e7506e582b1647c5f7db656731d148321764c8fb7"],["part-850908d4fa130086.bin",1048576,"850908d4fa130086a0960d09ec1ee7f6596b7e5b1d8d26204bd0e54f32742f0d"],["part-4a40de2bdb71c837.bin",1048576,"4a40de2bdb71c837f137dfa1599e4726ab689979ee42239dd7fedf579844e9c5"],["part-f937b6388b442ac4.bin",1048576,"f937b6388b442ac489955dcf6107b2d6c1d9dfd43ed428d8e00b34faf1af474a"],["part-4ef1284ec4a62597.bin",1048576,"4ef1284ec4a62597dc0909fa420f957da21a736920315145529c68f2d8b97294"],["part-71bb5911d865a456.bin",360940,"71bb5911d865a456aaaa49f18c8297e21718340686cec1271a7f4295c3e5fc94"]],"raw":5627844},"chunks":{"game.wasm":{"size":5764616,"parts":[["part-87e9c02e9748d410.bin",1048576,"87e9c02e9748d410583b3b921f34a68cafe88026ed370e2315e671ae20aff9cb"],["part-b197c84978383d0c.bin",1048576,"b197c84978383d0c841d29d4a39d8bdeb64844f183979df794b75ca84a49fd41"],["part-0e48a47269877b14.bin",1048576,"0e48a47269877b14c782b70cb6ef4d4e3eed02964c70ab8b1fbf68a62b3afcd4"],["part-557e97c03d8e116b.bin",1048576,"557e97c03d8e116b405888a241133939091807efa603c330de6eb20a4d2171d6"],["part-162f6262dc17c2b4.bin",1048576,"162f6262dc17c2b4f5463a2a9d415d51f35808e033fc8b858201cbcc80dd6dea"],["part-f429beaad5a979fa.bin",521736,"f429beaad5a979fa57cf14e1f7cb3ef96f4253eeaf7bec66328818d6d3db7d16"]]},"core-2a6bf19864ff89ea.pck":{"size":8699543,"parts":[["part-5a8ff6c1eae1413d.bin",1048576,"5a8ff6c1eae1413d9a325d8949bbe04741d4595fad8deede68b631d22d968ff4"],["part-905f686d33879da2.bin",1048576,"905f686d33879da27d4a86545642bf28c546f68195ffbd619794949824992b01"],["part-2950aabceb06779d.bin",1048576,"2950aabceb06779d3018b9511bfa43a7be4290e9cd58a569a7f7ffbb5bc52aec"],["part-e552a03d9d8a7ffb.bin",1048576,"e552a03d9d8a7ffbacc962d120294d83fc5b99dca82578e9858389b1fb11cf66"],["part-6375a65f141e07c3.bin",1048576,"6375a65f141e07c301226d46cbee46d32a0f03654bb1e7084d65c9de6a92153e"],["part-dbf40b9f4911decd.bin",1048576,"dbf40b9f4911decdeead1493d06a1714ca80c70db90eeb9bf24715f5edb27514"],["part-df285a08fed2cd15.bin",1048576,"df285a08fed2cd155266df359892a5fc167472d61cbfd8fd4ce2861b8958bb0c"],["part-a0348f06ad07a895.bin",1048576,"a0348f06ad07a895f53e3ef8e37296a69c6a25ed84ec29968b911890ae3c26f8"],["part-f6d56a5687ed4a61.bin",310935,"f6d56a5687ed4a61ba8116a7d0048ded146714d8364621130850bcf0ef3811a5"]]}},"runtime":"webkit-2d"};
+</script><script>window.SQ.delivery={"rev":"726652c552302d240e8b3a392a8c23f7fccfb2f7","worker":"unpack-a64960d9790313ab.js","keep":["87e9c02e9748d410583b3b921f34a68cafe88026ed370e2315e671ae20aff9cb","b197c84978383d0c841d29d4a39d8bdeb64844f183979df794b75ca84a49fd41","0e48a47269877b14c782b70cb6ef4d4e3eed02964c70ab8b1fbf68a62b3afcd4","557e97c03d8e116b405888a241133939091807efa603c330de6eb20a4d2171d6","162f6262dc17c2b4f5463a2a9d415d51f35808e033fc8b858201cbcc80dd6dea","f429beaad5a979fa57cf14e1f7cb3ef96f4253eeaf7bec66328818d6d3db7d16","5a8ff6c1eae1413d9a325d8949bbe04741d4595fad8deede68b631d22d968ff4","905f686d33879da27d4a86545642bf28c546f68195ffbd619794949824992b01","2950aabceb06779d3018b9511bfa43a7be4290e9cd58a569a7f7ffbb5bc52aec","e552a03d9d8a7ffbacc962d120294d83fc5b99dca82578e9858389b1fb11cf66","6375a65f141e07c301226d46cbee46d32a0f03654bb1e7084d65c9de6a92153e","dbf40b9f4911decdeead1493d06a1714ca80c70db90eeb9bf24715f5edb27514","df285a08fed2cd155266df359892a5fc167472d61cbfd8fd4ce2861b8958bb0c","a0348f06ad07a895f53e3ef8e37296a69c6a25ed84ec29968b911890ae3c26f8","f6d56a5687ed4a61ba8116a7d0048ded146714d8364621130850bcf0ef3811a5","ee9d262013b5ecf89f9b9d6e7506e582b1647c5f7db656731d148321764c8fb7","850908d4fa130086a0960d09ec1ee7f6596b7e5b1d8d26204bd0e54f32742f0d","4a40de2bdb71c837f137dfa1599e4726ab689979ee42239dd7fedf579844e9c5","f937b6388b442ac489955dcf6107b2d6c1d9dfd43ed428d8e00b34faf1af474a","4ef1284ec4a62597dc0909fa420f957da21a736920315145529c68f2d8b97294","71bb5911d865a456aaaa49f18c8297e21718340686cec1271a7f4295c3e5fc94"],"prefix":"","decoder":"","edition":"full","repo":"silent-sqwad","field":{"size":5603820,"parts":[["part-ee9d262013b5ecf8.bin",1048576,"ee9d262013b5ecf89f9b9d6e7506e582b1647c5f7db656731d148321764c8fb7"],["part-850908d4fa130086.bin",1048576,"850908d4fa130086a0960d09ec1ee7f6596b7e5b1d8d26204bd0e54f32742f0d"],["part-4a40de2bdb71c837.bin",1048576,"4a40de2bdb71c837f137dfa1599e4726ab689979ee42239dd7fedf579844e9c5"],["part-f937b6388b442ac4.bin",1048576,"f937b6388b442ac489955dcf6107b2d6c1d9dfd43ed428d8e00b34faf1af474a"],["part-4ef1284ec4a62597.bin",1048576,"4ef1284ec4a62597dc0909fa420f957da21a736920315145529c68f2d8b97294"],["part-71bb5911d865a456.bin",360940,"71bb5911d865a456aaaa49f18c8297e21718340686cec1271a7f4295c3e5fc94"]],"raw":5627844},"chunks":{"game.wasm":{"size":5764616,"parts":[["part-87e9c02e9748d410.bin",1048576,"87e9c02e9748d410583b3b921f34a68cafe88026ed370e2315e671ae20aff9cb"],["part-b197c84978383d0c.bin",1048576,"b197c84978383d0c841d29d4a39d8bdeb64844f183979df794b75ca84a49fd41"],["part-0e48a47269877b14.bin",1048576,"0e48a47269877b14c782b70cb6ef4d4e3eed02964c70ab8b1fbf68a62b3afcd4"],["part-557e97c03d8e116b.bin",1048576,"557e97c03d8e116b405888a241133939091807efa603c330de6eb20a4d2171d6"],["part-162f6262dc17c2b4.bin",1048576,"162f6262dc17c2b4f5463a2a9d415d51f35808e033fc8b858201cbcc80dd6dea"],["part-f429beaad5a979fa.bin",521736,"f429beaad5a979fa57cf14e1f7cb3ef96f4253eeaf7bec66328818d6d3db7d16"]]},"core-2a6bf19864ff89ea.pck":{"size":8699543,"parts":[["part-5a8ff6c1eae1413d.bin",1048576,"5a8ff6c1eae1413d9a325d8949bbe04741d4595fad8deede68b631d22d968ff4"],["part-905f686d33879da2.bin",1048576,"905f686d33879da27d4a86545642bf28c546f68195ffbd619794949824992b01"],["part-2950aabceb06779d.bin",1048576,"2950aabceb06779d3018b9511bfa43a7be4290e9cd58a569a7f7ffbb5bc52aec"],["part-e552a03d9d8a7ffb.bin",1048576,"e552a03d9d8a7ffbacc962d120294d83fc5b99dca82578e9858389b1fb11cf66"],["part-6375a65f141e07c3.bin",1048576,"6375a65f141e07c301226d46cbee46d32a0f03654bb1e7084d65c9de6a92153e"],["part-dbf40b9f4911decd.bin",1048576,"dbf40b9f4911decdeead1493d06a1714ca80c70db90eeb9bf24715f5edb27514"],["part-df285a08fed2cd15.bin",1048576,"df285a08fed2cd155266df359892a5fc167472d61cbfd8fd4ce2861b8958bb0c"],["part-a0348f06ad07a895.bin",1048576,"a0348f06ad07a895f53e3ef8e37296a69c6a25ed84ec29968b911890ae3c26f8"],["part-f6d56a5687ed4a61.bin",310935,"f6d56a5687ed4a61ba8116a7d0048ded146714d8364621130850bcf0ef3811a5"]]}},"runtime":"webkit-2d"};
 // Public builds have a verified manifest for both editions. Only public binary
 // chunks can use another route. Never send a cookie, referrer or save data.
 (()=>{
@@ -1174,11 +1183,20 @@ function local(el,ev){
 // refer to the oriented stage, so rotating a phone never swaps the axes twice.
 let prefs={touch_mode:0,sensitivity:100,button_alpha:85,layout:{}}
 let draft=null,selection='move',movingKey=null,direct=null
-const labels={move:'移动',aim:'右摇杆',fire:'开火',scope:'瞄准',special:'榴弹',med:'治疗',reload:'换弹',use:'拾取',hold:'按住互动',loot:'搜集',bag:'背包',pause:'暂停',map:'地图',slot1:'主武器',slot2:'副武器'}
+const labels={move:'左摇杆',aim:'右摇杆',fire:'开火',scope:'瞄准',special:'榴弹',med:'治疗',reload:'换弹',use:'拾取',hold:'按住互动',loot:'搜集',bag:'背包',pause:'暂停',map:'地图',slot1:'主武器',slot2:'副武器'}
 const editor=document.createElement('div')
 editor.id='layoutEditor'
 editor.hidden=true
-editor.innerHTML='<b id="selectedKey"></b><button id="shrink">−</button><strong id="keySize"></strong><button id="grow">＋</button><button id="dock">移栏</button><button id="layoutReset">重置</button><button id="discardLayout">取消</button><button id="saveLayout" class="main">保存</button>'
+editor.innerHTML=`
+<div class="editHead"><b id="selectedKey"></b><button id="dock">移栏</button><button id="layoutReset">重置全部</button><button id="discardLayout">取消</button><button id="saveLayout" class="main">保存</button></div>
+<div class="editRow">大小<button id="shrink">−</button><input type="range" min="60" max="190" step="5" id="scaleKey" aria-label="按键大小"><button id="grow">＋</button><strong id="keySize"></strong></div>
+<div class="editRow">不透明度<input type="range" min="20" max="100" step="5" id="fadeKey" aria-label="按键不透明度"><strong id="keyAlpha"></strong><button id="clearKey">单键复位</button></div>
+<small>拖动左右摇杆或按钮调整位置 · 移栏可让出遮挡区域</small>`
+const arrange=document.createElement('button')
+arrange.id='arrange'
+arrange.textContent='按键布局'
+arrange.onclick=()=>{inputMode(true);editControls()}
+$('#tools').prepend(arrange)
 stage.appendChild(editor)
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n))
 const targets=()=>Array.from(document.querySelectorAll('#controls button,#controls .stick'))
@@ -1215,11 +1233,16 @@ function paintControls(){
   const id=targetId(el)
   el.dataset.label=labels[id]
   el.classList.toggle('chosenKey',!!draft&&id===selection)
+  el.style.setProperty('--key-alpha',(page[id]?.a??prefs.button_alpha)/100)
   if(page[id])place(el,page[id]);else el.classList.remove('placed')
  }
  if(draft){
   $('#selectedKey').textContent=labels[selection]
-  $('#keySize').textContent=Math.round((page[selection]?.s||1)*100)+'%'
+  const size=Math.round((page[selection]?.s||1)*100),alpha=page[selection]?.a??prefs.button_alpha
+  $('#keySize').textContent=size+'%'
+  $('#keyAlpha').textContent=alpha+'%'
+  $('#scaleKey').value=size
+  $('#fadeKey').value=alpha
  }
 }
 // Keep a pending edit until the engine has written it to this edition's
@@ -1276,11 +1299,14 @@ function finishEdit(save){
 }
 function resizeKey(step){
  const v=selectedSize()
- v.s=clamp(Math.round((v.s+step)*10)/10,.6,1.9)
+ v.s=clamp(Math.round((v.s+step)*100)/100,.6,1.9)
  paintControls()
 }
 $('#shrink').onclick=()=>resizeKey(-.1)
 $('#grow').onclick=()=>resizeKey(.1)
+$('#scaleKey').oninput=e=>{selectedSize().s=Number(e.target.value)/100;paintControls()}
+$('#fadeKey').oninput=e=>{selectedSize().a=Number(e.target.value);paintControls()}
+$('#clearKey').onclick=()=>{delete draft[selection];paintControls()}
 $('#dock').onclick=()=>editor.classList.toggle('lower')
 $('#layoutReset').onclick=()=>{draft={};paintControls()}
 $('#discardLayout').onclick=()=>finishEdit(false)
