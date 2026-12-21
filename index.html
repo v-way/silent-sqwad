@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#07111d"><title>SilenT SqwaD · 撤离行动</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#07111d"><title>SilenT SqwaD · 撤离行动</title>
 <link rel="preload" href="cover.webp" as="image" fetchpriority="high">
 <style>*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030a12;color:#f1f4f8;font:15px system-ui,"Microsoft YaHei",sans-serif;overscroll-behavior:none}
@@ -210,6 +210,17 @@ body.touch[data-screen=pause] #stage:not(.editing) #pauseLayout{display:block;po
 #layoutEditor.folded #selectedKey{font-size:0;min-width:32px;justify-content:center}
 #layoutEditor #fold,#layoutEditor #dock{font-size:19px}
 #controls.scoped [data-op=scope] svg{transform:rotate(45deg)}
+
+/* Lobby shortcuts stay together, while download progress remains visible. */
+#tools #more{min-width:98px;border-color:#78919c;background:#10232def;color:#e7f4f5;font-size:14px}
+#tools #more[aria-expanded=true]{color:#ffcf75;border-color:#ffcf75}
+#quickTools{position:absolute;bottom:clamp(39px,var(--above-nav),calc(var(--screen-h,100vh) - 177px));left:50%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:min(302px,90vw);padding:10px;border:1px solid #516b76;border-radius:8px;background:#091923fa;box-shadow:0 5px 25px #000b}
+body[data-screen=hub] #quickTools button{height:44px;font-size:14px;padding:0 4px}
+#quickTools button:last-child:nth-child(odd){grid-column:1/-1}
+body.touch[data-screen=down] #controls{display:block}
+body[data-screen=down] #stage:not(.editing) #controls > :not(.top):not(#touchHud),
+body[data-screen=down] #stage:not(.editing) #controls button:not([data-op=map]):not([data-op=pause]){display:none!important}
+body[data-screen=down] #stage:not(.editing) #controls #touchHud button[data-op=map]::after{content:'地图';position:absolute;right:2px;bottom:2px;background:#0a202cde;border:1px solid #92acba;border-radius:5px;color:#fff;padding:4px 9px;font-size:14px}
 </style><link rel="icon" href="game.icon.png">
 <script>window.SQ={"files":{"game.wasm":29022465,"core-0fef5931387975e7.pck":18373384},"pack":"core-0fef5931387975e7.pck"};</script><script defer src="engine-29596820140f0129.js"></script><link rel="license" href="FONT-LICENSE.txt"><link rel="license" href="GODOT-LICENSE.txt"><link rel="license" href="GODOT-COPYRIGHT.txt"><link rel="license" href="decoder/LICENSE-MIT.txt"></head>
 <body data-screen="start">
@@ -296,7 +307,7 @@ window.launchLobby=(()=>{
   }
  }
 })();
-</script><script>window.SQ.delivery={"rev":"7d5210b6492efc2e86b1c390af1666ef8856ddd0","worker":"unpack-a64960d9790313ab.js","keep":["87e9c02e9748d410583b3b921f34a68cafe88026ed370e2315e671ae20aff9cb","b197c84978383d0c841d29d4a39d8bdeb64844f183979df794b75ca84a49fd41","0e48a47269877b14c782b70cb6ef4d4e3eed02964c70ab8b1fbf68a62b3afcd4","557e97c03d8e116b405888a241133939091807efa603c330de6eb20a4d2171d6","162f6262dc17c2b4f5463a2a9d415d51f35808e033fc8b858201cbcc80dd6dea","f429beaad5a979fa57cf14e1f7cb3ef96f4253eeaf7bec66328818d6d3db7d16","c2c93fdd3c430db54fe63f3dc145b45de7316eabf6ec81a851930e5575e7ee89","c578f8085f4f1ba37f6d353ab28e23c3a3ccd9208c4986a6887c9026d7bd441f","f2347a2a856cd6062f1c272f3ebd8e5a4a8ac03c4378fa19fd67e5a2fe5f1345","642ef78eaadc93972653ac5145baaa8c236dd821bc34b31912ac67885868a463","7967cb1c46a6c29524059cf21211ac4866130d2eac3eaf0637eeec55bdc1e1ed","ce2a291906098365c8dcb42acd25b03a825171de439a9f824aaaf492f4cf0fec","6f43789a16f067927074bf65065ded6ceda74998cd013951ab0f7ee1700766e8","aea0af935493bde42a59752bda5b5b88b0e29cd14217cdd6edaffeea0060f5e9","93fa78970ab6bc43af803d2d0624b9c1c05575c503fe2337643dd23346cc0eb5","ee9d262013b5ecf89f9b9d6e7506e582b1647c5f7db656731d148321764c8fb7","850908d4fa130086a0960d09ec1ee7f6596b7e5b1d8d26204bd0e54f32742f0d","4a40de2bdb71c837f137dfa1599e4726ab689979ee42239dd7fedf579844e9c5","f937b6388b442ac489955dcf6107b2d6c1d9dfd43ed428d8e00b34faf1af474a","4ef1284ec4a62597dc0909fa420f957da21a736920315145529c68f2d8b97294","71bb5911d865a456aaaa49f18c8297e21718340686cec1271a7f4295c3e5fc94"],"prefix":"","decoder":"","edition":"full","repo":"silent-sqwad","field":{"size":5603820,"parts":[["part-ee9d262013b5ecf8.bin",1048576,"ee9d262013b5ecf89f9b9d6e7506e582b1647c5f7db656731d148321764c8fb7"],["part-850908d4fa130086.bin",1048576,"850908d4fa130086a0960d09ec1ee7f6596b7e5b1d8d26204bd0e54f32742f0d"],["part-4a40de2bdb71c837.bin",1048576,"4a40de2bdb71c837f137dfa1599e4726ab689979ee42239dd7fedf579844e9c5"],["part-f937b6388b442ac4.bin",1048576,"f937b6388b442ac489955dcf6107b2d6c1d9dfd43ed428d8e00b34faf1af474a"],["part-4ef1284ec4a62597.bin",1048576,"4ef1284ec4a62597dc0909fa420f957da21a736920315145529c68f2d8b97294"],["part-71bb5911d865a456.bin",360940,"71bb5911d865a456aaaa49f18c8297e21718340686cec1271a7f4295c3e5fc94"]],"raw":5627844},"chunks":{"game.wasm":{"size":5764616,"parts":[["part-87e9c02e9748d410.bin",1048576,"87e9c02e9748d410583b3b921f34a68cafe88026ed370e2315e671ae20aff9cb"],["part-b197c84978383d0c.bin",1048576,"b197c84978383d0c841d29d4a39d8bdeb64844f183979df794b75ca84a49fd41"],["part-0e48a47269877b14.bin",1048576,"0e48a47269877b14c782b70cb6ef4d4e3eed02964c70ab8b1fbf68a62b3afcd4"],["part-557e97c03d8e116b.bin",1048576,"557e97c03d8e116b405888a241133939091807efa603c330de6eb20a4d2171d6"],["part-162f6262dc17c2b4.bin",1048576,"162f6262dc17c2b4f5463a2a9d415d51f35808e033fc8b858201cbcc80dd6dea"],["part-f429beaad5a979fa.bin",521736,"f429beaad5a979fa57cf14e1f7cb3ef96f4253eeaf7bec66328818d6d3db7d16"]]},"core-0fef5931387975e7.pck":{"size":8760108,"parts":[["part-c2c93fdd3c430db5.bin",1048576,"c2c93fdd3c430db54fe63f3dc145b45de7316eabf6ec81a851930e5575e7ee89"],["part-c578f8085f4f1ba3.bin",1048576,"c578f8085f4f1ba37f6d353ab28e23c3a3ccd9208c4986a6887c9026d7bd441f"],["part-f2347a2a856cd606.bin",1048576,"f2347a2a856cd6062f1c272f3ebd8e5a4a8ac03c4378fa19fd67e5a2fe5f1345"],["part-642ef78eaadc9397.bin",1048576,"642ef78eaadc93972653ac5145baaa8c236dd821bc34b31912ac67885868a463"],["part-7967cb1c46a6c295.bin",1048576,"7967cb1c46a6c29524059cf21211ac4866130d2eac3eaf0637eeec55bdc1e1ed"],["part-ce2a291906098365.bin",1048576,"ce2a291906098365c8dcb42acd25b03a825171de439a9f824aaaf492f4cf0fec"],["part-6f43789a16f06792.bin",1048576,"6f43789a16f067927074bf65065ded6ceda74998cd013951ab0f7ee1700766e8"],["part-aea0af935493bde4.bin",1048576,"aea0af935493bde42a59752bda5b5b88b0e29cd14217cdd6edaffeea0060f5e9"],["part-93fa78970ab6bc43.bin",371500,"93fa78970ab6bc43af803d2d0624b9c1c05575c503fe2337643dd23346cc0eb5"]]}},"runtime":"webkit-2d"};
+</script><script>window.SQ.delivery={"rev":"5a1d6a8c8140954a67ff675238c3da1856513283","worker":"unpack-a64960d9790313ab.js","keep":["87e9c02e9748d410583b3b921f34a68cafe88026ed370e2315e671ae20aff9cb","b197c84978383d0c841d29d4a39d8bdeb64844f183979df794b75ca84a49fd41","0e48a47269877b14c782b70cb6ef4d4e3eed02964c70ab8b1fbf68a62b3afcd4","557e97c03d8e116b405888a241133939091807efa603c330de6eb20a4d2171d6","162f6262dc17c2b4f5463a2a9d415d51f35808e033fc8b858201cbcc80dd6dea","f429beaad5a979fa57cf14e1f7cb3ef96f4253eeaf7bec66328818d6d3db7d16","c2c93fdd3c430db54fe63f3dc145b45de7316eabf6ec81a851930e5575e7ee89","c578f8085f4f1ba37f6d353ab28e23c3a3ccd9208c4986a6887c9026d7bd441f","f2347a2a856cd6062f1c272f3ebd8e5a4a8ac03c4378fa19fd67e5a2fe5f1345","642ef78eaadc93972653ac5145baaa8c236dd821bc34b31912ac67885868a463","7967cb1c46a6c29524059cf21211ac4866130d2eac3eaf0637eeec55bdc1e1ed","ce2a291906098365c8dcb42acd25b03a825171de439a9f824aaaf492f4cf0fec","6f43789a16f067927074bf65065ded6ceda74998cd013951ab0f7ee1700766e8","aea0af935493bde42a59752bda5b5b88b0e29cd14217cdd6edaffeea0060f5e9","93fa78970ab6bc43af803d2d0624b9c1c05575c503fe2337643dd23346cc0eb5","ee9d262013b5ecf89f9b9d6e7506e582b1647c5f7db656731d148321764c8fb7","850908d4fa130086a0960d09ec1ee7f6596b7e5b1d8d26204bd0e54f32742f0d","4a40de2bdb71c837f137dfa1599e4726ab689979ee42239dd7fedf579844e9c5","f937b6388b442ac489955dcf6107b2d6c1d9dfd43ed428d8e00b34faf1af474a","4ef1284ec4a62597dc0909fa420f957da21a736920315145529c68f2d8b97294","71bb5911d865a456aaaa49f18c8297e21718340686cec1271a7f4295c3e5fc94"],"prefix":"","decoder":"","edition":"full","repo":"silent-sqwad","field":{"size":5603820,"parts":[["part-ee9d262013b5ecf8.bin",1048576,"ee9d262013b5ecf89f9b9d6e7506e582b1647c5f7db656731d148321764c8fb7"],["part-850908d4fa130086.bin",1048576,"850908d4fa130086a0960d09ec1ee7f6596b7e5b1d8d26204bd0e54f32742f0d"],["part-4a40de2bdb71c837.bin",1048576,"4a40de2bdb71c837f137dfa1599e4726ab689979ee42239dd7fedf579844e9c5"],["part-f937b6388b442ac4.bin",1048576,"f937b6388b442ac489955dcf6107b2d6c1d9dfd43ed428d8e00b34faf1af474a"],["part-4ef1284ec4a62597.bin",1048576,"4ef1284ec4a62597dc0909fa420f957da21a736920315145529c68f2d8b97294"],["part-71bb5911d865a456.bin",360940,"71bb5911d865a456aaaa49f18c8297e21718340686cec1271a7f4295c3e5fc94"]],"raw":5627844},"chunks":{"game.wasm":{"size":5764616,"parts":[["part-87e9c02e9748d410.bin",1048576,"87e9c02e9748d410583b3b921f34a68cafe88026ed370e2315e671ae20aff9cb"],["part-b197c84978383d0c.bin",1048576,"b197c84978383d0c841d29d4a39d8bdeb64844f183979df794b75ca84a49fd41"],["part-0e48a47269877b14.bin",1048576,"0e48a47269877b14c782b70cb6ef4d4e3eed02964c70ab8b1fbf68a62b3afcd4"],["part-557e97c03d8e116b.bin",1048576,"557e97c03d8e116b405888a241133939091807efa603c330de6eb20a4d2171d6"],["part-162f6262dc17c2b4.bin",1048576,"162f6262dc17c2b4f5463a2a9d415d51f35808e033fc8b858201cbcc80dd6dea"],["part-f429beaad5a979fa.bin",521736,"f429beaad5a979fa57cf14e1f7cb3ef96f4253eeaf7bec66328818d6d3db7d16"]]},"core-0fef5931387975e7.pck":{"size":8760108,"parts":[["part-c2c93fdd3c430db5.bin",1048576,"c2c93fdd3c430db54fe63f3dc145b45de7316eabf6ec81a851930e5575e7ee89"],["part-c578f8085f4f1ba3.bin",1048576,"c578f8085f4f1ba37f6d353ab28e23c3a3ccd9208c4986a6887c9026d7bd441f"],["part-f2347a2a856cd606.bin",1048576,"f2347a2a856cd6062f1c272f3ebd8e5a4a8ac03c4378fa19fd67e5a2fe5f1345"],["part-642ef78eaadc9397.bin",1048576,"642ef78eaadc93972653ac5145baaa8c236dd821bc34b31912ac67885868a463"],["part-7967cb1c46a6c295.bin",1048576,"7967cb1c46a6c29524059cf21211ac4866130d2eac3eaf0637eeec55bdc1e1ed"],["part-ce2a291906098365.bin",1048576,"ce2a291906098365c8dcb42acd25b03a825171de439a9f824aaaf492f4cf0fec"],["part-6f43789a16f06792.bin",1048576,"6f43789a16f067927074bf65065ded6ceda74998cd013951ab0f7ee1700766e8"],["part-aea0af935493bde4.bin",1048576,"aea0af935493bde42a59752bda5b5b88b0e29cd14217cdd6edaffeea0060f5e9"],["part-93fa78970ab6bc43.bin",371500,"93fa78970ab6bc43af803d2d0624b9c1c05575c503fe2337643dd23346cc0eb5"]]}},"runtime":"webkit-2d"};
 // Public builds have a verified manifest for both editions. Only public binary
 // chunks can use another route. Never send a cookie, referrer or save data.
 (()=>{
@@ -1079,6 +1090,26 @@ window.terrain=(()=>{
 })();
 </script><script>'use strict';
 const $=s=>document.querySelector(s),stage=$('#stage'),canvas=$('#canvas'),body=document.body;
+// Leave normal wheel events, taps and independent stick pointers to the game.
+const captureGesture={capture:true,passive:false}
+function blockPageZoom(event){
+ if(event.cancelable)event.preventDefault()
+}
+for(const type of ['gesturestart','gesturechange','gestureend','dblclick']){
+ window.addEventListener(type,blockPageZoom,captureGesture)
+}
+window.addEventListener('touchmove',e=>{
+ if(e.touches.length>1)blockPageZoom(e)
+},captureGesture)
+window.addEventListener('wheel',e=>{
+ if(e.ctrlKey||e.metaKey){blockPageZoom(e);e.stopImmediatePropagation()}
+},captureGesture)
+window.addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey)&&(['+','=','-','_','0'].includes(e.key)||
+    ['Equal','Minus','Digit0','NumpadAdd','NumpadSubtract','Numpad0'].includes(e.code))){
+  blockPageZoom(e);e.stopImmediatePropagation()
+ }
+},captureGesture)
 let turned=false,vertical=false,active=false;
 let touch=matchMedia('(pointer:coarse)').matches;
 const queue=[],points=new Map();
@@ -1145,6 +1176,8 @@ function layout(){
  const factor=Math.floor(Math.min(w/8,(h-(menu?34:0))/5))/160;
  magnification=vertical&&upright?2.15:h<=500?1.72:h<=820&&touch?1.38:touch?1.24:1.12;
  const gutter=(w-factor*1280)/2;
+ stage.style.setProperty('--screen-h',h+'px')
+ stage.style.setProperty('--above-nav',Math.ceil((h-factor*800)/2+factor*123)+'px');
  stage.classList.toggle('wings',gutter>=key+20 && h>300);
  stage.style.setProperty('--rail',Math.max(12,Math.min(w*.06,(gutter-key)/2))+'px');
  stage.style.setProperty('--inset',Math.max(14,Math.min(w*.035,(gutter-span)/2))+'px');
@@ -1221,6 +1254,7 @@ window.squad={
   $('[data-op=use]').textContent=words[name]||'拾取';
  },
  screen(name,training=false){
+   if(name!=='hub')showTools(false)
    body.classList.toggle('practice',training)
    if(name!==body.dataset.screen&&!['field','loot'].includes(name))reset();
    const old=body.dataset.screen;body.dataset.screen=name;
@@ -1335,7 +1369,28 @@ const arrange=document.createElement('button')
 arrange.id='arrange'
 arrange.textContent='按键布局'
 arrange.onclick=()=>{inputMode(true);editControls()}
-$('#tools').prepend(arrange)
+const tools=$('#tools'),more=document.createElement('button'),quick=document.createElement('div')
+more.id='more'
+more.setAttribute('aria-controls','quickTools')
+quick.id='quickTools'
+quick.append(arrange,...tools.querySelectorAll('button:not(#fieldNotice)'))
+tools.append(more,quick)
+function showTools(open){
+ quick.hidden=!open
+ more.setAttribute('aria-expanded',String(open))
+ more.textContent=open?'收起  ⌄':'•••  更多'
+}
+showTools(false)
+more.onclick=()=>showTools(quick.hidden)
+quick.addEventListener('click',e=>{if(e.target.closest('button'))showTools(false)})
+document.addEventListener('pointerdown',e=>{
+ if(!quick.hidden&&!tools.contains(e.target))showTools(false)
+},true)
+document.addEventListener('keydown',e=>{
+ if(!quick.hidden&&e.key==='Escape'){
+  showTools(false);more.focus();e.preventDefault();e.stopImmediatePropagation()
+ }
+},true)
 stage.appendChild(editor)
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n))
 const targets=()=>Array.from(document.querySelectorAll('#controls button,#controls .stick'))
@@ -1754,7 +1809,7 @@ window.squadPrepareAudio=async()=>{
     for(const key of ['safe','runtime'])url.searchParams.delete(key)
     location.replace(url.href)
    }
-   $('#tools').appendChild(sound)
+   quick.appendChild(sound)
   }
  }
 }
