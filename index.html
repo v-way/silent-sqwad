@@ -762,7 +762,7 @@ window.terrain=(()=>{
    e.pending.clear()
  }
  // Draw only the visible cells and their immediate neighbours, in distance order.
- function localEngine(m){
+ function localEngine(m,verified=null){
    const full=complete(m);
    if(engine?.map===m&&engine.full===full)return engine;
    closeEngine(engine);
@@ -787,14 +787,15 @@ window.terrain=(()=>{
        if(e!==engine)throw Error('切换地图');
        if(!full){
          const raw=embedded[m][id]||await deadline(fetch("platform.webp",{cache:"force-cache"}).then(r=>r.arrayBuffer()),5000);
-         materials[id]=await rgb(raw);
+         materials[id]=await deadline(rgb(raw),12000);
          continue
        }
-       const data=await deadline(stored(m,index),6000);
+       const data=verified?.[index]??await deadline(stored(m,index),6000);
        if(!data||data.byteLength!==inputs(m)[index][1]){
          saved.delete(resourceKey(m,index));refresh(m);throw Error('缓存不完整')
        }
-       materials[id]=await rgb(data)
+       materials[id]=await deadline(rgb(data),12000)
+       if(verified)verified[index]=null
      }
      if(e!==engine)throw Error('切换地图');
      e.workers.forEach((worker,i)=>worker.postMessage({plan:hd.plans[m],materials},
@@ -803,7 +804,9 @@ window.terrain=(()=>{
    return e
  }
  async function renderTile(e,m,i,signal){
-   await deadline(e.init,12000);
+   // Each read and decode has its own stall timeout. Slow but progressing
+   // tablets must not lose a whole batch after twelve seconds.
+   await e.init;
    if(signal.aborted||e!==engine)throw Error('切换地图');
    const id=++sequence;
    try{
@@ -1099,12 +1102,14 @@ window.terrain=(()=>{
        if(gate!==ticket)return
        if(!complete(m)){cancelMatch();return}
      }
+     const verified=[]
      let damaged=false
      for(const [i,[,length,digest]] of inputs(m).entries()){
        const bytes=await deadline(stored(m,i),6000)
        const ok=await valid(bytes,length,digest)
        if(gate!==ticket)return
-       if(!ok){
+       if(ok)verified[i]=bytes
+       else{
          saved.delete(resourceKey(m,i))
          memory.delete(key(m,i))
          damaged=true
@@ -1113,6 +1118,14 @@ window.terrain=(()=>{
      refresh(m)
      if(!damaged&&complete(m)){
        if(task)stop()
+       // Start decoding verified bytes before scene construction blocks
+       // the event loop. Avoid another ten serial IndexedDB transactions.
+       if(hd.plans[m]){
+         try{
+           const pool=localEngine(m,verified)
+           pool.init.catch(()=>{if(engine===pool)closeEngine(pool)})
+         }catch{/* visibleTile retries when the scene requests its first cell */}
+       }
        ticket.ready=true
        document.querySelector('#drawer').hidden=true
        document.querySelector('#done').textContent='关闭'
