@@ -802,8 +802,7 @@ window.terrain=(()=>{
    })();
    return e
  }
- async function renderTile(m,i,signal){
-   const e=localEngine(m);
+ async function renderTile(e,m,i,signal){
    await deadline(e.init,12000);
    if(signal.aborted||e!==engine)throw Error('切换地图');
    const id=++sequence;
@@ -1025,12 +1024,20 @@ window.terrain=(()=>{
  async function visibleTile(m,i,signal){
    const id=key(m,i);
    if(hd.plans[m]&&complete(m)){
-     try{return await renderTile(m,i,signal)}
-     catch(e){
-       if(signal.aborted)throw e;
-       if(engine?.map===m)closeEngine(engine);
-       note('本机地形生成失败，正在读取原版高清地形。')
+     // A single worker serves multiple cells. A late failure from the old
+     // pool must not terminate a replacement started by a neighbouring cell.
+     for(let attempt=0;attempt<2;attempt++){
+       let pool;
+       try{
+         pool=localEngine(m);
+         return await renderTile(pool,m,i,signal)
+       }catch(e){
+         if(signal.aborted||active!==m)throw e;
+         if(pool&&pool===engine)closeEngine(pool);
+         if(!complete(m)||attempt)break
+       }
      }
+     note('本机地形生成失败，正在读取原版高清地形。')
    }
    if(memory.has(id))return memory.get(id);
    if(db&&saved.has(id)){
