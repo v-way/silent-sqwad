@@ -1,0 +1,1 @@
+window.sqwadAdminConfig=null

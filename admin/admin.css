@@ -1,0 +1,22 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(100deg,#08171dc4,#05111af7 70%),url(../cover.webp) center/cover fixed #08171d;font:16px/1.55 system-ui,sans-serif;color:#f2f4f0}
+main{width:min(440px,94%);padding:24px 0}
+header,.bar{display:flex;align-items:center;gap:12px}
+header b{font-size:22px;letter-spacing:.045em}
+em{color:#ffc15b}
+small{display:block;letter-spacing:.12em;color:#b5c9d2}
+section{margin:24px 0;padding:clamp(18px,5vw,30px);border:1px solid #425a62;border-top:3px solid #ffc15b;border-radius:6px;background:#08171ef5;box-shadow:0 20px 60px #020a10aa}
+h1{font-size:23px;margin:0;flex:auto;white-space:nowrap}
+form{display:grid;gap:16px;margin-top:20px}
+label,p,a{color:#b5c9d2;font-size:15px}
+p{margin-bottom:0;white-space:pre-line}
+input,button{font:inherit;padding:12px;border-radius:4px;border:1px solid #4a6671;color:white;background:#061219;min-width:0}
+input{margin-top:6px;width:100%;font-size:16px}
+button{background:#ffc15b;color:#09161a;font-weight:bold;cursor:pointer;border-color:transparent}
+.bar button{flex:1}
+#logout,button[value=reset]{background:#122935;border-color:#597883;color:#f9ebd4}
+#logout{font-size:14px;padding:8px;flex:none}
+:disabled{opacity:.55;cursor:not-allowed}
+:focus-visible{outline:2px solid #ffcf7c}
+a{text-decoration:none}

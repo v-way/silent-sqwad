@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'">
+<title>账号管理 · 静默小队</title>
+<link rel="icon" href="../game.icon.png"><link rel="stylesheet" href="admin.css">
+<script defer src="config.js"></script><script defer src="admin.js"></script></head>
+<body><main>
+<header><img src="../game.icon.png" width="48" height="48" alt=""><div><b>SILENT <em>SQWAD</em></b><small>静默小队　 /　 账号管理</small></div></header>
+<section id="gate">
+<h1>管理员登录</h1>
+<form id="login">
+<label>管理密码<input type="password" id="secret" autocomplete="current-password" required disabled></label>
+<button disabled>进入后台</button></form>
+<p id="notice" role="status">后台尚未连接。请先配置账号服务，暂时无需输入密码。</p>
+</section>
+<section id="desk" hidden>
+<div class="bar"><h1>玩家账号</h1><button id="logout">退出管理</button></div>
+<form id="manage">
+<label>游戏账号<input id="name" autocomplete="off" autocapitalize="none" pattern="[A-Za-z0-9_]{1,32}" placeholder="英文、数字或下划线" maxlength="32" required></label>
+<button value="lookup">查询存档</button>
+<label>玩家新密码<input type="password" autocomplete="new-password" id="newPassword" placeholder="至少 8 位，查询时留空" maxlength="128"></label>
+<div class="bar"><button value="create">创建账号</button><button value="reset">重置密码</button></div>
+</form>
+<p role="status" id="result"></p>
+</section>
+<a href="../">返回游戏</a>
+</main></body></html>
