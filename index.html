@@ -422,7 +422,7 @@ body:not([data-screen=hub]) #playerAccount{display:none}
 <header><span id="accountTitle">账号登录</span><button type="button" id="closeAccount">关闭</button></header>
 <div id="loginFields">
 <label>账号<input id="playerName" autocomplete="username" autocapitalize="none" spellcheck="false" pattern="[a-zA-Z0-9_]{1,32}" title="请使用管理员分配的账号，限英文、数字和下划线" maxlength="32" required></label>
-<label>密码<input id="playerPassword" type="password" autocomplete="current-password" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="5 位数字" required></label>
+<label>密码<input id="playerPassword" type="password" autocomplete="current-password" inputmode="numeric" pattern="[0-9]{5,}" minlength="5" placeholder="至少 5 位数字" required></label>
 <button class="main" id="loginAccount">登录</button>
 </div>
 <p id="syncNote" role="status">账号由管理员分配。登录后使用云存档，游客进度保留在本机。</p>
