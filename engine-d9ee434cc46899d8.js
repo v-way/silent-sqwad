@@ -712,6 +712,7 @@ const Engine = (function () {
 				const me = this;
 				function doInit(promise) {
                     return new Promise(function (resolve,reject) {
+                        const audio=window.squadPrepareAudio();
                         promise.then(function (bytes) {
                             window.squadPhase='WASM';
                             return Godot(me.config.getModuleConfig(loadPath, bytes, reject));
@@ -720,7 +721,7 @@ const Engine = (function () {
                             await module.initFS(me.config.persistentPaths);
                             window.squadAllowPack?.();
                             window.squadPhase='AUDIO';
-                            await window.squadPrepareAudio();
+                            await audio;
                             window.squadPhase='READY';
                             me.rtenv=module;
                             if (me.config.unloadAfterInit) Engine.unload();
