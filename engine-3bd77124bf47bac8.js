@@ -732,7 +732,7 @@ const Engine = (function () {
                         const audio=window.squadAudioContext?Promise.resolve():window.squadPrepareAudio();
                         promise.then(function (bytes) {
                             window.squadPhase='WASM';
-                            return Godot(me.config.getModuleConfig(loadPath, bytes, reject));
+                            return (window.squadEngineFactory||Godot)(me.config.getModuleConfig(loadPath, bytes, reject));
                         }).then(async function (module) {
                             window.squadPhase='SAVE';
                             await module.initFS(me.config.persistentPaths);
@@ -812,18 +812,13 @@ const Engine = (function () {
 							window.squadPhase='PACK';me.rtenv['copyToFS'](file.path, file.buffer);
 						}
 						
-						
-            window.squadPhase='ENTRY';
-            Promise.resolve(me.entryChosen||window.squadStartAccount?.()).then(ready=>{
-                if(ready===false)return;
-                me.entryChosen=true;window.squadPhase='MAIN';
-                me.rtenv['callMain'](me.config.args.slice());
-                preloader.preloadedFiles.length=0;
-                window.squadAlternate=null;
-                initPromise=null;
-                me.installServiceWorker();
-                resolve();
-            }).catch(reject);
+						window.squadPhase='MAIN';
+                        me.rtenv['callMain'](me.config.args.slice());
+                        preloader.preloadedFiles.length=0;
+                        window.squadAlternate=null;
+						initPromise = null;
+						me.installServiceWorker();
+						resolve();
 					});
 				});
 			},
@@ -850,7 +845,16 @@ const Engine = (function () {
 				// Start and init with execName as loadPath if not inited.
 				const me = this;
 				const packReady=this.preloadFile(pack,pack);
-                return Promise.all([this.init(exe),packReady]).then(()=>me.start()).catch(async error=>{
+                const launch=async()=>{
+                    if(!me.entryChosen){
+                        window.squadPhase='ENTRY';
+                        if(await window.squadStartAccount?.()===false)return new Promise(()=>{});
+                        me.entryChosen=true;
+                    }
+                    await new Promise(done=>setTimeout(done,0));
+                    return me.start();
+                };
+                return Promise.all([this.init(exe),packReady]).then(launch).catch(async error=>{
                     const phase=window.squadPhase;
                     if(!window.squadAlternate||!['WASM','MAIN'].includes(phase)||
                        !(error instanceof WebAssembly.RuntimeError||error instanceof WebAssembly.CompileError)||
@@ -868,7 +872,7 @@ const Engine = (function () {
                     initPromise=null;
                     loadPromise=alternate();
                     await Promise.all([me.init(exe),packReady]);
-                    return me.start();
+                    return launch();
                 });
 			},
 
